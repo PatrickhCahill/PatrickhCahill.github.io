@@ -1,6 +1,6 @@
-# Deploy Constructa
+# Deploy the site
 
-Constructa builds to a static `dist/` directory. There is no account service,
+The site builds to a static `dist/` directory. There is no account service,
 database, React hydration layer, or application server to configure.
 
 Use Node.js 24 LTS and pnpm 12.16.1. Keep the lockfile in your repository and use
@@ -24,31 +24,25 @@ link and should not be used as a substitute.
 
 ## GitHub Pages
 
-The intended upstream demo is:
-
-```text
-https://mirahikari.github.io/astro-constructivist/
-```
-
-For your own repository, configure:
+This site is a user site, served from the domain root:
 
 ```json
 {
   "site": {
-    "url": "https://your-name.github.io",
-    "base": "/your-repository/"
+    "url": "https://patrickhcahill.github.io",
+    "base": "/"
   }
 }
 ```
 
-This is a fragment to merge into `cv.json`, not a full replacement.
+A project site (`username.github.io/repository/`) would instead set `base` to
+`"/repository/"`.
 
-1. Create your own copy using the GitHub template or Astro's `--template` option.
-2. Commit your configuration and lockfile.
-3. In **Settings → Pages → Build and deployment**, choose **GitHub Actions**.
-4. Run the repository's Pages deployment workflow or push to its configured
+1. Commit your configuration and lockfile.
+2. In **Settings → Pages → Build and deployment**, choose **GitHub Actions**.
+3. Run the repository's Pages deployment workflow or push to its configured
    deployment branch.
-5. Wait for the deployment job to succeed and check its returned URL.
+4. Wait for the deployment job to succeed and check its returned URL.
 
 The workflow requires `contents: read`, `pages: write`, and `id-token: write`.
 Its deployment job uses the `github-pages` environment. Depending on repository
@@ -60,7 +54,7 @@ first calls the reusable CI workflow, then builds the configured public site
 and deploys its artifact. `.github/workflows/ci.yml` also checks pull requests
 without deploying them. Quality gates and production-browser tests must succeed
 before the Pages build proceeds. The browser matrix tests both `/` and
-`/astro-constructivist/` with the static preview server, not only the dev server.
+a subpath (`/site-subpath/`) with the static preview server, not only the dev server.
 
 CI sets `SKIP_INSTALL_SIMPLE_GIT_HOOKS=1`; it does not install local Git hooks or
 run an external auto-commit workflow. Native build dependencies still run their
@@ -88,7 +82,7 @@ takeover risk.
 
 Do not stop after the homepage returns 200. On the deployed subpath, verify:
 
-- CSS, scripts, fonts, the globe, and local project/gallery images load.
+- CSS, scripts, fonts, and local project images and poster PDFs load, and `/cv.pdf` downloads.
 - Favicon, touch icon, Open Graph image, and poster assets resolve.
 - Section and project anchors remain inside your site.
 - Canonical, Open Graph URL, sitemap, and robots metadata use your public URL.

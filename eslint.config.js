@@ -15,5 +15,7 @@ export default antfu({
     'test-results',
     'playwright-report',
     '**/*.css',
+    // Written by `pnpm figures`.
+    'src/data/figures',
   ],
 })

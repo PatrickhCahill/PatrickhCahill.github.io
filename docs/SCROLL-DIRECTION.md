@@ -1,8 +1,7 @@
 # Constructa: design and motion
 
-The layered entrance, shared mark, independent navigation, and chapter bridges
-are documented in the current [design refresh](design-refresh.md). This document
-retains the original section-driven foundation and reference provenance.
+This document records the theme's section-driven foundation and the design
+references it drew on.
 
 The real document is the experience, not a hidden fallback. Each enabled chapter
 has its own scroll timeline; there is no global scene track, forced slide
@@ -22,6 +21,10 @@ replacing the document. Feature settings live in `cv.json`.
 - [React Bits](https://reactbits.dev/): the idea of expressive mixed typography
   and pixel-globe artwork. Constructa implements its effects independently;
   no component, port, tool, or exported template asset is redistributed.
+- [Tate: Constructivism](https://www.tate.org.uk/art/art-terms/c/constructivism):
+  the colour planes, diagonals and geometric mark.
+- [Agrumea](https://www.agrumeafarm.it/en): layered entrance and navigation
+  pacing. No trademark, content, imagery or source code is reused.
 
 These are design references, not affiliations, copied layouts, or claims that
 Constructa has received an award. See [third-party notices](../LICENSES/THIRD_PARTY.md).

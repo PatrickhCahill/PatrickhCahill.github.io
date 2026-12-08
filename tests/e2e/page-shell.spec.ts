@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { cv, cvBasics } from '../helpers/cv'
+import { cv, cvBasics, projectCount } from '../helpers/cv'
 import { SECTION_IDS, waitForScrollReady } from './scroll-helpers'
 
 const CORE_SECTIONS = SECTION_IDS.filter(section => section !== 'top')
@@ -53,16 +53,15 @@ test.describe('page shell', () => {
       await page.goto('./')
       await expect(page.locator('#hero-title')).toBeVisible()
       await expect(page.locator('#hero-title')).toHaveAccessibleName(cvBasics.name)
-      if (cv.hero.globe.enabled) {
-        await expect(page.locator('.pixel-globe__fallback')).toBeVisible()
-        await expect(page.locator('[data-globe-toggle]')).toBeHidden()
-      }
       await expect(page.locator('#main > [data-scroll-section]')).toHaveCount(SECTION_IDS.length)
+      const target = cv.hero.cta.href.slice(1)
       await page.locator('.hero__explore').click()
-      await expect(page).toHaveURL(/#projects$/)
-      await expect(page.locator('#projects-title')).toBeInViewport()
-      await expect(page.locator('[data-project-exhibition]')).not.toHaveAttribute('data-project-scroll', 'true')
-      await expect(page.locator('#project-1')).toBeVisible()
+      await expect(page).toHaveURL(new RegExp(`#${target}$`))
+      await expect(page.locator(`#${target}-title`)).toBeInViewport()
+      if (projectCount() > 0) {
+        await expect(page.locator('[data-project-exhibition]')).not.toHaveAttribute('data-project-scroll', 'true')
+        await expect(page.locator('#project-1')).toBeAttached()
+      }
     }
     finally {
       await context.close()

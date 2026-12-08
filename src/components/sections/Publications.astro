@@ -1,0 +1,204 @@
+---
+import Section from '@/components/Section.astro'
+import MathText from '@/components/ui/MathText.astro'
+import { cv } from '@/data/cv'
+import { asset, text } from '@/data/site'
+import { isSameAuthor } from '@/utils/authors'
+import { formatMonth, getYear } from '@/utils/date'
+
+const { publications, talks } = cv
+const { name } = cv.basics
+const pad = (value: number) => String(value).padStart(2, '0')
+const meta = [
+  publications.length > 0 && `${pad(publications.length)} ${text('publications.papers')}`,
+  talks.length > 0 && `${pad(talks.length)} ${text('publications.talks')}`,
+].filter(Boolean).join(' · ')
+
+interface Link {
+  label: string
+  href: string
+  target?: string
+  rel?: string
+}
+
+/** Addresses elsewhere open in a new tab; files in public/ get the base path. */
+function link(key: string, href: string): Link {
+  const external = /^https?:/i.test(href)
+  return {
+    label: text(key),
+    href: asset(href),
+    target: external
+      ? '_blank'
+      : undefined,
+    rel: external
+      ? 'noopener noreferrer'
+      : undefined,
+  }
+}
+
+function paperLinks(paper: (typeof publications)[number]): Link[] {
+  const links: Link[] = []
+  if (paper.arxiv)
+    links.push(link('publications.arxiv', `https://arxiv.org/abs/${paper.arxiv}`))
+  if (paper.doi)
+    links.push(link('publications.doi', `https://doi.org/${paper.doi}`))
+  if (paper.pdf)
+    links.push(link('publications.pdf', paper.pdf))
+  return links
+}
+
+function talkLinks(talk: (typeof talks)[number]): Link[] {
+  const links: Link[] = []
+  // With an event, its name carries the link; without one, the link needs a place of its own.
+  if (talk.url && !talk.event)
+    links.push(link('publications.event', talk.url))
+  if (talk.pdf)
+    links.push(link('publications.pdf', talk.pdf))
+  if (talk.slides)
+    links.push(link('publications.slides', talk.slides))
+  if (talk.video)
+    links.push(link('publications.video', talk.video))
+  return links
+}
+
+/** Joiner before author `index` of `count`: "A", "A and B", "A, B and C". */
+function authorJoiner(index: number, count: number): string {
+  if (index === 0)
+    return ''
+  return index === count - 1
+    ? ` ${text('publications.and')} `
+    : ', '
+}
+
+/** Each author with the text before it, marking the site owner. */
+function authorParts(authors: string[]) {
+  return authors.map((author, index) => ({
+    author,
+    joiner: authorJoiner(index, authors.length),
+    me: isSameAuthor(author, name),
+  }))
+}
+---
+<Section id="publications" meta={meta}>
+  <div class="bibliography">
+    {publications.length > 0 && (
+      <section class="bibliography__group" aria-labelledby="publications-papers">
+        <header class="bibliography__head" data-scroll>
+          <h3 id="publications-papers" class="kicker">{text('publications.papers')}</h3>
+          <span class="mono">{pad(publications.length)}</span>
+        </header>
+        <ol class="papers">
+          {publications.map((paper, index) => {
+            const links = paperLinks(paper)
+            const title = paper.url
+              ? link('publications.papers', paper.url)
+              : links[0]
+            const authors = paper.authors ?? []
+            const venue = [paper.publisher, paper.releaseDate && formatMonth(paper.releaseDate)].filter(Boolean).join(' · ')
+            return (
+              <li id={`paper-${index + 1}`} class="paper" data-scroll>
+                <div class="paper__year display" aria-hidden="true">{getYear(paper.releaseDate) ?? '—'}</div>
+                <div class="paper__body">
+                  <div class="paper__top">
+                    <span class="mono paper__index">{pad(index + 1)}</span>
+                    {paper.status && (
+                      <span class:list={['stamp', paper.status === 'published' && 'stamp--solid']}>
+                        {text(`publications.status.${paper.status}`)}
+                      </span>
+                    )}
+                  </div>
+                  <h4 class="paper__title">
+                    {title
+                      ? <a class="link-line" href={title.href} target={title.target} rel={title.rel}><MathText text={paper.name} /></a>
+                      : <MathText text={paper.name} />}
+                  </h4>
+                  {authors.length > 0 && (
+                    <p class="paper__authors">
+                      {authorParts(authors).map(part => (
+                        <>
+                          {part.joiner}
+                          {part.me
+                            ? <strong class="paper__me">{part.author}</strong>
+                            : <span>{part.author}</span>}
+                        </>
+                      ))}
+                    </p>
+                  )}
+                  {venue && <p class="mono paper__venue">{venue}</p>}
+                  {paper.summary && <p class="paper__summary"><MathText text={paper.summary} /></p>}
+                  {links.length > 0 && (
+                    <p class="bibliography__links">
+                      {links.map(item => <a class="arrow-link" href={item.href} target={item.target} rel={item.rel}><span>{item.label}</span><span aria-hidden="true">↗</span></a>)}
+                    </p>
+                  )}
+                </div>
+              </li>
+            )
+          })}
+        </ol>
+      </section>
+    )}
+
+    {talks.length > 0 && (
+      <section class="bibliography__group" aria-labelledby="publications-talks">
+        <header class="bibliography__head" data-scroll="right">
+          <h3 id="publications-talks" class="kicker">{text('publications.talks')}</h3>
+          <span class="mono">{pad(talks.length)}</span>
+        </header>
+        <ol class="talks">
+          {talks.map((talk, index) => {
+            const links = talkLinks(talk)
+            const authors = talk.authors ?? []
+            // The preview repeats the first link, so it stays out of the tab order.
+            const previewLink = links[0]
+            const preview = talk.image && <img src={asset(talk.image)} alt="" width="160" height="160" loading="lazy" decoding="async" />
+            return (
+              <li id={`talk-${index + 1}`} class:list={['talk', preview && 'talk--preview']} data-scroll="right">
+                {preview && (previewLink
+                  ? <a class="talk__preview" href={previewLink.href} target={previewLink.target} rel={previewLink.rel} tabindex="-1" aria-hidden="true">{preview}</a>
+                  : <span class="talk__preview" aria-hidden="true">{preview}</span>)}
+                <div class="talk__body">
+                  <div class="talk__top">
+                    <span class="mono talk__date">{formatMonth(talk.date)}</span>
+                    {talk.type && <span class="mono talk__type">{text(`publications.type.${talk.type}`)}</span>}
+                  </div>
+                  <h4 class="talk__title"><MathText text={talk.title} /></h4>
+                  {authors.length > 0 && (
+                    <p class="paper__authors talk__authors">
+                      {authorParts(authors).map(part => (
+                        <>
+                          {part.joiner}
+                          {part.me
+                            ? <strong class="paper__me">{part.author}</strong>
+                            : <span>{part.author}</span>}
+                        </>
+                      ))}
+                    </p>
+                  )}
+                  {(talk.event || talk.location) && (
+                    <p class="talk__event">
+                      {talk.event && (talk.url
+                        ? <a class="link-line" href={talk.url} target="_blank" rel="noopener noreferrer">{talk.event}</a>
+                        : talk.event)}
+                      {talk.location && <span class="talk__location">{talk.event && ' · '}{talk.location}</span>}
+                    </p>
+                  )}
+                  {talk.summary && <p class="talk__summary"><MathText text={talk.summary} /></p>}
+                  {links.length > 0 && (
+                    <p class="bibliography__links">
+                      {links.map(item => <a class="arrow-link" href={item.href} target={item.target} rel={item.rel}><span>{item.label}</span><span aria-hidden="true">↗</span></a>)}
+                    </p>
+                  )}
+                </div>
+              </li>
+            )
+          })}
+        </ol>
+      </section>
+    )}
+  </div>
+</Section>
+
+<style>
+  @import "../../styles/sections/publications.css";
+</style>

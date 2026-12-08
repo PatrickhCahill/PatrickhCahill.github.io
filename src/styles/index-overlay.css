@@ -100,43 +100,6 @@
   rotate: 90deg;
 }
 
-.index-dialog .index-dialog__find {
-  position: relative;
-  top: auto;
-  background: transparent;
-  border-bottom: 1px solid color-mix(in srgb, currentColor 35%, transparent);
-  padding-block: .8rem .7rem;
-  margin-left: 24%;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-}
-
-.index-dialog .index-dialog__find-label, .index-dialog .index-dialog__find-hint, .index-dialog .index-dialog__find-input, .index-dialog .index-dialog__find-status {
-  color: inherit;
-}
-
-.index-dialog .index-dialog__find-input {
-  border: 0;
-  font-family: var(--font-sans);
-  font-size: .95rem;
-  letter-spacing: -.015em;
-  line-height: 1.5;
-}
-
-.index-dialog .index-dialog__find-input::placeholder {
-  color: inherit;
-  opacity: .85;
-}
-
-.index-dialog .index-dialog__find-input:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 2px;
-}
-
-.index-dialog .index-dialog__find-status {
-  margin-left: 24%;
-  font-size: .62rem;
-}
-
 .index-dialog .index-dialog__body {
   grid-template-columns: minmax(8rem, .6fr) minmax(0, 2.5fr) minmax(10rem, .8fr);
   gap: clamp(1.25rem, 3vw, 3rem);
@@ -258,7 +221,7 @@
   scale: 1.1;
 }
 
-.index-dialog .index-dialog__link:focus-visible, .index-dialog .index-dialog__close:focus-visible, .index-dialog .index-dialog__print button:focus-visible {
+.index-dialog .index-dialog__link:focus-visible, .index-dialog .index-dialog__close:focus-visible, .index-dialog .index-dialog__print button:focus-visible, .index-dialog .index-dialog__print a:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 4px;
 }
@@ -273,7 +236,7 @@
   padding-top: .7rem;
 }
 
-.index-dialog .index-dialog__aside .meta, .index-dialog .index-dialog__email, .index-dialog .index-dialog__profiles a, .index-dialog .index-dialog__handle, .index-dialog .index-dialog__colophon, .index-dialog .index-dialog__print button, .index-dialog .index-dialog__foot {
+.index-dialog .index-dialog__aside .meta, .index-dialog .index-dialog__email, .index-dialog .index-dialog__profiles a, .index-dialog .index-dialog__handle, .index-dialog .index-dialog__print button, .index-dialog .index-dialog__print a, .index-dialog .index-dialog__foot {
   color: inherit;
 }
 
@@ -297,49 +260,23 @@
   font-size: .53rem;
 }
 
-.index-dialog .index-dialog__print button {
+.index-dialog .index-dialog__print button,
+.index-dialog .index-dialog__print a {
   border: 1px solid currentColor;
   min-height: 2.75rem;
   font-size: .56rem;
 }
 
-.index-dialog .index-dialog__print button:hover {
+.index-dialog .index-dialog__print button:hover,
+.index-dialog .index-dialog__print a:hover {
   border-color: currentColor;
   background: var(--on-accent);
   color: var(--accent);
 }
 
-.index-dialog .index-dialog__colophon {
-  font-size: .76rem;
-  line-height: 1.55;
-}
-
 .index-dialog .index-dialog__foot {
   border-top: 1px solid currentColor;
   font-size: .58rem;
-}
-
-.index-dialog .index-dialog__empty, .index-dialog .index-dialog__group-title, .index-dialog .index-dialog__hit-meta {
-  color: inherit;
-}
-
-.index-dialog .index-dialog__hits {
-  border-top: 1px solid currentColor;
-}
-
-.index-dialog .index-dialog__hit-link {
-  color: inherit;
-  border-color: color-mix(in srgb, currentColor 35%, transparent);
-  padding-block: .8rem;
-}
-
-.index-dialog .index-dialog__hit-link:hover, .index-dialog .index-dialog__hit-link:focus-visible, .index-dialog .index-dialog__hit.is-active .index-dialog__hit-link {
-  background: var(--on-accent);
-  color: var(--accent);
-}
-
-.index-dialog .index-dialog__hit-link:hover .index-dialog__hit-meta, .index-dialog .index-dialog__hit-link:focus-visible .index-dialog__hit-meta, .index-dialog .index-dialog__hit.is-active .index-dialog__hit-meta {
-  color: var(--accent);
 }
 
 @media(max-width: 63.99rem) {
@@ -349,9 +286,6 @@
   }
   .index-dialog .index-dialog__intro {
     display: none;
-  }
-  .index-dialog .index-dialog__find, .index-dialog .index-dialog__find-status {
-    margin-left: 0;
   }
   .index-dialog .index-dialog__label {
     font-size: 5.5vw;
@@ -374,16 +308,6 @@
   }
   .index-dialog .index-dialog__close span[aria-hidden="true"] {
     display: block;
-  }
-  .index-dialog .index-dialog__find {
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: .55rem;
-  }
-  .index-dialog .index-dialog__find-label {
-    display: none;
-  }
-  .index-dialog .index-dialog__find-input {
-    font-size: .8rem;
   }
   .index-dialog .index-dialog__link {
     grid-template-columns: 1.4rem minmax(0, 1fr) 1.4rem;

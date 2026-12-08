@@ -1,11 +1,14 @@
 ---
 import Section from '@/components/Section.astro'
 import Icon from '@/components/ui/Icon.astro'
+import MathText from '@/components/ui/MathText.astro'
 import { cv } from '@/data/cv'
 import { text } from '@/data/site'
-import { formatPeriod, getYear } from '@/utils/date'
+import { dateKey, formatPeriod, getYear } from '@/utils/date'
 import { stripLeadingEmoji } from '@/utils/text'
 
+// Volunteer roles join the jobs in one timeline, newest first. Equal start
+// dates keep their order in cv.json.
 const work: typeof cv.work = [
   ...cv.work,
   ...cv.volunteer.map(item => ({
@@ -17,7 +20,7 @@ const work: typeof cv.work = [
     summary: item.summary,
     highlights: item.highlights,
   })),
-]
+].sort((a, b) => dateKey(b.startDate).localeCompare(dateKey(a.startDate)))
 const currentCount = work.filter(item => !item.endDate).length
 const meta = [
   `${String(work.length).padStart(2, '0')} ${text('experience.roles')}`,
@@ -34,9 +37,7 @@ const lastYear = currentCount > 0
 <Section id="experience" meta={meta}>
   <div class="work-intro" data-scroll>
     <p class="kicker">{text('experience.intro')}</p>
-    <p class="work-intro__statement">
-      {text('experience.statement')}
-    </p>
+    {text('experience.statement') && <p class="work-intro__statement">{text('experience.statement')}</p>}
     {years.length > 0 && <span class="mono work-intro__range">{years[0]} → {lastYear}</span>}
   </div>
 
@@ -92,7 +93,7 @@ const lastYear = currentCount > 0
                 )}
               </div>
 
-              {summaryLines.map(line => <p class="work__summary">{line}</p>)}
+              {summaryLines.map(line => <p class="work__summary"><MathText text={line} /></p>)}
 
               {hasDetails && (
                 <div class="expander" data-expander>
@@ -110,7 +111,7 @@ const lastYear = currentCount > 0
                               <section class="work__detail">
                                 <h4 class="mono">{text('experience.responsibilities')}</h4>
                                 <ul class="work__bullets">
-                                  {item.responsibilities.map(line => <li>{line}</li>)}
+                                  {item.responsibilities.map(line => <li><MathText text={line} /></li>)}
                                 </ul>
                               </section>
                             )
@@ -121,7 +122,7 @@ const lastYear = currentCount > 0
                               <section class="work__detail">
                                 <h4 class="mono">{text('experience.achievements')}</h4>
                                 <ul class="work__bullets">
-                                  {item.achievements.map(line => <li>{line}</li>)}
+                                  {item.achievements.map(line => <li><MathText text={line} /></li>)}
                                 </ul>
                               </section>
                             )
@@ -132,7 +133,7 @@ const lastYear = currentCount > 0
                               <section class="work__detail">
                                 <h4 class="mono">{text('common.highlights')}</h4>
                                 <ul class="work__bullets">
-                                  {item.highlights.map(line => <li>{stripLeadingEmoji(line)}</li>)}
+                                  {item.highlights.map(line => <li><MathText text={stripLeadingEmoji(line)} /></li>)}
                                 </ul>
                               </section>
                             )

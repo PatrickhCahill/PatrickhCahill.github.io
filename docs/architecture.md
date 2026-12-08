@@ -1,4 +1,4 @@
-# Constructa architecture
+# Site architecture
 
 The site is a static document with progressively enhanced, section-local motion.
 
@@ -30,26 +30,23 @@ The `@theme inline` block exposes variables as Tailwind utilities. Typography is
 ## Document and navigation
 
 `src/pages/index.astro` composes enabled sections in configuration order from
-the eight supported IDs: `top`, `about`, `experience`, `projects`, `education`,
-`skills`, `gallery`, and `contact`. Each rendered chapter has
+the eight supported IDs: `top`, `about`, `experience`, `projects`,
+`publications`, `education`, `skills`, and `contact`. Each rendered chapter has
 `data-scroll-section`, an index, and a label. `Section.astro` supplies the common
 heading and local progress rule. `Layout.astro` mounts the real document alongside
-enabled navigation, inspection controls, and native dialogs. The optional
+enabled navigation and native dialogs. The optional
 `SiteLoader.astro` covers only the entrance; it does not replace the document
 with a screen stage or move any section into a drawer.
 
-`src/scripts/scroll-experience.ts` measures these sections and owns shared active-section state. It writes `data-active-section`, `--page-progress`, and each section's `--section-progress`, sets navigation `aria-current`, and broadcasts `portfolio:section`. The top bar, section rail, compact HUD, and blueprint inspector read this same document state.
+`src/scripts/scroll-experience.ts` measures these sections and owns shared active-section state. It writes `data-active-section` and each section's `--section-progress`, sets navigation `aria-current`, and broadcasts `portfolio:section`. The top bar reads this same document state.
 
 The top bar consists of independent brand, chapter, appearance, and Index tiles.
 `floating-nav.ts` reads the same
 active-section state and coordinates its indicator with hover and keyboard
 focus; it does not own a separate scroll position. `floating-nav.css` supplies
-the dock, layered labels, and motion-aware transitions. The custom cursor is
-mounted as a direct body child in `Layout.astro`, outside `main`'s stacking
-context, so it can paint above the dock. Native pointers remain available for
-editable controls, reduced motion, and native dialogs.
+the dock, layered labels, and motion-aware transitions.
 
-Section links, command search, project deep links, browser history, and keyboard focus target the original DOM elements. `#project-N` identifies a real article in both the horizontal and stacked layouts; navigation resolves it to the corresponding vertical document offset when the exhibition is enabled.
+Section links, project deep links, browser history, and keyboard focus target the original DOM elements. `#project-N` identifies a real article in both the horizontal and stacked layouts; navigation resolves it to the corresponding vertical document offset when the exhibition is enabled.
 
 ## Entrance and code organization
 
@@ -68,12 +65,12 @@ Late resources refresh measurements without replaying the initial fragment.
 | Layer | Responsibility |
 | --- | --- |
 | `styles/foundations/` | Tokens, type, shared primitives, document chrome, and base print rules. |
-| `styles/components/` | Dialogs, inspection controls, poster studio, and A4 composition. |
+| `styles/components/` | Dialogs, figures, maths and A4 composition. |
 | `styles/sections/` | Each chapter's base composition, imported by its Astro component. |
 | `styles/experience/` | Shared document-flow, exhibition, responsive, motion, and print overrides. |
 | `scripts/scroll-experience.ts` | Shared section state, geometry, navigation, history, and motion lifecycle. |
 | `scripts/section-motion.ts` | Hero and chapter-specific visual timelines. |
-| `components/projects/`, `components/gallery/`, `components/index/` | Reusable media, links, records, and search-result markup. |
+| `components/projects/`, `components/figures/` | Reusable media, links, records and the interactive figures. |
 
 `globals.css` and `scroll-experience.css` are import entry points. The override
 order is deliberate: foundation, chapter composition, then document-experience
@@ -84,19 +81,15 @@ rules. Component extraction still reads the same validated CV data.
 GSAP ScrollTrigger owns the active visual timelines. Lenis provides desktop fine-pointer wheel smoothing using real document scrolling; touch is native. `src/styles/scroll-experience.css` contains the section layout and disables competing legacy reveal rules once `scroll-ready` is set. `src/scripts/motion.ts` handles expanders, print-mode selection, and magnetic actions, not a second scroll controller.
 
 The hero combines oversized seeded, interleaved typography, a diagonal accent
-plane, a shared original `ConstructionMark`, and secondary pixel-globe artwork. The config controls name lines, copy,
-typography, and globe options. There is no React runtime or vendored React Bits
+plane, and a shared original `ConstructionMark`. The config controls name lines, copy
+and typography. There is no React runtime or vendored React Bits
 component. Decorative motion must not alter the semantic heading or require
 animation before content can be read. The short local pin applies only to
 sufficiently large, motion-enabled viewports.
 
-`SectionTransition.astro` adds a configured thought line and a chapter-specific
-arrangement of that same mark before subsequent sections. `section-motion.ts`
-drives its local progress; reduced motion leaves it static and print omits it.
-
 The project exhibition uses `[data-project-exhibition]`, a sticky `[data-project-pin]`, and a `[data-project-track]` holding the original articles. The controller enables `data-project-scroll="true"` for sufficiently large motion-enabled viewports and derives `--project-travel` from the row's overflow. Vertical scroll translates the row; active-project state and the readout follow its progress. Mobile, short viewports, reduced-motion, no-JS, and print keep stacked content rather than clipped slides.
 
-Skill filtering, expanded records, gallery view changes, fonts, and resize events
+Skill filtering, expanded records, fonts, and resize events
 can change document geometry. Components dispatch `portfolio:layout` when
 appropriate so the controller can refresh measurements. Native dialogs pause
 background smoothing while leaving internal scrolling native. Runtime
@@ -108,23 +101,17 @@ without removing the underlying document.
 
 `Lightbox.astro` is a native `<dialog>`, driven by `src/scripts/lightbox.ts` from any `[data-lightbox]` trigger. With View Transitions available, the thumbnail gets `view-transition-name: lightbox-media`, the dialog image carries the same name, and the browser morphs between the two; otherwise the dialog opens instantly. The viewer closes from the close button, a backdrop click, or Escape, and returns focus to the trigger. Reduced-motion users always get the instant path.
 
-## Dialogs and gallery
+## Dialogs
 
-`IndexDialog` is a searchable native command palette over the build-time CV index; `Cmd/Ctrl+K` or `/` opens it. `ProjectCase` renders full case records from the same CV data in a native dialog with previous/next navigation. `PosterStudio` is independent. No dialog moves a document section out of its place.
+`IndexDialog` is a native full-screen section index with contact and print links; `Cmd/Ctrl+K` opens it. `ProjectCase` renders full case records from the same CV data in a native dialog with previous/next navigation. No dialog moves a document section out of its place.
 
-`Images.astro` provides the draggable PhotoBoard and a native horizontally
-scrolling strip. `photo-board.ts` and `strip.ts` control those presentations;
-the shared lightbox uses their image sources and captions. Reduced-motion strip
-navigation is instant. Lightbox close-event cleanup also releases page locks
-when printing closes the dialog from outside its ordinary UI.
+Lightbox close-event cleanup also releases page locks when printing closes the
+dialog from outside its ordinary UI.
 
-The shipped demo assets are original SVG illustrations for neutral example
-content, not fictional screenshots presented as real client projects. Users can
-reference their own public assets or remote image URLs through configuration.
+## Print and PDF
 
-## Poster studio and print
-
-`PosterStudio.astro` composes a seeded 1200x1600 SVG from CV data and theme tokens, then downloads it as SVG or PNG with fonts inlined. `PrintPoster.astro` is a separate A4 composition. Compact print is the default; poster mode is selected by `data-print-mode="poster"`. Because the global print stylesheet defines 11/12/13 mm page margins, `motion.ts` injects a zero-margin A4 `@page` rule while poster mode is active. Without it, Chromium pushes the poster footer onto a second page.
+Printing uses the compact print stylesheet. `scripts/cv-pdf.mjs` renders that
+same print view to `cv.pdf` with headless Chromium after a build.
 
 Print styles reset sticky positioning, exhibition translation, and reveal
 transforms. Compact print uses the same document with a dedicated masthead;

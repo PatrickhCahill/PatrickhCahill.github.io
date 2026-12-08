@@ -311,6 +311,46 @@
         color: var(--accent-text);
       }
 
+      /* A lone appendix block, such as the interests list, takes the full width. */
+      .about__appendix-block:only-child {
+        grid-column: 1 / -1;
+      }
+
+      .about__compact-list .about__interest {
+        display: grid;
+        grid-template-columns: minmax(8rem, 1fr) minmax(0, 2fr);
+        align-items: baseline;
+        gap: 0.35rem 1.5rem;
+      }
+
+      .about__interest-detail {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 0.3rem 1rem;
+        color: var(--fg-2);
+        font-size: var(--fs-small);
+        line-height: 1.5;
+      }
+
+      .about__interest-link {
+        color: var(--accent-text);
+        text-decoration: underline;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 0.2em;
+      }
+
+      .about__interest-link:hover {
+        text-decoration-thickness: 2px;
+      }
+
+      /* Inline-block keeps the arrow out of the underline. */
+      .about__interest-arrow {
+        display: inline-block;
+        margin-left: 0.3em;
+      }
+
       @media (max-width: 63.99rem) {
         .about__intro,
         .about__facts,
@@ -368,6 +408,10 @@
 
         .about__appendix {
           grid-template-columns: 1fr;
+        }
+
+        .about__compact-list .about__interest {
+          grid-template-columns: minmax(0, 1fr);
         }
 
         .about__record-list li {

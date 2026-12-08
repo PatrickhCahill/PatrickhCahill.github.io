@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import { projectCount } from '../helpers/cv'
 import { goToSection, SECTION_IDS, waitForScrollReady } from './scroll-helpers'
 
 test.describe('responsive layout', () => {
@@ -47,7 +48,8 @@ test.describe('responsive layout', () => {
     await expect(page.locator('#hero-title')).toBeInViewport()
     await expect(page.locator('.hero__explore')).toBeInViewport()
     await expect(page.locator('[data-index-open]')).toBeVisible()
-    await expect(page.locator('[data-project-exhibition]')).not.toHaveAttribute('data-project-scroll', 'true')
+    if (projectCount() > 0)
+      await expect(page.locator('[data-project-exhibition]')).not.toHaveAttribute('data-project-scroll', 'true')
 
     for (const section of SECTION_IDS) {
       await goToSection(page, section)
@@ -58,6 +60,7 @@ test.describe('responsive layout', () => {
 
   test('short desktop viewports keep projects stacked and controls reachable', async ({ page, isMobile }) => {
     test.skip(isMobile, 'Uses a short desktop viewport')
+    test.skip(projectCount() < 2, 'The research showcase is turned off or has too few entries')
     await page.setViewportSize({ width: 1280, height: 640 })
     await page.goto('./')
     await waitForScrollReady(page)

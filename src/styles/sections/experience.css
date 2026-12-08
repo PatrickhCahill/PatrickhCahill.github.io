@@ -7,8 +7,9 @@
         margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
       }
 
+      /* The year range shares the kicker's row, as in Education, so it stays put whether or not a statement follows. */
       .work-intro .kicker {
-        grid-column: 1 / -1;
+        grid-column: 1 / -2;
       }
 
       .work-intro__statement {
@@ -21,6 +22,9 @@
       }
 
       .work-intro__range {
+        grid-row: 1;
+        grid-column: -2;
+        justify-self: end;
         color: var(--accent-text);
       }
 

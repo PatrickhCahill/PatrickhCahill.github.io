@@ -5,7 +5,15 @@ import { cv } from '@/data/cv'
 import { allSections, sectionLinks, site, text } from '@/data/site'
 
 const { name } = cv.basics
-const [firstName, ...rest] = name.trim().split(/\s+|(?<=[a-z])(?=[A-Z])/)
+// Split given names from the surname so middle names and initials keep their
+// spaces ("Patrick H. / Cahill"); a single camel-case word still splits in two.
+const words = name.trim().split(/\s+/)
+const [firstName, ...rest] = words.length > 1
+  ? [
+      words.slice(0, -1).join(' '),
+      words.at(-1),
+    ]
+  : name.trim().split(/(?<=[a-z])(?=[A-Z])/)
 const lastName = rest.join('')
 const navigation = sectionLinks.filter(link => link.nav)
 ---
@@ -52,7 +60,6 @@ const navigation = sectionLinks.filter(link => link.nav)
 
   <noscript><nav class="topbar__fallback shell" aria-label={text('site.sectionIndex')}>{sectionLinks.map(link => <a href={`#${link.id}`}>{link.label}</a>)}</nav></noscript>
 
-  <div class="scroll-progress" aria-hidden="true"></div>
 </header>
 
 <script>

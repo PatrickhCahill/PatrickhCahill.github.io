@@ -27,7 +27,7 @@ export function initIndexDialog(): void {
       trigger.setAttribute('aria-expanded', String(open))
   }
 
-  const open = (trigger: HTMLElement) => {
+  const open = (trigger: HTMLElement | null) => {
     if (dialog.open && dialog.dataset.menuState !== 'closing')
       return
     const reopening = dialog.open

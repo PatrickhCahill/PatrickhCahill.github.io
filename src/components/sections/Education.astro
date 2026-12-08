@@ -1,8 +1,9 @@
 ---
 import Section from '@/components/Section.astro'
+import MathText from '@/components/ui/MathText.astro'
 import { cv } from '@/data/cv'
 import { text } from '@/data/site'
-import { formatDateRange, getYear } from '@/utils/date'
+import { formatDateRange, formatMonth, getYear } from '@/utils/date'
 
 const { education, certificates } = cv
 const meta = [
@@ -16,14 +17,23 @@ const firstYear = [...education]
 const lastYear = education.some(item => !item.endDate)
   ? text('common.present')
   : education.map(item => getYear(item.endDate)).filter(Boolean).sort().at(-1)
+// Copy left blank in cv.json hides its element; with nothing for the aside, the record takes the full width.
+const statementLines = [
+text('education.statementFirst'),
+text('education.statementLast'),
+].filter(Boolean)
+const note = text('education.note')
+const asideTitle = text('education.asideTitle')
+const asideText = text('education.aside')
+const hasAside = certificates.length > 0 || Boolean(asideTitle || asideText)
 ---
 <Section id="education" meta={meta}>
-  <div class="education">
+  <div class:list={['education', !hasAside && 'education--single']}>
     <div class="education__main">
       <header class="education__head" data-scroll>
         <div>
           <p class="kicker">{text('education.intro')}</p>
-          <h3 class="education__statement display">{text('education.statementFirst')}<br />{text('education.statementLast')}</h3>
+          {statementLines.length > 0 && <h3 class="education__statement display">{statementLines.map((line, index) => <>{index > 0 && <br />}{line}</>)}</h3>}
         </div>
         {firstYear && <span class="education__span mono">{firstYear} → {lastYear}</span>}
       </header>
@@ -55,11 +65,13 @@ const lastYear = education.some(item => !item.endDate)
                   <p class="school__meta">
                     <span>{item.studyType}</span>
                     <span aria-hidden="true"> / </span>
-                    <span>{item.area}</span>
+                    <span><MathText text={item.area} /></span>
                   </p>
                   <p class="mono school__dates">{formatDateRange(item.startDate, item.endDate, text('common.now'))}</p>
+                  {item.thesis && <p class="school__meta"><span class="meta">{text('education.thesis')}</span> <MathText text={item.thesis} /></p>}
+                  {item.supervisors && item.supervisors.length > 0 && <p class="school__meta"><span class="meta">{text('education.supervisors')}</span> {item.supervisors.join(', ')}</p>}
                   {item.score && <p class="school__meta"><span class="meta">{text('education.score')}</span> {item.score}</p>}
-                  {item.courses && item.courses.length > 0 && <p class="school__meta"><span class="meta">{text('education.courses')}</span> {item.courses.join(' / ')}</p>}
+                  {item.courses && item.courses.length > 0 && <p class="school__meta"><span class="meta">{text('education.courses')}</span> {item.courses.map((course, courseIndex) => <>{courseIndex > 0 && ' / '}<MathText text={course} /></>)}</p>}
                 </div>
               </li>
             )
@@ -67,12 +79,11 @@ const lastYear = education.some(item => !item.endDate)
         }
       </ol>
 
-      <p class="education__note mono" data-scroll>
-        {text('education.note')}
-      </p>
+      {note && <p class="education__note mono" data-scroll>{note}</p>}
     </div>
 
-    <aside class="education__aside" aria-label={text('education.certification')}>
+    {hasAside && (
+<aside class="education__aside" aria-label={text('education.certification')}>
       {
         certificates.length > 0 && (
           <div class="certs" data-scroll="right">
@@ -109,7 +120,7 @@ const lastYear = education.some(item => !item.endDate)
                     </div>
                     <div>
                       <dt class="meta">{text('education.issued')}</dt>
-                      <dd>{certificate.date.slice(0, 7).replace('-', '.')}</dd>
+                      <dd>{formatMonth(certificate.date)}</dd>
                     </div>
                   </dl>
                   {certificate.url && (
@@ -125,13 +136,14 @@ const lastYear = education.some(item => !item.endDate)
         )
       }
 
-      <div class="education__aside-note" data-scroll="right">
-        <span class="mono">{text('education.asideTitle')}</span>
-        <p>
-          {text('education.aside')}
-        </p>
-      </div>
+      {(asideTitle || asideText) && (
+        <div class="education__aside-note" data-scroll="right">
+          {asideTitle && <span class="mono">{asideTitle}</span>}
+          {asideText && <p>{asideText}</p>}
+        </div>
+      )}
     </aside>
+)}
   </div>
 </Section>
 

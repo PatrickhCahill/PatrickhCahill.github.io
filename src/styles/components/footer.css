@@ -1,5 +1,4 @@
 @layer components {
-    .footer__theme { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; border-top: 1px solid var(--ink-fg-3); margin-top: 1.5rem; padding-top: 1.5rem; color: var(--ink-fg-2); font-size: 0.72rem; }
     .footer {
         position: relative;
         z-index: 1;
@@ -42,7 +41,7 @@
 
       .footer__grid {
         display: grid;
-        grid-template-columns: 1.2fr 1fr 1.4fr 0.8fr;
+        grid-template-columns: 1.2fr 1.4fr 0.8fr;
         gap: clamp(1.5rem, 4vw, 4rem);
         padding-block: clamp(2rem, 4vw, 3.5rem);
         border-bottom: 1px solid color-mix(in oklab, var(--ink-fg) 25%, transparent);
@@ -70,14 +69,6 @@
         color: var(--ink-fg-2);
         font-size: var(--fs-small);
         line-height: 1.55;
-      }
-
-      .footer__tagline {
-        color: var(--ink-fg-3);
-        font-family: var(--font-mono);
-        font-size: var(--fs-label);
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
       }
 
       .footer__links {

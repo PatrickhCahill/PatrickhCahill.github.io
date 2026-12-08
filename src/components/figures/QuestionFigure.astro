@@ -1,0 +1,84 @@
+---
+import type { FigureView } from '@/utils/figures/kit'
+import MathText from '@/components/ui/MathText.astro'
+import { text } from '@/data/site'
+
+interface LegendItem {
+  label: string
+  swatch: 'accent' | 'line' | 'thin' | 'faint'
+  /** Names the label when the slider rewrites it. */
+  part?: string
+}
+
+interface Props {
+  kind: string
+  /** The page's own copy animates and has a slider; a copy elsewhere, such as in the details dialog, shows the finished frame. */
+  interactive: boolean
+  legend: LegendItem[]
+  slider: {
+    label: string
+    low: string
+    high: string
+    count: number
+    index: number
+  }
+  /** The slider stop the build draws. */
+  view: FigureView
+  caption: string
+}
+
+const { kind, interactive, legend, slider, view, caption } = Astro.props
+const inputId = `qfig-${kind}-input`
+---
+<figure class:list={['qfig', `qfig--${kind}`]} data-qfig={interactive ? kind : undefined}>
+  <div class="qfig__panels">
+    <slot />
+  </div>
+
+  <ul class="qfig__legend">
+    {legend.map(item => (
+      <li>
+        <span class:list={['qfig__swatch', `qfig__swatch--${item.swatch}`]} aria-hidden="true"></span>
+        <span data-qfig-part={item.part}>{item.label}</span>
+      </li>
+    ))}
+  </ul>
+
+  {interactive && (
+    <div class="qfig__controls" data-qfig-part="controls" hidden>
+      <label class="qfig__label mono" for={inputId}>
+        {slider.label} <output class="qfig__value" data-qfig-part="value" for={inputId}>{view.text.value}</output>
+      </label>
+      <div class="qfig__range">
+        <span class="mono" aria-hidden="true">{slider.low}</span>
+        <input
+          id={inputId}
+          type="range"
+          min="0"
+          max={slider.count - 1}
+          step="1"
+          value={slider.index}
+          aria-valuetext={view.spoken}
+          data-qfig-part="input"
+        />
+        <span class="mono" aria-hidden="true">{slider.high}</span>
+      </div>
+      <button class="btn qfig__replay" type="button" data-qfig-part="replay">{text('figure.replay')}</button>
+    </div>
+  )}
+
+  <figcaption class="qfig__caption">
+    <p class="qfig__readout" data-qfig-part="readout" aria-live={interactive ? 'polite' : undefined}>{view.text.readout}</p>
+    {caption && <p><MathText text={caption} /></p>}
+  </figcaption>
+</figure>
+
+<script>
+  import { initQuestionFigures } from '@/scripts/question-figure'
+
+  initQuestionFigures()
+</script>
+
+<style is:global>
+  @import "../../styles/components/question-figure.css";
+</style>

@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { cv } from '../helpers/cv'
+import { cv, projectCount } from '../helpers/cv'
 
 test.describe('site loader', () => {
   test('overlapping color plates resolve into the page and release interaction', async ({ page }) => {
@@ -92,7 +92,7 @@ test.describe('site loader', () => {
   }
 
   test('stalled fonts time out without blocking the document or its project fragment', async ({ page, isMobile }) => {
-    test.skip(isMobile || !cv.site.loader.enabled || cv.projects.length < 2, 'One desktop check covers shared font readiness and a project fragment')
+    test.skip(isMobile || !cv.site.loader.enabled || projectCount() < 2, 'One desktop check covers shared font readiness and a project fragment')
     let releaseFonts!: () => void
     const fonts = new Promise<void>((resolve) => {
       releaseFonts = resolve
@@ -119,7 +119,7 @@ test.describe('site loader', () => {
   })
 
   test('project fragments survive the loader and resolve to the correct content', async ({ page }) => {
-    test.skip(cv.projects.length < 2, 'Deep-link coverage requires a second project')
+    test.skip(projectCount() < 2, 'Deep-link coverage requires a second project')
     await page.goto('./#project-2')
     await expect(page.locator('html')).toHaveAttribute('data-loader-ready', 'true', { timeout: 12_000 })
     await expect(page.locator('html')).toHaveAttribute('data-scroll-ready', 'true')

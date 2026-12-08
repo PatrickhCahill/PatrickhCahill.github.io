@@ -59,11 +59,9 @@ function paint(trigger: HTMLAnchorElement): void {
   if (viewer.total)
     viewer.total.textContent = String(group.length).padStart(2, '0')
   if (viewer.series) {
-    viewer.series.textContent = groupName === 'gallery'
-      ? uiText('lightbox.gallery')
-      : groupName === 'projects'
-        ? uiText('lightbox.projects')
-        : uiText('lightbox.archive')
+    viewer.series.textContent = groupName === 'projects'
+      ? uiText('lightbox.projects')
+      : uiText('lightbox.archive')
   }
 
   const single = group.length < 2

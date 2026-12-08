@@ -10,16 +10,6 @@
   margin-block: 3rem 2rem;
 }
 
-.marquee {
-  border-block-width: 1px;
-}
-
-.marquee__group {
-  padding-block: 1.1rem;
-  font-size: clamp(1.5rem, 2.6vw, 2.8rem);
-  letter-spacing: -0.015em;
-}
-
 .btn {
   border-width: 1px;
 }

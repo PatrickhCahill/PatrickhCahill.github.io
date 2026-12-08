@@ -6,6 +6,10 @@
         align-items: start;
       }
 
+      .education.education--single {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
       .education__head {
         display: flex;
         flex-wrap: wrap;

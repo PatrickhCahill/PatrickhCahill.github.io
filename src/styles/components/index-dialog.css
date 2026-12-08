@@ -115,78 +115,6 @@
     letter-spacing: 0.02em;
   }
 
-  .index-dialog__find {
-    position: sticky;
-    top: 0;
-    z-index: 2;
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    align-items: center;
-    column-gap: 0.9rem;
-    padding-block: 1rem 0.85rem;
-    border-bottom: 1px solid color-mix(in oklab, var(--ink-fg) 22%, transparent);
-    background: var(--ink-panel);
-  }
-
-  .index-dialog__find-label {
-    color: var(--ink-fg-3);
-  }
-
-  .index-dialog__find-input {
-    width: 100%;
-    min-width: 0;
-    padding: 0.3rem 0;
-    border: 0;
-    border-bottom: 2px solid color-mix(in oklab, var(--ink-fg) 32%, transparent);
-    border-radius: 0;
-    background: transparent;
-    color: var(--ink-fg);
-    font-family: var(--font-mono);
-    font-size: clamp(0.95rem, 1.5vw, 1.2rem);
-    letter-spacing: 0.02em;
-    appearance: none;
-    transition: border-color 0.2s var(--ease-out);
-  }
-
-  .index-dialog__find-input::placeholder {
-    color: color-mix(in oklab, var(--ink-fg) 55%, transparent);
-  }
-
-  .index-dialog__find-input::-webkit-search-cancel-button {
-    appearance: none;
-  }
-
-  .index-dialog__find-input:focus-visible {
-    border-color: var(--accent-lit);
-    outline: 2px solid var(--accent-lit);
-    outline-offset: 3px;
-  }
-
-  .index-dialog__find-hint {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.3rem;
-    color: var(--ink-fg-3);
-  }
-
-  .index-dialog__find-hint kbd {
-    display: inline-block;
-    padding: 0.1rem 0.35rem;
-    border: 1px solid currentColor;
-    font-family: var(--font-mono);
-    font-size: 0.65rem;
-    line-height: 1.4;
-  }
-
-  .index-dialog__find-status {
-    color: var(--ink-fg-2);
-    overflow-wrap: anywhere;
-  }
-
-  .index-dialog__find-status:not(:empty) {
-    padding-block: 0.7rem;
-  }
-
   .index-dialog__list {
     border-top: 2px solid color-mix(in oklab, var(--ink-fg) 45%, transparent);
   }
@@ -245,75 +173,6 @@
     min-width: 0;
   }
 
-  .index-dialog__results {
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
-  }
-
-  .index-dialog__empty {
-    max-width: 36ch;
-    color: var(--ink-fg-2);
-    font-size: var(--fs-small);
-    line-height: 1.5;
-  }
-
-  .index-dialog__group {
-    display: flex;
-    flex-direction: column;
-    gap: 0.4rem;
-  }
-
-  .index-dialog__group-title {
-    color: var(--accent-lit);
-  }
-
-  .index-dialog__hits {
-    border-top: 2px solid color-mix(in oklab, var(--ink-fg) 45%, transparent);
-  }
-
-  .index-dialog__hit-link {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: baseline;
-    gap: 1rem;
-    padding: 0.55rem 0.35rem;
-    border-bottom: 1px solid color-mix(in oklab, var(--ink-fg) 24%, transparent);
-    transition:
-      background-color 0.2s var(--ease-out),
-      color 0.2s var(--ease-out),
-      padding-left 0.2s var(--ease-out);
-  }
-
-  .index-dialog__hit-link:hover,
-  .index-dialog__hit-link:focus-visible,
-  .index-dialog__hit.is-active .index-dialog__hit-link {
-    background: var(--accent);
-    color: var(--on-accent);
-    padding-left: 0.8rem;
-  }
-
-  .index-dialog__hit-label {
-    font-family: var(--font-display);
-    font-size: clamp(1.15rem, 2vw, 1.7rem);
-    line-height: 1;
-    overflow-wrap: anywhere;
-  }
-
-  .index-dialog__hit-meta {
-    color: var(--ink-fg-3);
-    font-size: var(--fs-label);
-    letter-spacing: 0.06em;
-    text-align: right;
-    text-transform: none;
-  }
-
-  .index-dialog__hit-link:hover .index-dialog__hit-meta,
-  .index-dialog__hit-link:focus-visible .index-dialog__hit-meta,
-  .index-dialog__hit.is-active .index-dialog__hit-meta {
-    color: var(--on-accent);
-  }
-
   .index-dialog__aside {
     display: flex;
     flex-direction: column;
@@ -370,13 +229,6 @@
     letter-spacing: 0;
   }
 
-  .index-dialog__colophon {
-    margin-top: 0.35rem;
-    color: var(--ink-fg-2);
-    font-size: var(--fs-small);
-    line-height: 1.5;
-  }
-
   .index-dialog__print {
     display: flex;
     flex-wrap: wrap;
@@ -384,7 +236,10 @@
     margin-top: 0.35rem;
   }
 
-  .index-dialog__print button {
+  .index-dialog__print button,
+  .index-dialog__print a {
+    display: inline-flex;
+    align-items: center;
     min-height: 2rem;
     padding: 0.3rem 0.5rem;
     border: 1px solid color-mix(in oklab, var(--ink-fg) 35%, transparent);
@@ -396,7 +251,8 @@
     text-transform: uppercase;
   }
 
-  .index-dialog__print button:hover {
+  .index-dialog__print button:hover,
+  .index-dialog__print a:hover {
     border-color: var(--accent-lit);
     color: var(--accent-lit);
   }
@@ -464,24 +320,6 @@
 
     .index-dialog__close span[aria-hidden="true"] {
       display: none;
-    }
-
-    .index-dialog__find {
-      column-gap: 0.65rem;
-      padding-block: 0.8rem 0.7rem;
-    }
-
-    .index-dialog__find-hint-text {
-      display: none;
-    }
-
-    .index-dialog__hit-link {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 0.2rem;
-    }
-
-    .index-dialog__hit-meta {
-      text-align: left;
     }
 
     .index-dialog__body {

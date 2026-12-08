@@ -62,8 +62,7 @@ export function initHeroTimeline(desktop: boolean, headerHeight: () => number): 
   const hero = document.querySelector<HTMLElement>('.hero')
   if (!hero)
     return
-  const visual = hero.querySelector<HTMLElement>('[data-hero-visual], .hero__portrait')
-  const construction = hero.querySelector('[data-hero-construction]')
+  const visual = hero.querySelector<HTMLElement>('.hero__portrait')
   if (window.scrollY < 20 && !window.location.hash) {
     gsap.fromTo(hero.querySelectorAll('[data-hero-letter]'), { yPercent: 48, opacity: 0, rotation: 4 }, {
       yPercent: 0,
@@ -122,14 +121,6 @@ export function initHeroTimeline(desktop: boolean, headerHeight: () => number): 
       rotation: desktop
         ? -5
         : 6,
-      ease: 'none',
-    }, 0)
-  }
-  if (construction) {
-    timeline.to(construction, {
-      yPercent: -12,
-      rotation: 24,
-      scale: 0.84,
       ease: 'none',
     }, 0)
   }
@@ -298,7 +289,7 @@ function initProjectTimelines(main: HTMLElement): void {
 }
 
 function initMaterialTimelines(main: HTMLElement): void {
-  for (const seal of main.querySelectorAll('.cert__seal, [data-contact-seal]')) {
+  for (const seal of main.querySelectorAll('.cert__seal')) {
     gsap.fromTo(seal, { rotation: -28 }, {
       rotation: 16,
       ease: 'none',
@@ -372,16 +363,4 @@ export function initSectionTimelines(main: HTMLElement): void {
   initProjectTimelines(main)
   initMaterialTimelines(main)
   initContactTimeline(main)
-  for (const transition of main.querySelectorAll('[data-chapter-transition]')) {
-    gsap.fromTo(transition, { '--bridge-progress': 0 }, {
-      '--bridge-progress': 1,
-      'ease': 'none',
-      'scrollTrigger': {
-        trigger: transition,
-        start: 'top 92%',
-        end: 'bottom 30%',
-        scrub: 0.75,
-      },
-    })
-  }
 }

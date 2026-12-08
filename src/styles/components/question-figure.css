@@ -1,0 +1,320 @@
+@layer components {
+
+  .qfig {
+    container: qfig / inline-size;
+    position: relative;
+    display: grid;
+    gap: 1rem;
+    min-width: 0;
+    margin: 0;
+    padding: clamp(0.9rem, 2vw, 1.4rem);
+    border: 1px solid var(--line);
+    background: var(--bg-2);
+  }
+
+  .qfig__panels {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: 1rem 1.25rem;
+    align-items: start;
+  }
+
+  .qfig__panel--lead {
+    grid-row: span 2;
+  }
+
+  /* Titles and legend name variables (x, ε, λ, σ), so they keep their case: uppercase would turn λ into Λ. */
+  .qfig__title {
+    margin: 0 0 0.4rem;
+    color: var(--fg-2);
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.02em;
+  }
+
+  .qfig__svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  .qfig__svg text {
+    fill: var(--fg-3);
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+  }
+
+  .qfig__axis line {
+    stroke: var(--line);
+    stroke-width: 1;
+  }
+
+  .qfig__axis .qfig__grid {
+    stroke-dasharray: 1 3;
+  }
+
+  .qfig__svg .qfig__axis-name {
+    fill: var(--fg-2);
+    font-style: italic;
+  }
+
+  /* A halo in the panel colour keeps labels legible where lines run beneath them. */
+  .qfig__svg .qfig__band,
+  .qfig__svg .qfig__note {
+    fill: var(--fg-2);
+    paint-order: stroke;
+    stroke: var(--bg-2);
+    stroke-width: 3px;
+    stroke-linejoin: round;
+  }
+
+  .qfig__line, .qfig__backdrop, .qfig__voters, .qfig__floor, .qfig__guide, .qfig__zero {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .qfig__line--accent {
+    stroke: var(--accent);
+    stroke-width: 1.6;
+  }
+
+  .qfig__line--limit {
+    stroke: var(--fg);
+    stroke-width: 1.1;
+  }
+
+  .qfig__line--thin {
+    stroke: var(--fg-3);
+    stroke-width: 1;
+  }
+
+  .qfig__line--dashed {
+    stroke: var(--fg-2);
+    stroke-width: 1.1;
+    stroke-dasharray: 4 3;
+  }
+
+  .qfig__line--party {
+    stroke: var(--accent);
+    stroke-width: 3;
+  }
+
+  .qfig__backdrop {
+    stroke: var(--fg);
+    stroke-opacity: 0.13;
+    stroke-width: 0.7;
+  }
+
+  .qfig__voters {
+    stroke: var(--fg);
+    stroke-opacity: 0.4;
+    stroke-width: 0.6;
+  }
+
+  /* A traced path has pathLength 1: the player draws it by shortening its dash offset. */
+  .qfig [data-qfig-trace] {
+    stroke-dasharray: 1 2;
+  }
+
+  .qfig__bars rect {
+    fill: var(--accent);
+    fill-opacity: 0.4;
+  }
+
+  .qfig__bars--faint rect {
+    fill: var(--fg);
+    fill-opacity: 0.14;
+  }
+
+  .qfig__floor {
+    stroke: var(--fg-3);
+    stroke-width: 1;
+    stroke-dasharray: 2 2;
+  }
+
+  .qfig__guide {
+    stroke: var(--fg-3);
+    stroke-width: 1;
+    stroke-dasharray: 1 2;
+  }
+
+  .qfig__zero {
+    stroke: var(--fg-2);
+    stroke-width: 1;
+  }
+
+  .qfig__dot {
+    fill: var(--fg-3);
+  }
+
+  .qfig__marker {
+    fill: var(--accent);
+    stroke: var(--bg-2);
+    stroke-width: 1.5;
+  }
+
+  .qfig__marker--hollow {
+    fill: var(--bg-2);
+    stroke: var(--fg);
+  }
+
+  /* Until the animation starts, keep its moving parts out of view so the finished frame does not flash first. */
+  .qfig.is-pending .qfig__live {
+    visibility: hidden;
+  }
+
+  .qfig__legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.5rem;
+    margin: 0;
+    padding: 0;
+    color: var(--fg-2);
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.02em;
+    list-style: none;
+  }
+
+  .qfig__legend li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .qfig__swatch {
+    display: inline-block;
+    flex-shrink: 0;
+    width: 1.4rem;
+    height: 1.5px;
+    background: var(--fg);
+  }
+
+  .qfig__swatch--accent {
+    height: 3px;
+    background: var(--accent);
+  }
+
+  .qfig__swatch--thin {
+    height: 1px;
+    opacity: 0.6;
+  }
+
+  .qfig__swatch--faint {
+    height: 6px;
+    opacity: 0.18;
+  }
+
+  .qfig__controls {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 0.75rem 1.25rem;
+    align-items: center;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .qfig__controls[hidden] {
+    display: none;
+  }
+
+  .qfig__label {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    color: var(--fg-3);
+    font-size: 0.6rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .qfig__value {
+    min-width: 4.6em;
+    color: var(--fg);
+    font-family: var(--font-mono);
+    font-size: 0.95rem;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  .qfig__range {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 0.6rem;
+    align-items: center;
+    color: var(--fg-3);
+    font-size: 0.55rem;
+    text-transform: uppercase;
+  }
+
+  .qfig__range input {
+    width: 100%;
+    min-height: 2.75rem;
+    margin: 0;
+    accent-color: var(--accent);
+  }
+
+  .qfig__replay.btn {
+    min-height: 2.75rem;
+    padding-inline: 0.9rem;
+    border-width: 1px;
+    font-size: 0.6rem;
+  }
+
+  .qfig__caption {
+    display: grid;
+    gap: 0.5rem;
+    max-width: 72ch;
+    color: var(--fg-3);
+    font-size: 0.78rem;
+    line-height: 1.55;
+  }
+
+  .qfig__caption p {
+    margin: 0;
+  }
+
+  .qfig__caption .qfig__readout {
+    color: var(--fg);
+    font-size: 0.9rem;
+  }
+
+  @container qfig (max-width: 34rem) {
+
+    .qfig__panels {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .qfig__panel--lead {
+      grid-row: auto;
+    }
+
+    .qfig__controls {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .qfig__replay.btn {
+      justify-self: start;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+
+    .qfig .qfig__replay.btn {
+      display: none;
+    }
+  }
+
+  @media print {
+
+    .qfig.is-pending .qfig__live {
+      visibility: visible;
+    }
+
+    .qfig__controls {
+      display: none;
+    }
+  }
+}

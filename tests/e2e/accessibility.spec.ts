@@ -81,7 +81,7 @@ test.describe('accessibility', () => {
           .map(element => element.className),
       )).toEqual([])
       await exposeClippedControls(page, id)
-      await assertNoSevereViolations(page, [`#${id}`, '.topbar', '.rail'])
+      await assertNoSevereViolations(page, [`#${id}`, '.topbar'])
     }
   })
 

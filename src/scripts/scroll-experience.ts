@@ -80,18 +80,10 @@ function updateSectionState(context: ScrollContext): void {
   }
 
   const progress = gsap.utils.clamp(0, 1, (marker - active.top) / Math.max(1, active.height))
-  const pageProgress = gsap.utils.clamp(0, 1, window.scrollY / Math.max(1, context.root.scrollHeight - window.innerHeight))
   context.root.dataset.activeSection = active.id
-  context.root.style.setProperty('--page-progress', String(pageProgress))
 
   syncNavigation(context, active.id)
 
-  const bar = document.querySelector<HTMLElement>('.scroll-progress')
-  if (bar)
-    bar.style.transform = `scaleX(${pageProgress})`
-
-  const footer = document.querySelector<HTMLElement>('.footer')
-  context.root.classList.toggle('rail-hidden', Boolean(footer && footer.getBoundingClientRect().top < window.innerHeight * 0.85))
   document.dispatchEvent(new CustomEvent('portfolio:section', {
     detail: {
       id: active.id,
@@ -118,14 +110,15 @@ function cancelNavigation(context: ScrollContext): void {
   context.retargetNavigation = undefined
 }
 
-function rememberReadingPosition(context: ScrollContext): void {
+/** Hold the reader's place across a reflow: at the project they are reading, or with `exact`, at the same point in the section. */
+function rememberReadingPosition(context: ScrollContext, exact = false): void {
   if (!context.root.dataset.scrollReady || context.resumeTarget || context.readingPosition)
     return
   const section = context.sections.find(item => item.id === context.activeId)
   if (!section)
     return
   cancelNavigation(context)
-  if (section.id === 'projects') {
+  if (section.id === 'projects' && !exact) {
     const panels = [
       ...context.main.querySelectorAll<HTMLElement>('[data-project]'),
     ]
@@ -326,7 +319,7 @@ function initSmoothing(context: ScrollContext): () => void {
     syncTouch: false,
     duration: 0.95,
     wheelMultiplier: 0.85,
-    prevent: node => Boolean(node.closest('dialog, [data-lenis-prevent], .gallery__scroller')),
+    prevent: node => Boolean(node.closest('dialog, [data-lenis-prevent]')),
   })
   context.lenis = lenis
   const tick = (time: number) => lenis.raf(time * 1000)
@@ -388,7 +381,7 @@ export function initScrollExperience(): void {
       height: 0,
     })),
     links: [
-      ...document.querySelectorAll<HTMLAnchorElement>('.topbar__nav a, [data-rail-link]'),
+      ...document.querySelectorAll<HTMLAnchorElement>('.topbar__nav a'),
     ],
     navigationTarget: hashTarget(initialHash)?.id,
     navigationTimer: undefined,
@@ -454,6 +447,12 @@ export function initScrollExperience(): void {
   let readyTimer = 0
   const finish = () => {
     if (ready) {
+      // Late fonts and images reflow the text, often while section reveals
+      // suppress native scroll anchoring. Hold the reader's place using the
+      // geometry cached before the reflow; the refresh retargets a navigation
+      // still in flight.
+      if (!context.navigationTarget && !document.querySelector('dialog[open]'))
+        rememberReadingPosition(context, true)
       refresh(context, true)
       return
     }

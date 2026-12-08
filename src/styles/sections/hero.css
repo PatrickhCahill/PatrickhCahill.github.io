@@ -46,16 +46,25 @@
   isolation: isolate;
 }
 
-.hero__construction {
+.hero__portrait {
   position: absolute;
-  z-index: 0;
-  width: min(32vw,39svh);
-  right: 11%;
-  top: -2%;
-  color: var(--fg);
-  opacity: 1;
-  rotate: -16deg;
-  pointer-events: none;
+  z-index: 1;
+  top: 0;
+  right: 1.5rem;
+  width: min(17vw,30svh);
+  aspect-ratio: 4 / 5;
+  margin: 0;
+  border: 4px solid var(--fg);
+  background: var(--bg-2);
+  box-shadow: .7rem .7rem 0 var(--fg);
+  rotate: -3deg;
+}
+
+.hero__portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .hero__plane {
@@ -202,11 +211,6 @@
   font-weight: 500;
 }
 
-.hero__visual {
-  width: min(100%,19svh,12rem);
-  align-self: end;
-  color: var(--fg);
-}
 
 .hero__bottom {
   display: flex;
@@ -247,6 +251,15 @@
   gap: .3rem;
 }
 
+/* With no metrics, the profiles and the print button share one row across the bar. */
+.hero__utility:only-child {
+  flex: 1 1 100%;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: .5rem 1.5rem;
+}
+
 .hero__profiles {
   display: flex;
   gap: .5rem 1rem;
@@ -271,6 +284,8 @@
   background: transparent;
   font-size: .6rem;
   color: var(--fg-2);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .hero__profiles a:hover,.hero__print:hover {
@@ -339,10 +354,8 @@
     font-size: min(calc(43svh / var(--name-lines)),calc(93cqw / var(--name-units)));
   }
 
-  .hero__construction {
-    width: 33%;
-    top: 5%;
-    right: 10%;
+  .hero__portrait {
+    width: min(24vw,30svh);
   }
 }
 
@@ -383,11 +396,13 @@
     margin-left: 2%;
   }
 
-  .hero__construction {
-    width: 28%;
-    top: 3%;
-    right: 0;
-    opacity: .15;
+  .hero__portrait {
+    top: auto;
+    bottom: 1.7rem;
+    right: .5rem;
+    width: 40%;
+    border-width: 3px;
+    box-shadow: .45rem .45rem 0 var(--fg);
   }
 
   .hero__plane {
@@ -415,10 +430,6 @@
     padding: .85rem 0 .2rem;
   }
 
-  .hero__visual {
-    order: 1;
-    width: 100%;
-  }
 
   .hero__role {
     font-size: 1.03rem;
@@ -487,16 +498,22 @@
 
 @media (max-height:44.99rem) and (min-width:48rem) {
 
-  .hero__construction {
-    width: 29%;
+  .hero__portrait {
+    width: min(11vw,20svh);
+    box-shadow: .45rem .45rem 0 var(--fg);
   }
 
-  .hero__visual {
-    max-width: 10rem;
-  }
 
   .hero__name {
     font-size: min(14rem,calc(93cqw / var(--name-units)));
+  }
+}
+
+/* Too short for the portrait to clear the role card: the name and role take priority. */
+@media (max-height:41.99rem) and (min-width:48rem) {
+
+  .hero__portrait {
+    display: none;
   }
 }
 

@@ -67,7 +67,7 @@
               "maximum": 10000
             },
             "label": {
-              "default": "Constructa",
+              "default": "Portfolio",
               "type": "string",
               "minLength": 1,
               "maxLength": 40
@@ -116,7 +116,7 @@
               "minLength": 1
             },
             "imageAlt": {
-              "default": "Constructa - a constructivist portfolio theme for Astro",
+              "default": "",
               "type": "string"
             },
             "twitterHandle": {
@@ -142,19 +142,7 @@
               "default": true,
               "type": "boolean"
             },
-            "sectionTransitions": {
-              "default": true,
-              "type": "boolean"
-            },
             "projectExhibition": {
-              "default": true,
-              "type": "boolean"
-            },
-            "cursor": {
-              "default": true,
-              "type": "boolean"
-            },
-            "blueprint": {
               "default": true,
               "type": "boolean"
             },
@@ -162,19 +150,16 @@
               "default": true,
               "type": "boolean"
             },
-            "posterStudio": {
-              "default": true,
-              "type": "boolean"
-            },
             "print": {
               "default": true,
               "type": "boolean"
             },
-            "themeSwitch": {
-              "default": true,
+            "cvPdf": {
+              "default": false,
+              "description": "Link to /cv.pdf, generated from the print view by `pnpm run cv:pdf`.",
               "type": "boolean"
             },
-            "marquee": {
+            "themeSwitch": {
               "default": true,
               "type": "boolean"
             }
@@ -190,10 +175,6 @@
               "type": "integer",
               "minimum": 1900,
               "maximum": 2200
-            },
-            "showAttribution": {
-              "default": true,
-              "type": "boolean"
             }
           },
           "additionalProperties": false
@@ -296,51 +277,9 @@
           },
           "additionalProperties": false
         },
-        "globe": {
-          "default": {},
-          "type": "object",
-          "properties": {
-            "enabled": {
-              "default": true,
-              "type": "boolean"
-            },
-            "autoRotate": {
-              "default": true,
-              "type": "boolean"
-            },
-            "speed": {
-              "default": 0.12,
-              "type": "number",
-              "minimum": 0,
-              "maximum": 2
-            },
-            "dotSize": {
-              "default": 2.2,
-              "type": "number",
-              "minimum": 1,
-              "maximum": 8
-            },
-            "latitude": {
-              "default": 51.5,
-              "type": "number",
-              "minimum": -90,
-              "maximum": 90
-            },
-            "longitude": {
-              "default": -0.12,
-              "type": "number",
-              "minimum": -180,
-              "maximum": 180
-            },
-            "label": {
-              "default": "Based here. Building everywhere.",
-              "type": "string"
-            }
-          },
-          "additionalProperties": false
-        },
         "marquee": {
           "default": [],
+          "description": "Short topic tags. Used on the social card made by `pnpm run brand-assets`.",
           "type": "array",
           "items": {
             "type": "string"
@@ -392,6 +331,16 @@
           "tone": "paper"
         },
         {
+          "id": "publications",
+          "label": "Papers & talks",
+          "title": "Papers & talks",
+          "kicker": "Publications and presentations",
+          "tagline": "Bibliography",
+          "enabled": false,
+          "nav": false,
+          "tone": "paper"
+        },
+        {
           "id": "education",
           "label": "Education",
           "title": "Education",
@@ -412,16 +361,6 @@
           "tone": "ink"
         },
         {
-          "id": "gallery",
-          "label": "Gallery",
-          "title": "Field notes",
-          "kicker": "Looking outside the screen",
-          "tagline": "Contact sheet",
-          "enabled": true,
-          "nav": false,
-          "tone": "paper"
-        },
-        {
           "id": "contact",
           "label": "Contact",
           "title": "Contact",
@@ -433,7 +372,7 @@
         }
       ],
       "minItems": 1,
-      "maxItems": 8,
+      "maxItems": 9,
       "type": "array",
       "items": {
         "type": "object",
@@ -445,9 +384,9 @@
               "about",
               "experience",
               "projects",
+              "publications",
               "education",
               "skills",
-              "gallery",
               "contact"
             ]
           },
@@ -577,13 +516,6 @@
             "Operating principle"
           ]
         },
-        "about.publications": {
-          "type": "string",
-          "description": "Interface copy: about.publications. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Publications"
-          ]
-        },
         "about.record": {
           "type": "string",
           "description": "Interface copy: about.record. Keep any {placeholder} tokens intact.",
@@ -624,181 +556,6 @@
           "description": "Interface copy: about.values. Keep any {placeholder} tokens intact.",
           "examples": [
             "Values"
-          ]
-        },
-        "blueprint.breakpoint": {
-          "type": "string",
-          "description": "Interface copy: blueprint.breakpoint. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Breakpoint"
-          ]
-        },
-        "blueprint.breakpointDesktop": {
-          "type": "string",
-          "description": "Interface copy: blueprint.breakpointDesktop. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "64-80 rem / desktop"
-          ]
-        },
-        "blueprint.breakpointMobile": {
-          "type": "string",
-          "description": "Interface copy: blueprint.breakpointMobile. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "< 48 rem / mobile"
-          ]
-        },
-        "blueprint.breakpointTablet": {
-          "type": "string",
-          "description": "Interface copy: blueprint.breakpointTablet. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "48-64 rem / tablet"
-          ]
-        },
-        "blueprint.breakpointWide": {
-          "type": "string",
-          "description": "Interface copy: blueprint.breakpointWide. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "80 rem + / wide"
-          ]
-        },
-        "blueprint.closeLabel": {
-          "type": "string",
-          "description": "Interface copy: blueprint.closeLabel. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Exit design inspection"
-          ]
-        },
-        "blueprint.dark": {
-          "type": "string",
-          "description": "Interface copy: blueprint.dark. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Dark"
-          ]
-        },
-        "blueprint.extraLarge": {
-          "type": "string",
-          "description": "Interface copy: blueprint.extraLarge. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Extra large"
-          ]
-        },
-        "blueprint.grid": {
-          "type": "string",
-          "description": "Interface copy: blueprint.grid. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Grid"
-          ]
-        },
-        "blueprint.gridReadout": {
-          "type": "string",
-          "description": "Interface copy: blueprint.gridReadout. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "{columns} col / {gutter} px gutter"
-          ]
-        },
-        "blueprint.heading": {
-          "type": "string",
-          "description": "Interface copy: blueprint.heading. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Design inspection"
-          ]
-        },
-        "blueprint.hint": {
-          "type": "string",
-          "description": "Interface copy: blueprint.hint. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Design inspection. Press G to toggle."
-          ]
-        },
-        "blueprint.large": {
-          "type": "string",
-          "description": "Interface copy: blueprint.large. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Large"
-          ]
-        },
-        "blueprint.light": {
-          "type": "string",
-          "description": "Interface copy: blueprint.light. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Light"
-          ]
-        },
-        "blueprint.medium": {
-          "type": "string",
-          "description": "Interface copy: blueprint.medium. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Medium"
-          ]
-        },
-        "blueprint.mode": {
-          "type": "string",
-          "description": "Interface copy: blueprint.mode. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Mode"
-          ]
-        },
-        "blueprint.offPage": {
-          "type": "string",
-          "description": "Interface copy: blueprint.offPage. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Off page"
-          ]
-        },
-        "blueprint.palette": {
-          "type": "string",
-          "description": "Interface copy: blueprint.palette. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Palette"
-          ]
-        },
-        "blueprint.scroll": {
-          "type": "string",
-          "description": "Interface copy: blueprint.scroll. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Scroll"
-          ]
-        },
-        "blueprint.section": {
-          "type": "string",
-          "description": "Interface copy: blueprint.section. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Section"
-          ]
-        },
-        "blueprint.shell": {
-          "type": "string",
-          "description": "Interface copy: blueprint.shell. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Shell / 12 col"
-          ]
-        },
-        "blueprint.small": {
-          "type": "string",
-          "description": "Interface copy: blueprint.small. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Small"
-          ]
-        },
-        "blueprint.title": {
-          "type": "string",
-          "description": "Interface copy: blueprint.title. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Spec"
-          ]
-        },
-        "blueprint.type": {
-          "type": "string",
-          "description": "Interface copy: blueprint.type. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Type"
-          ]
-        },
-        "blueprint.viewport": {
-          "type": "string",
-          "description": "Interface copy: blueprint.viewport. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Viewport"
           ]
         },
         "case.closeLabel": {
@@ -848,6 +605,90 @@
           "description": "Interface copy: case.previousLabel. Keep any {placeholder} tokens intact.",
           "examples": [
             "Previous case: {name}"
+          ]
+        },
+        "change.caption": {
+          "type": "string",
+          "description": "Interface copy: change.caption. Keep any {placeholder} tokens intact.",
+          "examples": [
+            ""
+          ]
+        },
+        "change.distance": {
+          "type": "string",
+          "description": "Interface copy: change.distance. Keep any {placeholder} tokens intact.",
+          "examples": [
+            "Distance from the OU limit, W₁, against ε"
+          ]
+        },
+        "change.driven": {
+          "type": "string",
+          "description": "Interface copy: change.driven. Keep any {placeholder} tokens intact.",
+          "examples": [
+            "Driven by Lorenz-63"
+          ]
+        },
+        "change.floor": {
+          "type": "string",
+          "description": "Interface copy: change.floor. Keep any {placeholder} tokens intact.",
+          "examples": [
+            "noise floor"
+          ]
+        },
+        "change.histogram": {
+          "type": "string",
+          "description": "Interface copy: change.histogram. Keep any {placeholder} tokens intact.",
+          "examples": [
+            "Long run: x₁ in standard deviations"
+          ]
+        },
+        "change.limit": {
+          "type": "string",
+          "description": "Interface copy: change.limit. Keep any {placeholder} tokens intact.",
+          "examples": [
+            "OU limit"
+          ]
+        },
+        "change.paths": {
+          "type": "string",
+          "description": "Interface copy: change.paths. Keep any {placeholder} tokens intact.",
+          "examples": [
+            "The slow variable x₁ over time"
+          ]
+        },
+        "change.readout": {
+          "type": "string",
+          "description": "Interface copy: change.readout. Keep any {placeholder} tokens intact.",
+          "examples": [
+            "At ε = {epsilon}, the long-run distribution of x₁ is {distance} standard deviations from the OU limit."
+          ]
+        },
+        "change.slider": {
+          "type": "string",
+          "description": "Interface copy: change.slider. Keep any {placeholder} tokens intact.",
+          "examples": [
+            "Scale separation"
+          ]
+        },
+        "change.spoken": {
+          "type": "string",
+          "description": "Interface copy: change.spoken. Keep any {placeholder} tokens intact.",
+          "examples": [
+            "epsilon {epsilon}"
+          ]
+        },
+        "change.stronger": {
+          "type": "string",
+          "description": "Interface copy: change.stronger. Keep any {placeholder} tokens intact.",
+          "examples": [
+            "Stronger"
+          ]
+        },
+        "change.weaker": {
+          "type": "string",
+          "description": "Interface copy: change.weaker. Keep any {placeholder} tokens intact.",
+          "examples": [
+            "Weaker"
           ]
         },
         "common.archive": {
@@ -1130,6 +971,20 @@
             "Copy manually"
           ]
         },
+        "contact.cv": {
+          "type": "string",
+          "description": "Interface copy: contact.cv. Keep any {placeholder} tokens intact.",
+          "examples": [
+            "CV"
+          ]
+        },
+        "contact.cvDownload": {
+          "type": "string",
+          "description": "Interface copy: contact.cvDownload. Keep any {placeholder} tokens intact.",
+          "examples": [
+            "Download PDF"
+          ]
+        },
         "contact.details": {
           "type": "string",
           "description": "Interface copy: contact.details. Keep any {placeholder} tokens intact.",
@@ -1172,25 +1027,11 @@
             "For collaborations, product work, or a good conversation. The inbox is the fastest route."
           ]
         },
-        "contact.poster": {
-          "type": "string",
-          "description": "Interface copy: contact.poster. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Make your own poster"
-          ]
-        },
         "contact.profiles": {
           "type": "string",
           "description": "Interface copy: contact.profiles. Keep any {placeholder} tokens intact.",
           "examples": [
             "Profiles"
-          ]
-        },
-        "contact.seal": {
-          "type": "string",
-          "description": "Interface copy: contact.seal. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Open to conversation"
           ]
         },
         "contact.selected": {
@@ -1240,41 +1081,6 @@
           "description": "Interface copy: contact.statusNote. Keep any {placeholder} tokens intact.",
           "examples": [
             "Thoughtful projects and good collaborators are always welcome."
-          ]
-        },
-        "cursor.drag": {
-          "type": "string",
-          "description": "Interface copy: cursor.drag. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Drag"
-          ]
-        },
-        "cursor.mail": {
-          "type": "string",
-          "description": "Interface copy: cursor.mail. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Mail"
-          ]
-        },
-        "cursor.open": {
-          "type": "string",
-          "description": "Interface copy: cursor.open. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Open"
-          ]
-        },
-        "cursor.view": {
-          "type": "string",
-          "description": "Interface copy: cursor.view. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "View"
-          ]
-        },
-        "cursor.visit": {
-          "type": "string",
-          "description": "Interface copy: cursor.visit. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Visit"
           ]
         },
         "education.aside": {
@@ -1389,6 +1195,20 @@
             "Build continuously."
           ]
         },
+        "education.supervisors": {
+          "type": "string",
+          "description": "Interface copy: education.supervisors. Keep any {placeholder} tokens intact.",
+          "examples": [
+            "Supervisors"
+          ]
+        },
+        "education.thesis": {
+          "type": "string",
+          "description": "Interface copy: education.thesis. Keep any {placeholder} tokens intact.",
+          "examples": [
+            "Thesis"
+          ]
+        },
         "education.verify": {
           "type": "string",
           "description": "Interface copy: education.verify. Keep any {placeholder} tokens intact.",
@@ -1452,18 +1272,18 @@
             "Ship the whole system, not just the surface."
           ]
         },
-        "footer.build": {
+        "figure.replay": {
           "type": "string",
-          "description": "Interface copy: footer.build. Keep any {placeholder} tokens intact.",
+          "description": "Interface copy: figure.replay. Keep any {placeholder} tokens intact.",
           "examples": [
-            "Build: Astro, GSAP, Lenis, TypeScript."
+            "Replay"
           ]
         },
-        "footer.colophon": {
+        "figure.time": {
           "type": "string",
-          "description": "Interface copy: footer.colophon. Keep any {placeholder} tokens intact.",
+          "description": "Interface copy: figure.time. Keep any {placeholder} tokens intact.",
           "examples": [
-            "Colophon"
+            "time"
           ]
         },
         "footer.contact": {
@@ -1480,13 +1300,6 @@
             "Elsewhere"
           ]
         },
-        "footer.grid": {
-          "type": "string",
-          "description": "Interface copy: footer.grid. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Grid: twelve columns, considered type, one signal."
-          ]
-        },
         "footer.index": {
           "type": "string",
           "description": "Interface copy: footer.index. Keep any {placeholder} tokens intact.",
@@ -1501,200 +1314,11 @@
             "All rights reserved"
           ]
         },
-        "footer.type": {
+        "hero.portrait": {
           "type": "string",
-          "description": "Interface copy: footer.type. Keep any {placeholder} tokens intact.",
+          "description": "Interface copy: hero.portrait. Keep any {placeholder} tokens intact.",
           "examples": [
-            "Type: Anton, Space Grotesk, Instrument Serif, JetBrains Mono."
-          ]
-        },
-        "gallery.board": {
-          "type": "string",
-          "description": "Interface copy: gallery.board. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Board"
-          ]
-        },
-        "gallery.boardFirst": {
-          "type": "string",
-          "description": "Interface copy: gallery.boardFirst. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Outside"
-          ]
-        },
-        "gallery.boardHint": {
-          "type": "string",
-          "description": "Interface copy: gallery.boardHint. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Drag prints · Click to enlarge"
-          ]
-        },
-        "gallery.boardLabel": {
-          "type": "string",
-          "description": "Interface copy: gallery.boardLabel. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Contact sheet board"
-          ]
-        },
-        "gallery.boardLast": {
-          "type": "string",
-          "description": "Interface copy: gallery.boardLast. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "the grid."
-          ]
-        },
-        "gallery.boardStatus": {
-          "type": "string",
-          "description": "Interface copy: gallery.boardStatus. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Board view. Drag prints or use arrow keys to move a focused print."
-          ]
-        },
-        "gallery.empty": {
-          "type": "string",
-          "description": "Interface copy: gallery.empty. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "No images in this collection."
-          ]
-        },
-        "gallery.enlarge": {
-          "type": "string",
-          "description": "Interface copy: gallery.enlarge. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Enlarge"
-          ]
-        },
-        "gallery.frames": {
-          "type": "string",
-          "description": "Interface copy: gallery.frames. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Frames"
-          ]
-        },
-        "gallery.intro": {
-          "type": "string",
-          "description": "Interface copy: gallery.intro. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Field notes"
-          ]
-        },
-        "gallery.next": {
-          "type": "string",
-          "description": "Interface copy: gallery.next. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Next images"
-          ]
-        },
-        "gallery.previous": {
-          "type": "string",
-          "description": "Interface copy: gallery.previous. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Previous images"
-          ]
-        },
-        "gallery.printLabel": {
-          "type": "string",
-          "description": "Interface copy: gallery.printLabel. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Move print {number}: {caption}"
-          ]
-        },
-        "gallery.printMoved": {
-          "type": "string",
-          "description": "Interface copy: gallery.printMoved. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Print {number} moved."
-          ]
-        },
-        "gallery.reset": {
-          "type": "string",
-          "description": "Interface copy: gallery.reset. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Reset layout"
-          ]
-        },
-        "gallery.resetStatus": {
-          "type": "string",
-          "description": "Interface copy: gallery.resetStatus. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Prints returned to their starting positions."
-          ]
-        },
-        "gallery.statementFirst": {
-          "type": "string",
-          "description": "Interface copy: gallery.statementFirst. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Life,"
-          ]
-        },
-        "gallery.statementLast": {
-          "type": "string",
-          "description": "Interface copy: gallery.statementLast. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "not pixels."
-          ]
-        },
-        "gallery.strip": {
-          "type": "string",
-          "description": "Interface copy: gallery.strip. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Strip"
-          ]
-        },
-        "gallery.stripHint": {
-          "type": "string",
-          "description": "Interface copy: gallery.stripHint. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Drag · Arrow keys · Click to enlarge"
-          ]
-        },
-        "gallery.stripLabel": {
-          "type": "string",
-          "description": "Interface copy: gallery.stripLabel. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Contact sheet, scroll horizontally"
-          ]
-        },
-        "gallery.stripStatus": {
-          "type": "string",
-          "description": "Interface copy: gallery.stripStatus. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Strip view. Scroll horizontally to browse every image."
-          ]
-        },
-        "gallery.viewLabel": {
-          "type": "string",
-          "description": "Interface copy: gallery.viewLabel. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Gallery view"
-          ]
-        },
-        "hero.globe": {
-          "type": "string",
-          "description": "Interface copy: hero.globe. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Pixel globe: a rotating view of the world"
-          ]
-        },
-        "hero.globeHint": {
-          "type": "string",
-          "description": "Interface copy: hero.globeHint. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Drag to rotate"
-          ]
-        },
-        "hero.pause": {
-          "type": "string",
-          "description": "Interface copy: hero.pause. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Pause globe rotation"
-          ]
-        },
-        "hero.play": {
-          "type": "string",
-          "description": "Interface copy: hero.play. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Resume globe rotation"
+            "Portrait of {name}"
           ]
         },
         "hero.reroll": {
@@ -1718,18 +1342,18 @@
             "Close the section index"
           ]
         },
-        "index.colophon": {
-          "type": "string",
-          "description": "Interface copy: index.colophon. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Colophon"
-          ]
-        },
         "index.compactPrint": {
           "type": "string",
           "description": "Interface copy: index.compactPrint. Keep any {placeholder} tokens intact.",
           "examples": [
-            "Compact CV"
+            "Print CV"
+          ]
+        },
+        "index.cvPdf": {
+          "type": "string",
+          "description": "Interface copy: index.cvPdf. Keep any {placeholder} tokens intact.",
+          "examples": [
+            "Download CV"
           ]
         },
         "index.elsewhere": {
@@ -1739,39 +1363,11 @@
             "Elsewhere"
           ]
         },
-        "index.empty": {
-          "type": "string",
-          "description": "Interface copy: index.empty. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "No section, case, skill, or link matches that query."
-          ]
-        },
-        "index.find": {
-          "type": "string",
-          "description": "Interface copy: index.find. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Find"
-          ]
-        },
-        "index.links": {
-          "type": "string",
-          "description": "Interface copy: index.links. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Links"
-          ]
-        },
         "index.navigation": {
           "type": "string",
           "description": "Interface copy: index.navigation. Keep any {placeholder} tokens intact.",
           "examples": [
             "Navigation"
-          ]
-        },
-        "index.noResults": {
-          "type": "string",
-          "description": "Interface copy: index.noResults. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "No results"
           ]
         },
         "index.note": {
@@ -1781,46 +1377,11 @@
             "One continuous document. Jump to a record or write directly."
           ]
         },
-        "index.placeholder": {
-          "type": "string",
-          "description": "Interface copy: index.placeholder. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Search sections, cases, skills, links…"
-          ]
-        },
-        "index.posterPrint": {
-          "type": "string",
-          "description": "Interface copy: index.posterPrint. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Poster A4"
-          ]
-        },
         "index.print": {
           "type": "string",
           "description": "Interface copy: index.print. Keep any {placeholder} tokens intact.",
           "examples": [
             "Print room"
-          ]
-        },
-        "index.result": {
-          "type": "string",
-          "description": "Interface copy: index.result. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "result"
-          ]
-        },
-        "index.results": {
-          "type": "string",
-          "description": "Interface copy: index.results. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "results"
-          ]
-        },
-        "index.sections": {
-          "type": "string",
-          "description": "Interface copy: index.sections. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Sections"
           ]
         },
         "index.sectionsLabel": {
@@ -1830,32 +1391,123 @@
             "All sections"
           ]
         },
-        "index.shortcutHint": {
-          "type": "string",
-          "description": "Interface copy: index.shortcutHint. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "opens anywhere"
-          ]
-        },
-        "index.skill": {
-          "type": "string",
-          "description": "Interface copy: index.skill. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Skill"
-          ]
-        },
-        "index.skills": {
-          "type": "string",
-          "description": "Interface copy: index.skills. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Skills"
-          ]
-        },
         "index.title": {
           "type": "string",
           "description": "Interface copy: index.title. Keep any {placeholder} tokens intact.",
           "examples": [
             "Index"
+          ]
+        },
+        "interaction.alone": {
+          "type": "string",
+          "description": "Interface copy: interaction.alone. Keep any {placeholder} tokens intact.",
+          "examples": [
+            "Voters alone"
+          ]
+        },
+        "interaction.caption": {
+          "type": "string",
+          "description": "Interface copy: interaction.caption. Keep any {placeholder} tokens intact.",
+          "examples": [
+            ""
+          ]
+        },
+        "interaction.curveAlone": {
+          "type": "string",
+          "description": "Interface copy: interaction.curveAlone. Keep any {placeholder} tokens intact.",
+          "examples": [
+            "alone"
+          ]
+        },
+        "interaction.curveParties": {
+          "type": "string",
+          "description": "Interface copy: interaction.curveParties. Keep any {placeholder} tokens intact.",
+          "examples": [
+            "with parties"
+          ]
+        },
+        "interaction.noisier": {
+          "type": "string",
+          "description": "Interface copy: interaction.noisier. Keep any {placeholder} tokens intact.",
+          "examples": [
+            "Noisier"
+          ]
+        },
+        "interaction.opinion": {
+          "type": "string",
+          "description": "Interface copy: interaction.opinion. Keep any {placeholder} tokens intact.",
+          "examples": [
+            "opinion"
+          ]
+        },
+        "interaction.order": {
+          "type": "string",
+          "description": "Interface copy: interaction.order. Keep any {placeholder} tokens intact.",
+          "examples": [
+            "Clustering Q against noise σ"
+          ]
+        },
+        "interaction.parties": {
+          "type": "string",
+          "description": "Interface copy: interaction.parties. Keep any {placeholder} tokens intact.",
+          "examples": [
+            "With two parties"
+          ]
+        },
+        "interaction.partyLines": {
+          "type": "string",
+          "description": "Interface copy: interaction.partyLines. Keep any {placeholder} tokens intact.",
+          "examples": [
+            "Parties"
+          ]
+        },
+        "interaction.quieter": {
+          "type": "string",
+          "description": "Interface copy: interaction.quieter. Keep any {placeholder} tokens intact.",
+          "examples": [
+            "Quieter"
+          ]
+        },
+        "interaction.readout": {
+          "type": "string",
+          "description": "Interface copy: interaction.readout. Keep any {placeholder} tokens intact.",
+          "examples": [
+            "At noise σ = {sigma}, clustering is Q = {alone} for voters alone and {parties} with parties."
+          ]
+        },
+        "interaction.runs": {
+          "type": "string",
+          "description": "Interface copy: interaction.runs. Keep any {placeholder} tokens intact.",
+          "examples": [
+            "Opinions over time"
+          ]
+        },
+        "interaction.settled": {
+          "type": "string",
+          "description": "Interface copy: interaction.settled. Keep any {placeholder} tokens intact.",
+          "examples": [
+            "Settled opinions: alone (bars), with parties (line)"
+          ]
+        },
+        "interaction.slider": {
+          "type": "string",
+          "description": "Interface copy: interaction.slider. Keep any {placeholder} tokens intact.",
+          "examples": [
+            "Noise"
+          ]
+        },
+        "interaction.spoken": {
+          "type": "string",
+          "description": "Interface copy: interaction.spoken. Keep any {placeholder} tokens intact.",
+          "examples": [
+            "sigma {sigma}"
+          ]
+        },
+        "interaction.voters": {
+          "type": "string",
+          "description": "Interface copy: interaction.voters. Keep any {placeholder} tokens intact.",
+          "examples": [
+            "Voters, {traced} of {total} drawn"
           ]
         },
         "lightbox.archive": {
@@ -1870,13 +1522,6 @@
           "description": "Interface copy: lightbox.closeLabel. Keep any {placeholder} tokens intact.",
           "examples": [
             "Close image viewer"
-          ]
-        },
-        "lightbox.gallery": {
-          "type": "string",
-          "description": "Interface copy: lightbox.gallery. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Gallery"
           ]
         },
         "lightbox.hint": {
@@ -1949,209 +1594,6 @@
             "Composition ready"
           ]
         },
-        "poster.alt": {
-          "type": "string",
-          "description": "Interface copy: poster.alt. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "{name} · constructivist poster, seed {seed}"
-          ]
-        },
-        "poster.closeLabel": {
-          "type": "string",
-          "description": "Interface copy: poster.closeLabel. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Close the poster studio"
-          ]
-        },
-        "poster.description": {
-          "type": "string",
-          "description": "Interface copy: poster.description. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Seeded poster in the current palette. {label}. {email}."
-          ]
-        },
-        "poster.downloadPng": {
-          "type": "string",
-          "description": "Interface copy: poster.downloadPng. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Download PNG"
-          ]
-        },
-        "poster.downloadSvg": {
-          "type": "string",
-          "description": "Interface copy: poster.downloadSvg. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Download SVG"
-          ]
-        },
-        "poster.edition": {
-          "type": "string",
-          "description": "Interface copy: poster.edition. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Open edition"
-          ]
-        },
-        "poster.eyebrow": {
-          "type": "string",
-          "description": "Interface copy: poster.eyebrow. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Studio / Print edition"
-          ]
-        },
-        "poster.formatHint": {
-          "type": "string",
-          "description": "Interface copy: poster.formatHint. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "1200 × 1600 · SVG / PNG · Esc to close"
-          ]
-        },
-        "poster.meta": {
-          "type": "string",
-          "description": "Interface copy: poster.meta. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "1200 × 1600 · Seeded geometry"
-          ]
-        },
-        "poster.pending": {
-          "type": "string",
-          "description": "Interface copy: poster.pending. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Composing poster…"
-          ]
-        },
-        "poster.pngFailed": {
-          "type": "string",
-          "description": "Interface copy: poster.pngFailed. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "PNG export failed. Download the SVG instead."
-          ]
-        },
-        "poster.pngPending": {
-          "type": "string",
-          "description": "Interface copy: poster.pngPending. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Preparing PNG…"
-          ]
-        },
-        "poster.pngReady": {
-          "type": "string",
-          "description": "Interface copy: poster.pngReady. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "PNG saved · seed {seed}"
-          ]
-        },
-        "poster.portfolio": {
-          "type": "string",
-          "description": "Interface copy: poster.portfolio. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Portfolio"
-          ]
-        },
-        "poster.print": {
-          "type": "string",
-          "description": "Interface copy: poster.print. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Print"
-          ]
-        },
-        "poster.ready": {
-          "type": "string",
-          "description": "Interface copy: poster.ready. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Poster ready. Reprint to compose another edition."
-          ]
-        },
-        "poster.reprint": {
-          "type": "string",
-          "description": "Interface copy: poster.reprint. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Reprint"
-          ]
-        },
-        "poster.reprinted": {
-          "type": "string",
-          "description": "Interface copy: poster.reprinted. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Reprinted · seed {seed}"
-          ]
-        },
-        "poster.seed": {
-          "type": "string",
-          "description": "Interface copy: poster.seed. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Seed"
-          ]
-        },
-        "poster.seedHint": {
-          "type": "string",
-          "description": "Interface copy: poster.seedHint. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Reprint composes a new seed"
-          ]
-        },
-        "poster.sheetTitle": {
-          "type": "string",
-          "description": "Interface copy: poster.sheetTitle. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Constructivist dossier · 1200 × 1600"
-          ]
-        },
-        "poster.svgFailed": {
-          "type": "string",
-          "description": "Interface copy: poster.svgFailed. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "SVG export failed. Try reprinting the poster."
-          ]
-        },
-        "poster.svgPending": {
-          "type": "string",
-          "description": "Interface copy: poster.svgPending. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Preparing SVG…"
-          ]
-        },
-        "poster.svgReady": {
-          "type": "string",
-          "description": "Interface copy: poster.svgReady. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "SVG saved · seed {seed}"
-          ]
-        },
-        "poster.title": {
-          "type": "string",
-          "description": "Interface copy: poster.title. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Poster studio"
-          ]
-        },
-        "poster.unavailable": {
-          "type": "string",
-          "description": "Interface copy: poster.unavailable. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Poster generation is unavailable."
-          ]
-        },
-        "print.colophon": {
-          "type": "string",
-          "description": "Interface copy: print.colophon. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Set in Anton · Space Grotesk · JetBrains Mono"
-          ]
-        },
-        "print.issue": {
-          "type": "string",
-          "description": "Interface copy: print.issue. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Portfolio / Print edition"
-          ]
-        },
-        "print.tagline": {
-          "type": "string",
-          "description": "Interface copy: print.tagline. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Design with intent. Build for people."
-          ]
-        },
         "projects.cases": {
           "type": "string",
           "description": "Interface copy: projects.cases. Keep any {placeholder} tokens intact.",
@@ -2171,6 +1613,13 @@
           "description": "Interface copy: projects.index. Keep any {placeholder} tokens intact.",
           "examples": [
             "Index of works"
+          ]
+        },
+        "projects.intro": {
+          "type": "string",
+          "description": "Interface copy: projects.intro. Keep any {placeholder} tokens intact.",
+          "examples": [
+            ""
           ]
         },
         "projects.navigation": {
@@ -2194,18 +1643,144 @@
             "Selected work"
           ]
         },
+        "publications.and": {
+          "type": "string",
+          "description": "Interface copy: publications.and. Keep any {placeholder} tokens intact.",
+          "examples": [
+            "and"
+          ]
+        },
+        "publications.arxiv": {
+          "type": "string",
+          "description": "Interface copy: publications.arxiv. Keep any {placeholder} tokens intact.",
+          "examples": [
+            "arXiv"
+          ]
+        },
+        "publications.doi": {
+          "type": "string",
+          "description": "Interface copy: publications.doi. Keep any {placeholder} tokens intact.",
+          "examples": [
+            "DOI"
+          ]
+        },
+        "publications.event": {
+          "type": "string",
+          "description": "Interface copy: publications.event. Keep any {placeholder} tokens intact.",
+          "examples": [
+            "Event page"
+          ]
+        },
+        "publications.papers": {
+          "type": "string",
+          "description": "Interface copy: publications.papers. Keep any {placeholder} tokens intact.",
+          "examples": [
+            "Papers"
+          ]
+        },
+        "publications.pdf": {
+          "type": "string",
+          "description": "Interface copy: publications.pdf. Keep any {placeholder} tokens intact.",
+          "examples": [
+            "PDF"
+          ]
+        },
+        "publications.slides": {
+          "type": "string",
+          "description": "Interface copy: publications.slides. Keep any {placeholder} tokens intact.",
+          "examples": [
+            "Slides"
+          ]
+        },
+        "publications.status.accepted": {
+          "type": "string",
+          "description": "Interface copy: publications.status.accepted. Keep any {placeholder} tokens intact.",
+          "examples": [
+            "Accepted"
+          ]
+        },
+        "publications.status.in-preparation": {
+          "type": "string",
+          "description": "Interface copy: publications.status.in-preparation. Keep any {placeholder} tokens intact.",
+          "examples": [
+            "In preparation"
+          ]
+        },
+        "publications.status.preprint": {
+          "type": "string",
+          "description": "Interface copy: publications.status.preprint. Keep any {placeholder} tokens intact.",
+          "examples": [
+            "Preprint"
+          ]
+        },
+        "publications.status.published": {
+          "type": "string",
+          "description": "Interface copy: publications.status.published. Keep any {placeholder} tokens intact.",
+          "examples": [
+            "Published"
+          ]
+        },
+        "publications.status.submitted": {
+          "type": "string",
+          "description": "Interface copy: publications.status.submitted. Keep any {placeholder} tokens intact.",
+          "examples": [
+            "Submitted"
+          ]
+        },
+        "publications.talks": {
+          "type": "string",
+          "description": "Interface copy: publications.talks. Keep any {placeholder} tokens intact.",
+          "examples": [
+            "Talks"
+          ]
+        },
+        "publications.type.contributed": {
+          "type": "string",
+          "description": "Interface copy: publications.type.contributed. Keep any {placeholder} tokens intact.",
+          "examples": [
+            "Contributed talk"
+          ]
+        },
+        "publications.type.invited": {
+          "type": "string",
+          "description": "Interface copy: publications.type.invited. Keep any {placeholder} tokens intact.",
+          "examples": [
+            "Invited talk"
+          ]
+        },
+        "publications.type.outreach": {
+          "type": "string",
+          "description": "Interface copy: publications.type.outreach. Keep any {placeholder} tokens intact.",
+          "examples": [
+            "Public talk"
+          ]
+        },
+        "publications.type.poster": {
+          "type": "string",
+          "description": "Interface copy: publications.type.poster. Keep any {placeholder} tokens intact.",
+          "examples": [
+            "Poster"
+          ]
+        },
+        "publications.type.seminar": {
+          "type": "string",
+          "description": "Interface copy: publications.type.seminar. Keep any {placeholder} tokens intact.",
+          "examples": [
+            "Seminar"
+          ]
+        },
+        "publications.video": {
+          "type": "string",
+          "description": "Interface copy: publications.video. Keep any {placeholder} tokens intact.",
+          "examples": [
+            "Video"
+          ]
+        },
         "section.continue": {
           "type": "string",
           "description": "Interface copy: section.continue. Keep any {placeholder} tokens intact.",
           "examples": [
             "Continue the story"
-          ]
-        },
-        "site.attribution": {
-          "type": "string",
-          "description": "Interface copy: site.attribution. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Code is MIT. Demo content is fictional."
           ]
         },
         "site.backToTop": {
@@ -2240,7 +1815,7 @@
           "type": "string",
           "description": "Interface copy: site.print. Keep any {placeholder} tokens intact.",
           "examples": [
-            "Print / PDF"
+            "Print CV"
           ]
         },
         "site.profiles": {
@@ -2269,20 +1844,6 @@
           "description": "Interface copy: site.tagline. Keep any {placeholder} tokens intact.",
           "examples": [
             "Considered type. Honest structure. Made for the web."
-          ]
-        },
-        "site.themeCredit": {
-          "type": "string",
-          "description": "Interface copy: site.themeCredit. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Built with Constructa"
-          ]
-        },
-        "site.themeDescription": {
-          "type": "string",
-          "description": "Interface copy: site.themeDescription. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "A constructivist Astro theme. One file. Entirely yours."
           ]
         },
         "skills.all": {
@@ -2411,60 +1972,95 @@
             "{count} {category} shown"
           ]
         },
-        "story.about": {
+        "structure.attractor": {
           "type": "string",
-          "description": "Interface copy: story.about. Keep any {placeholder} tokens intact.",
+          "description": "Interface copy: structure.attractor. Keep any {placeholder} tokens intact.",
           "examples": [
-            "A point of view becomes a way of working."
+            "The path through x and z"
           ]
         },
-        "story.contact": {
+        "structure.caption": {
           "type": "string",
-          "description": "Interface copy: story.contact. Keep any {placeholder} tokens intact.",
+          "description": "Interface copy: structure.caption. Keep any {placeholder} tokens intact.",
           "examples": [
-            "A good conversation changes the shape of things."
+            ""
           ]
         },
-        "story.education": {
+        "structure.higher": {
           "type": "string",
-          "description": "Interface copy: story.education. Keep any {placeholder} tokens intact.",
+          "description": "Interface copy: structure.higher. Keep any {placeholder} tokens intact.",
           "examples": [
-            "Every finished form starts another question."
+            "Higher"
           ]
         },
-        "story.experience": {
+        "structure.histogram": {
           "type": "string",
-          "description": "Interface copy: story.experience. Keep any {placeholder} tokens intact.",
+          "description": "Interface copy: structure.histogram. Keep any {placeholder} tokens intact.",
           "examples": [
-            "Ideas become practice."
+            "How often x takes each value in the long run"
           ]
         },
-        "story.gallery": {
+        "structure.lower": {
           "type": "string",
-          "description": "Interface copy: story.gallery. Keep any {placeholder} tokens intact.",
+          "description": "Interface copy: structure.lower. Keep any {placeholder} tokens intact.",
           "examples": [
-            "A different way of looking."
+            "Lower"
           ]
         },
-        "story.projects": {
+        "structure.lyapunov": {
           "type": "string",
-          "description": "Interface copy: story.projects. Keep any {placeholder} tokens intact.",
+          "description": "Interface copy: structure.lyapunov. Keep any {placeholder} tokens intact.",
           "examples": [
-            "Practice takes its final form."
+            "Top Lyapunov exponent λ₁ against ρ"
           ]
         },
-        "story.skills": {
+        "structure.model": {
           "type": "string",
-          "description": "Interface copy: story.skills. Keep any {placeholder} tokens intact.",
+          "description": "Interface copy: structure.model. Keep any {placeholder} tokens intact.",
           "examples": [
-            "The materials behind the work."
+            "ρ = {rho}"
           ]
         },
-        "story.top": {
+        "structure.readout": {
           "type": "string",
-          "description": "Interface copy: story.top. Keep any {placeholder} tokens intact.",
+          "description": "Interface copy: structure.readout. Keep any {placeholder} tokens intact.",
           "examples": [
-            "Everything starts with a point of view."
+            "At ρ = {rho}, λ₁ = {lambda}, and the long-run distribution of x is {distance} standard deviations from that at ρ = {classic}."
+          ]
+        },
+        "structure.readoutClassic": {
+          "type": "string",
+          "description": "Interface copy: structure.readoutClassic. Keep any {placeholder} tokens intact.",
+          "examples": [
+            "At the classic ρ = {rho}, λ₁ = {lambda}."
+          ]
+        },
+        "structure.reference": {
+          "type": "string",
+          "description": "Interface copy: structure.reference. Keep any {placeholder} tokens intact.",
+          "examples": [
+            "Classic ρ = {rho}"
+          ]
+        },
+        "structure.referenceNote": {
+          "type": "string",
+          "description": "Interface copy: structure.referenceNote. Keep any {placeholder} tokens intact.",
+          "examples": [
+            "ρ = {rho}: λ₁ = {lambda}"
+          ]
+        },
+        "structure.slider": {
+          "type": "string",
+          "description": "Interface copy: structure.slider. Keep any {placeholder} tokens intact.",
+          "examples": [
+            "Rayleigh number"
+          ]
+        },
+        "structure.spoken": {
+          "type": "string",
+          "description": "Interface copy: structure.spoken. Keep any {placeholder} tokens intact.",
+          "examples": [
+            "rho equals {rho}"
           ]
         },
         "theme.blue": {
@@ -2507,13 +2103,6 @@
           "description": "Interface copy: theme.orange. Keep any {placeholder} tokens intact.",
           "examples": [
             "Ember"
-          ]
-        },
-        "theme.paletteLabel": {
-          "type": "string",
-          "description": "Interface copy: theme.paletteLabel. Keep any {placeholder} tokens intact.",
-          "examples": [
-            "Color palette"
           ]
         },
         "theme.pink": {
@@ -2658,7 +2247,6 @@
           "type": "object",
           "properties": {
             "personalInfo": {
-              "default": [],
               "type": "array",
               "items": {
                 "type": "object",
@@ -2671,7 +2259,22 @@
                     "type": "string"
                   },
                   "value": {
-                    "type": "string"
+                    "type": "string",
+                    "description": "Shown as written. Leave empty to hide the fact."
+                  },
+                  "url": {
+                    "description": "Optional link for the value.",
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^https?:\\/\\/"
+                      },
+                      {
+                        "type": "string",
+                        "minLength": 0,
+                        "maxLength": 0
+                      }
+                    ]
                   },
                   "color": {
                     "description": "Legacy metadata accepted for migration; does not change the theme presentation.",
@@ -2835,13 +2438,13 @@
           },
           "startDate": {
             "type": "string",
-            "pattern": "^\\d{4}-\\d{1,2}(?:-\\d{1,2})?$"
+            "pattern": "^\\d{4}(?:-\\d{1,2}(?:-\\d{1,2})?)?$"
           },
           "endDate": {
             "anyOf": [
               {
                 "type": "string",
-                "pattern": "^\\d{4}-\\d{1,2}(?:-\\d{1,2})?$"
+                "pattern": "^\\d{4}(?:-\\d{1,2}(?:-\\d{1,2})?)?$"
               },
               {
                 "type": "null"
@@ -2923,13 +2526,13 @@
           },
           "startDate": {
             "type": "string",
-            "pattern": "^\\d{4}-\\d{1,2}(?:-\\d{1,2})?$"
+            "pattern": "^\\d{4}(?:-\\d{1,2}(?:-\\d{1,2})?)?$"
           },
           "endDate": {
             "anyOf": [
               {
                 "type": "string",
-                "pattern": "^\\d{4}-\\d{1,2}(?:-\\d{1,2})?$"
+                "pattern": "^\\d{4}(?:-\\d{1,2}(?:-\\d{1,2})?)?$"
               },
               {
                 "type": "null"
@@ -2983,13 +2586,13 @@
           },
           "startDate": {
             "type": "string",
-            "pattern": "^\\d{4}-\\d{1,2}(?:-\\d{1,2})?$"
+            "pattern": "^\\d{4}(?:-\\d{1,2}(?:-\\d{1,2})?)?$"
           },
           "endDate": {
             "anyOf": [
               {
                 "type": "string",
-                "pattern": "^\\d{4}-\\d{1,2}(?:-\\d{1,2})?$"
+                "pattern": "^\\d{4}(?:-\\d{1,2}(?:-\\d{1,2})?)?$"
               },
               {
                 "type": "null"
@@ -3000,6 +2603,17 @@
             "type": "string"
           },
           "courses": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "thesis": {
+            "description": "Thesis title, such as an honours or doctoral thesis.",
+            "type": "string"
+          },
+          "supervisors": {
+            "description": "Supervisor names, shown in listed order. Leave empty to hide.",
             "type": "array",
             "items": {
               "type": "string"
@@ -3025,8 +2639,9 @@
             "type": "string"
           },
           "date": {
+            "description": "When it was awarded. Leave out if unknown.",
             "type": "string",
-            "pattern": "^\\d{4}-\\d{1,2}(?:-\\d{1,2})?$"
+            "pattern": "^\\d{4}(?:-\\d{1,2}(?:-\\d{1,2})?)?$"
           },
           "awarder": {
             "type": "string"
@@ -3037,7 +2652,6 @@
         },
         "required": [
           "title",
-          "date",
           "awarder"
         ],
         "additionalProperties": false
@@ -3053,7 +2667,7 @@
           },
           "date": {
             "type": "string",
-            "pattern": "^\\d{4}-\\d{1,2}(?:-\\d{1,2})?$"
+            "pattern": "^\\d{4}(?:-\\d{1,2}(?:-\\d{1,2})?)?$"
           },
           "issuer": {
             "type": "string"
@@ -3086,20 +2700,83 @@
         "type": "object",
         "properties": {
           "name": {
-            "type": "string"
+            "type": "string",
+            "description": "Title of the paper."
+          },
+          "authors": {
+            "description": "Every author in order, including you, e.g. [\"A. Coauthor\", \"P. H. Cahill\"]. Your name is highlighted when an entry shares your surname and first initial.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "status": {
+            "description": "published, accepted, submitted, preprint or in-preparation.",
+            "type": "string",
+            "enum": [
+              "published",
+              "accepted",
+              "submitted",
+              "preprint",
+              "in-preparation"
+            ]
           },
           "publisher": {
+            "description": "Journal, proceedings or other venue.",
             "type": "string"
           },
           "releaseDate": {
             "type": "string",
-            "pattern": "^\\d{4}-\\d{1,2}(?:-\\d{1,2})?$"
+            "pattern": "^\\d{4}(?:-\\d{1,2}(?:-\\d{1,2})?)?$"
           },
           "url": {
+            "description": "Main link for the title, such as the journal page.",
             "anyOf": [
               {
                 "type": "string",
                 "pattern": "^https?:\\/\\/"
+              },
+              {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 0
+              }
+            ]
+          },
+          "arxiv": {
+            "description": "arXiv identifier, e.g. 2401.01234.",
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(?:\\d{4}\\.\\d{4,5}|[a-z-]+(?:\\.[a-z]{2})?\\/\\d{7})(?:v\\d+)?$"
+              },
+              {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 0
+              }
+            ]
+          },
+          "doi": {
+            "description": "DOI without the https://doi.org/ prefix.",
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^10\\.\\d{4,9}\\/\\S+$"
+              },
+              {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 0
+              }
+            ]
+          },
+          "pdf": {
+            "description": "A PDF address, or a file in public/ such as /papers/paper.pdf.",
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
               },
               {
                 "type": "string",
@@ -3114,6 +2791,124 @@
         },
         "required": [
           "name"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "talks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "event": {
+            "description": "Conference, workshop or seminar series. Leave out if unknown.",
+            "type": "string"
+          },
+          "date": {
+            "type": "string",
+            "pattern": "^\\d{4}(?:-\\d{1,2}(?:-\\d{1,2})?)?$"
+          },
+          "location": {
+            "type": "string"
+          },
+          "type": {
+            "description": "invited, contributed, seminar, poster or outreach.",
+            "type": "string",
+            "enum": [
+              "invited",
+              "contributed",
+              "seminar",
+              "poster",
+              "outreach"
+            ]
+          },
+          "authors": {
+            "description": "Presenters and co-authors in order, including you.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "summary": {
+            "description": "A sentence or two on what it shows.",
+            "type": "string"
+          },
+          "url": {
+            "description": "Event page.",
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^https?:\\/\\/"
+              },
+              {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 0
+              }
+            ]
+          },
+          "slides": {
+            "description": "Slides address, or a file in public/ such as /talks/slides.pdf.",
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 0
+              }
+            ]
+          },
+          "pdf": {
+            "description": "A poster or handout PDF, or a file in public/ such as /research/poster.pdf.",
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 0
+              }
+            ]
+          },
+          "video": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^https?:\\/\\/"
+              },
+              {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 0
+              }
+            ]
+          },
+          "image": {
+            "description": "A preview shown beside the entry, such as the first page of a poster.",
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 0
+              }
+            ]
+          }
+        },
+        "required": [
+          "title",
+          "date"
         ],
         "additionalProperties": false
       }
@@ -3171,7 +2966,6 @@
       }
     },
     "interests": {
-      "default": [],
       "type": "array",
       "items": {
         "type": "object",
@@ -3184,6 +2978,24 @@
             "items": {
               "type": "string"
             }
+          },
+          "summary": {
+            "description": "A short line beside the name, such as a favourite piece or a project title.",
+            "type": "string"
+          },
+          "url": {
+            "description": "Where the summary links to, such as a side project or a recording.",
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^https?:\\/\\/"
+              },
+              {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 0
+              }
+            ]
           }
         },
         "required": [
@@ -3233,10 +3045,11 @@
             }
           },
           "url": {
+            "description": "The main link: a web address, or a file in public/ such as /research/poster.pdf.",
             "anyOf": [
               {
                 "type": "string",
-                "pattern": "^https?:\\/\\/"
+                "minLength": 1
               },
               {
                 "type": "string",
@@ -3256,6 +3069,15 @@
                 "minLength": 0,
                 "maxLength": 0
               }
+            ]
+          },
+          "figure": {
+            "description": "An interactive figure shown in place of the image. change: a slow variable driven by Lorenz-63 against its Ornstein–Uhlenbeck limit as ε shrinks. structure: Lorenz-63 with σ and β fixed as ρ moves, comparing long-run histograms of x and the top Lyapunov exponent. interaction: voters alone against voters with two parties as the noise grows.",
+            "type": "string",
+            "enum": [
+              "change",
+              "structure",
+              "interaction"
             ]
           },
           "image": {
@@ -3298,46 +3120,14 @@
         ],
         "additionalProperties": false
       }
-    },
-    "images": {
-      "type": "object",
-      "properties": {
-        "intro": {
-          "type": "string"
-        },
-        "list": {
-          "default": [],
-          "type": "array",
-          "items": {
-            "type": "object",
-            "properties": {
-              "image": {
-                "type": "string",
-                "minLength": 1
-              },
-              "alt": {
-                "type": "string"
-              },
-              "desc": {
-                "type": "string"
-              }
-            },
-            "required": [
-              "image"
-            ],
-            "additionalProperties": false
-          }
-        }
-      },
-      "additionalProperties": false
     }
   },
   "required": [
     "basics"
   ],
   "additionalProperties": false,
-  "$id": "https://raw.githubusercontent.com/MiraHikari/astro-constructivist/main/cv.schema.json",
-  "title": "Constructa site configuration",
-  "description": "Content, presentation, navigation, SEO, and interface copy for Constructa. Run pnpm check-config for runtime validation.",
+  "$id": "https://raw.githubusercontent.com/PatrickhCahill/PatrickhCahill.github.io/main/cv.schema.json",
+  "title": "Site configuration",
+  "description": "Content, presentation, navigation, SEO, and interface copy for this site. Run pnpm check-config for runtime validation.",
   "$comment": "Generated from src/data/schema.ts. Zod refinements and preprocessing remain authoritative; do not edit this file by hand."
 }

@@ -1,18 +1,7 @@
 ---
 import Icon from '@/components/ui/Icon.astro'
-import { THEMES } from '@/constants'
 import { text } from '@/data/site'
 ---
-<div class="topbar__palette">
-  <span class="topbar__swatch" aria-hidden="true"></span>
-  <label class="sr-only" for="themeSelect">{text('theme.paletteLabel')}</label>
-  <div class="topbar__select">
-    <select id="themeSelect" autocomplete="off">
-      {THEMES.map(theme => <option value={theme}>{text(`theme.${theme}`)}</option>)}
-    </select>
-  </div>
-</div>
-
 <button
   id="themeSwitch"
   class="topbar__tool topbar__tool--theme"

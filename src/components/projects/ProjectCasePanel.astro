@@ -1,7 +1,10 @@
 ---
 import type { ProjectRecord } from './types'
+import ProjectFigure from '@/components/figures/ProjectFigure.astro'
 import Icon from '@/components/ui/Icon.astro'
+import MathText from '@/components/ui/MathText.astro'
 import { text } from '@/data/site'
+import { plainMath } from '@/utils/math'
 import { stripLeadingEmoji } from '@/utils/text'
 import ProjectArtwork from './ProjectArtwork.astro'
 import ProjectLinks from './ProjectLinks.astro'
@@ -22,6 +25,7 @@ const following = projects[(index + 1) % projects.length]
 const { image } = project
 const url = project.url
 const repo = project.github
+const title = plainMath(project.name)
 ---
 <article
   id={`case-file-${index + 1}`}
@@ -44,12 +48,12 @@ const repo = project.github
     data-case-title
     tabindex="-1"
   >
-    {project.name}
+    <MathText text={project.name} />
   </h2>
 
   <div class="case-file__grid">
     <div class="case-file__body">
-      <p class="case-file__description">{project.description}</p>
+      <p class="case-file__description"><MathText text={project.description} /></p>
 
       {project.highlights && project.highlights.length > 0 && (
         <div class="case-file__block">
@@ -58,7 +62,7 @@ const repo = project.github
             {project.highlights.map(highlight => (
               <li>
                 <span class="case-file__bullet" aria-hidden="true" />
-                <span>{stripLeadingEmoji(highlight)}</span>
+                <span><MathText text={stripLeadingEmoji(highlight)} /></span>
               </li>
             ))}
           </ul>
@@ -73,7 +77,8 @@ const repo = project.github
     </div>
 
     <figure class="case-file__figure">
-      {image
+      {project.figure && <ProjectFigure id={project.figure} interactive={false} />}
+      {!project.figure && (image
         ? (
             <div
               class:list={[
@@ -81,17 +86,17 @@ const repo = project.github
                 image.position === 'container' && 'case-file__media--contain',
               ]}
             >
-              <ProjectArtwork image={image} name={project.name} variant="case" />
+              <ProjectArtwork image={image} name={title} variant="case" />
             </div>
           )
         : (
             <div class="case-file__media case-file__media--empty" aria-hidden="true">
               <span class="mono">{text('common.noPreview')}</span>
             </div>
-          )}
+          ))}
       <figcaption class="mono case-file__caption">
         <span>{text('case.figure')} {number}</span>
-        <span>{project.name}</span>
+        <span><MathText text={project.name} /></span>
       </figcaption>
     </figure>
   </div>
@@ -101,7 +106,7 @@ const repo = project.github
       class="case-file__nav"
       type="button"
       data-case-prev
-      aria-label={text('case.previousLabel').replace('{name}', previous?.name ?? project.name)}
+      aria-label={text('case.previousLabel').replace('{name}', plainMath(previous?.name ?? project.name))}
       disabled={projects.length < 2}
     >
       <Icon name="mdi:arrow-left" width={16} height={16} aria-hidden="true" />
@@ -112,7 +117,7 @@ const repo = project.github
       class="case-file__nav"
       type="button"
       data-case-next
-      aria-label={text('case.nextLabel').replace('{name}', following?.name ?? project.name)}
+      aria-label={text('case.nextLabel').replace('{name}', plainMath(following?.name ?? project.name))}
       disabled={projects.length < 2}
     >
       <span>{text('case.next')}</span>

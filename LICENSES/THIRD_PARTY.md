@@ -25,14 +25,6 @@ review them when updating or redistributing a build.
 Brand marks remain subject to their owners' trademark policies. Their inclusion
 as technology or profile icons does not imply endorsement.
 
-## Demo and promotional artwork
-
-The theme's neutral demo graphics and Constructa promotional SVG compositions
-are original code-generated artwork. They are not stock photographs or evidence
-of real client work. Browser screenshots document the corresponding demo build.
-If you replace an asset, you are responsible for obtaining the necessary rights
-and keeping any required notices.
-
 ## React Bits reference
 
 React Bits is a visual reference for the idea of expressive text and pixel-globe

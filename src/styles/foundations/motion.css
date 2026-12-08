@@ -167,16 +167,6 @@ html[data-theme-transition] #main {
   }
 }
 
-@keyframes scroll-progress {
-  from {
-    transform: scaleX(0);
-  }
-
-  to {
-    transform: scaleX(1);
-  }
-}
-
 @keyframes drift-up {
   from {
     transform: translate3d(0, 2.5rem, 0);
@@ -219,16 +209,6 @@ html[data-theme-transition] #main {
   }
 }
 
-@keyframes marquee-x {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-
-  to {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-
 @keyframes status-pulse {
   0%,
   100% {
@@ -255,10 +235,6 @@ html[data-theme-transition] #main {
     opacity: 1 !important;
     transform: none !important;
     clip-path: none !important;
-  }
-
-  .marquee__track {
-    animation: none !important;
   }
 
   [data-magnetic] {

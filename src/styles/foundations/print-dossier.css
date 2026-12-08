@@ -450,6 +450,71 @@
     font-size: 6pt !important;
   }
 
+  .bibliography {
+    display: block !important;
+  }
+
+  .bibliography__group + .bibliography__group {
+    margin-top: 4mm !important;
+  }
+
+  .bibliography__head {
+    padding-bottom: 1mm !important;
+    border-bottom: 0.5pt solid #999 !important;
+    break-after: avoid !important;
+  }
+
+  .paper {
+    display: grid !important;
+    grid-template-columns: 14mm minmax(0, 1fr) !important;
+    gap: 3mm !important;
+    padding-block: 2mm !important;
+    break-inside: avoid !important;
+  }
+
+  .paper__year {
+    font-size: 12pt !important;
+    color: #c92f12 !important;
+  }
+
+  .paper__top {
+    margin-bottom: 0.5mm !important;
+  }
+
+  .paper__top .stamp {
+    padding: 0.3mm 1mm !important;
+    border-width: 0.5pt !important;
+    font-size: 6pt !important;
+  }
+
+  .paper__title,
+  .talk__title {
+    font-size: 9.5pt !important;
+  }
+
+  .paper__authors,
+  .paper__summary,
+  .talk__event {
+    margin-top: 0.5mm !important;
+    font-size: 7.5pt !important;
+  }
+
+  .paper__venue,
+  .paper__index,
+  .talk__top {
+    font-size: 6.5pt !important;
+  }
+
+  .talk {
+    padding-block: 1.5mm !important;
+    break-inside: avoid !important;
+  }
+
+  .bibliography__links {
+    margin-top: 0.5mm !important;
+    font-size: 6.5pt !important;
+  }
+
   .education__aside-note {
     margin-top: 3mm !important;
     padding-top: 1mm !important;
@@ -522,6 +587,11 @@
     -webkit-text-stroke: 0 !important;
   }
 
+  .skill__keywords {
+    font-size: 6pt !important;
+    color: #444 !important;
+  }
+
   .skill__level {
     font-size: 5.5pt !important;
     padding: 0.1mm 0.6mm !important;
@@ -541,11 +611,9 @@
   .project-index,
   .skills__controls,
   .skills__legend,
-  #gallery,
   #contact,
   .footer,
   .hero,
-  .marquee,
   .skip-link {
     display: none !important;
   }

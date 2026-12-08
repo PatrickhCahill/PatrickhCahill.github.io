@@ -2,10 +2,6 @@
   .topbar__nav {
     gap: 1rem;
   }
-
-  .rail {
-    display: none;
-  }
 }
 
 @media (max-width: 63.99rem) {
@@ -30,10 +26,6 @@
   .project--flip .project__media {
     aspect-ratio: 16 / 11;
   }
-
-  .contact__seal {
-    display: none;
-  }
 }
 
 @media (max-width: 47.99rem) {
@@ -53,10 +45,6 @@
   .topbar__brand-mark {
     width: 1.35rem;
     height: 1.6rem;
-  }
-
-  .topbar__palette {
-    padding-inline: 0.5rem;
   }
 
   .topbar__tool--index {
@@ -133,7 +121,7 @@
   }
 
   .about__fact-value {
-    font-size: 1.3rem;
+    font-size: 1.05rem;
   }
 
   .about__quote {
@@ -177,32 +165,18 @@
     font-size: 2.8rem;
   }
 
-  .gallery__head {
-    margin-bottom: 1.5rem;
-  }
 
-  .gallery__statement {
-    font-size: 3rem;
-  }
 
-  .gallery__intro {
-    font-size: 0.85rem;
-  }
 
-  .gallery__mode {
-    min-height: 2.75rem;
-  }
 
-  .board__word {
-    font-size: 2.5rem;
-  }
 
   .contact__statement {
     font-size: 13.6vw;
     letter-spacing: -0.035em;
   }
 
-  .contact__email {
+  .contact__email,
+  .contact__cv {
     font-size: clamp(1rem, 4.8vw, 1.4rem);
   }
 
@@ -210,7 +184,4 @@
     padding-block: 1rem;
   }
 
-  .contact__poster {
-    font-size: 0.6rem;
-  }
 }

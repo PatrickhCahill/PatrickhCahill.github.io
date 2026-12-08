@@ -1,5 +1,5 @@
 {
-  "name": "astro-constructivist",
+  "name": "patrickhcahill-site",
   "type": "module",
   "version": "1.0.0",
   "private": true,
@@ -7,26 +7,21 @@
   "nano-staged": {
     "*": "eslint --fix --no-warn-ignored"
   },
-  "description": "Constructa: a constructivist Astro portfolio theme with section-driven motion and single-file configuration.",
-  "author": "MiraHikari",
+  "description": "Academic website of Patrick H. Cahill, built on the Constructa Astro theme.",
+  "author": "Patrick H. Cahill",
   "license": "MIT",
-  "homepage": "https://mirahikari.github.io/astro-constructivist/",
+  "homepage": "https://patrickhcahill.github.io/",
   "repository": {
     "type": "git",
-    "url": "https://github.com/MiraHikari/astro-constructivist.git"
+    "url": "https://github.com/PatrickhCahill/PatrickhCahill.github.io.git"
   },
   "bugs": {
-    "url": "https://github.com/MiraHikari/astro-constructivist/issues"
+    "url": "https://github.com/PatrickhCahill/PatrickhCahill.github.io/issues"
   },
   "keywords": [
-    "astro",
-    "astro-theme",
-    "astro-template",
+    "academic",
     "portfolio",
-    "constructivist",
-    "typescript",
-    "gsap",
-    "static-site"
+    "astro"
   ],
   "engines": {
     "node": ">=24.16.0",
@@ -43,10 +38,12 @@
     "test:e2e": "playwright test",
     "ci": "pnpm run schema:check && pnpm run check-config && pnpm run lint && pnpm run typecheck && pnpm run knip && pnpm run test",
     "prepare": "node scripts/prepare.mjs",
-    "deploy:cloudflare": "pnpm run build && wrangler pages deploy ./dist",
     "schema": "tsx scripts/generate-schema.mjs",
+    "figures": "tsx scripts/figure-data.ts",
     "schema:check": "tsx scripts/generate-schema.mjs --check",
     "check-config": "tsx scripts/check-config.mjs",
+    "cv:pdf": "node scripts/cv-pdf.mjs",
+    "brand-assets": "node scripts/brand-assets.mjs",
     "hooks:install": "node scripts/prepare.mjs --install-hooks"
   },
   "dependencies": {
@@ -61,7 +58,10 @@
     "@iconify-json/simple-icons": "catalog:prod",
     "@tailwindcss/vite": "catalog:prod",
     "astro": "catalog:prod",
+    "d3-scale": "catalog:prod",
+    "d3-shape": "catalog:prod",
     "gsap": "catalog:prod",
+    "katex": "catalog:prod",
     "lenis": "catalog:prod",
     "sharp": "catalog:prod",
     "tailwindcss": "catalog:prod",
@@ -72,6 +72,8 @@
     "@antfu/eslint-config": "catalog:dev",
     "@axe-core/playwright": "catalog:dev",
     "@playwright/test": "catalog:dev",
+    "@types/d3-scale": "catalog:dev",
+    "@types/d3-shape": "catalog:dev",
     "eslint": "catalog:dev",
     "eslint-plugin-astro": "catalog:dev",
     "eslint-plugin-slop": "catalog:dev",
@@ -80,8 +82,7 @@
     "nano-staged": "catalog:dev",
     "simple-git-hooks": "catalog:dev",
     "tsx": "catalog:dev",
-    "vitest": "catalog:dev",
-    "wrangler": "catalog:dev"
+    "vitest": "catalog:dev"
   },
   "simple-git-hooks": {
     "pre-commit": "pnpm exec nano-staged && pnpm run ci"

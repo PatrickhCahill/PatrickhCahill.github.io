@@ -18,10 +18,6 @@ html.loader-active {
   overflow: hidden;
 }
 
-html.loader-active .cursor {
-  display: none;
-}
-
 html.loader-active,
 html.loader-active button,
 html.loader-active a {

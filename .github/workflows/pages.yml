@@ -35,7 +35,7 @@ jobs:
         with:
           node-version: '24'
           package-manager: pnpm@12.16.1
-          build-cmd: pnpm run build
+          build-cmd: pnpm exec playwright install --with-deps chromium && pnpm run build && pnpm run cv:pdf
 
   deploy:
     name: Deploy to GitHub Pages

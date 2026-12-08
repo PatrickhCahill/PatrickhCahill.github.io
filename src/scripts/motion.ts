@@ -29,23 +29,6 @@ function initExpanders(): void {
 }
 
 function initPrintButtons(): void {
-  const root = document.documentElement
-  const posterPage = document.createElement('style')
-  posterPage.id = 'poster-page'
-  posterPage.textContent = '@media print { @page { size: A4 portrait; margin: 0; } }'
-
-  const setMode = (mode: string | undefined) => {
-    if (mode)
-      root.dataset.printMode = mode
-    else
-      delete root.dataset.printMode
-
-    if (mode === 'poster')
-      document.head.append(posterPage)
-    else
-      posterPage.remove()
-  }
-
   const closeDialogs = () => {
     // Modal top layers can suppress or cover the document in print output.
     for (const dialog of document.querySelectorAll<HTMLDialogElement>('dialog[open]'))
@@ -55,13 +38,11 @@ function initPrintButtons(): void {
   for (const button of document.querySelectorAll<HTMLElement>('[data-print]')) {
     button.addEventListener('click', () => {
       closeDialogs()
-      setMode(button.dataset.printMode)
       window.print()
     })
   }
 
   window.addEventListener('beforeprint', closeDialogs)
-  window.addEventListener('afterprint', () => setMode(undefined))
 }
 
 function initMagnetic(): void {

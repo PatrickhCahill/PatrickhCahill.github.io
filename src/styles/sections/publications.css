@@ -1,0 +1,209 @@
+@layer components {
+  .bibliography {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(18rem, 1fr);
+    gap: clamp(3rem, 6vw, 6rem);
+    align-items: start;
+  }
+
+  /* With only papers or only talks, the one list takes the full width. */
+  .bibliography > :only-child {
+    grid-column: 1 / -1;
+  }
+
+  .bibliography__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--fg);
+  }
+
+  .bibliography__head .mono {
+    color: var(--accent-text);
+  }
+
+  .bibliography__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.4rem;
+    margin-top: 0.9rem;
+  }
+
+  .bibliography__links .arrow-link {
+    color: var(--accent-text);
+  }
+
+  /* Papers */
+  .paper {
+    display: grid;
+    grid-template-columns: minmax(5.5rem, 0.55fr) minmax(0, 2fr);
+    gap: 1.6rem;
+    padding-block: 2rem;
+    border-bottom: 1px solid var(--line);
+    scroll-margin-top: 6rem;
+  }
+
+  .paper__year {
+    font-size: clamp(3rem, 4.6vw, 4.2rem);
+    line-height: 1;
+    color: var(--fg-2);
+    font-family: var(--font-serif);
+    letter-spacing: -0.07em;
+  }
+
+  .paper__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    margin-bottom: 0.7rem;
+  }
+
+  .paper__index {
+    color: var(--accent-text);
+  }
+
+  .paper__title {
+    max-width: 30ch;
+    font-size: clamp(1.3rem, 2.1vw, 1.95rem);
+    line-height: 1.15;
+    font-family: var(--font-sans);
+    font-weight: 500;
+    letter-spacing: -0.035em;
+  }
+
+  .paper__authors {
+    margin-top: 0.6rem;
+    color: var(--fg-2);
+    font-size: 1rem;
+  }
+
+  /* Each author's name stays on one line; the list wraps between names. */
+  .paper__authors > * {
+    white-space: nowrap;
+  }
+
+  .paper__me {
+    color: var(--fg);
+    font-weight: 600;
+  }
+
+  .paper__venue {
+    margin-top: 0.35rem;
+    color: var(--fg-3);
+  }
+
+  .paper__summary {
+    max-width: 60ch;
+    margin-top: 0.8rem;
+    color: var(--fg-2);
+    font-size: var(--fs-small);
+    line-height: 1.6;
+  }
+
+  /* Talks */
+  .talk {
+    padding-block: 1.4rem;
+    border-bottom: 1px solid var(--line);
+    scroll-margin-top: 6rem;
+  }
+
+  .talk__top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.3rem 1rem;
+    margin-bottom: 0.45rem;
+  }
+
+  .talk__date {
+    color: var(--fg-3);
+  }
+
+  .talk__type {
+    color: var(--accent-text);
+  }
+
+  .talk__title {
+    font-family: var(--font-sans);
+    font-size: 1.15rem;
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+
+  .talk__event {
+    margin-top: 0.4rem;
+    color: var(--fg-2);
+    font-size: var(--fs-small);
+    line-height: 1.5;
+  }
+
+  .talk__location {
+    color: var(--fg-3);
+  }
+
+  .talk__authors {
+    margin-top: 0.4rem;
+    font-size: var(--fs-small);
+  }
+
+  .talk__summary {
+    margin-top: 0.5rem;
+    color: var(--fg-2);
+    font-size: var(--fs-small);
+    line-height: 1.55;
+  }
+
+  /* A talk or poster with a preview: the thumbnail sits beside the text. */
+  .talk--preview {
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    gap: 1.1rem;
+    align-items: start;
+  }
+
+  .talk__preview {
+    display: block;
+    aspect-ratio: 1;
+    padding: 0.35rem;
+    border: 1px solid var(--line);
+    transition: border-color 0.2s ease;
+  }
+
+  a.talk__preview:hover {
+    border-color: var(--fg);
+  }
+
+  .talk__preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  @media (max-width: 63.99rem) {
+    .bibliography {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 47.99rem) {
+    .paper {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.4rem;
+      padding-block: 1.6rem;
+    }
+
+    .paper__year {
+      font-size: 2.4rem;
+    }
+
+    .talk--preview {
+      grid-template-columns: 4.75rem minmax(0, 1fr);
+      gap: 0.85rem;
+    }
+  }
+}

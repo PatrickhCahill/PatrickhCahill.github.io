@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro'
 import { cv } from '@/data/cv'
 import { asset } from '@/data/site'
+import { plainMath } from '@/utils/math'
 
 export const prerender = true
 
@@ -19,7 +20,7 @@ export const GET: APIRoute = () => {
     id: base,
     name: cv.site.seo.title || cv.basics.name,
     short_name: cv.basics.name,
-    description: cv.site.seo.description || cv.basics.summary || '',
+    description: plainMath(cv.site.seo.description || cv.basics.summary || ''),
     lang: cv.site.lang,
     start_url: base,
     scope: base,

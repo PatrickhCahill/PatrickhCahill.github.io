@@ -20,28 +20,25 @@ test.describe('theme controls', () => {
     await page.reload()
 
     await expect(html).toHaveClass(/\bdark\b/)
+    await expect(html).toHaveAttribute('data-theme', cv.basics.theme)
     expect(await page.evaluate(() => localStorage.getItem('theme'))).toBe('dark')
   })
 
-  test('palette selection updates data-theme and persists after reload', async ({ page }) => {
+  test('palette is fixed to the configured theme and ignores a stored palette', async ({ page }) => {
+    const storedPalette = cv.basics.theme === 'blue'
+      ? 'green'
+      : 'blue'
+    await page.addInitScript((palette) => {
+      localStorage.setItem('data-theme', palette)
+    }, storedPalette)
     await page.goto('./')
     await waitForScrollReady(page)
 
-    const html = page.locator('html')
-    await expect(html).toHaveAttribute('data-theme', cv.basics.theme)
-
-    await page.selectOption('#themeSelect', 'blue')
-
-    await expect(html).toHaveAttribute('data-theme', 'blue')
-    await expect.poll(() => page.evaluate(() => localStorage.getItem('data-theme'))).toBe('blue')
-
-    await page.reload()
-
-    await expect(html).toHaveAttribute('data-theme', 'blue')
-    expect(await page.evaluate(() => localStorage.getItem('data-theme'))).toBe('blue')
+    await expect(page.locator('html')).toHaveAttribute('data-theme', cv.basics.theme)
+    await expect(page.locator('#themeSelect')).toHaveCount(0)
   })
 
-  test('palette transitions keep the mode control clickable', async ({ page }) => {
+  test('mode transitions keep the mode control clickable', async ({ page }) => {
     await page.goto('./')
     await waitForScrollReady(page)
     test.skip(!await page.evaluate(() => typeof document.startViewTransition === 'function'), 'The browser does not provide View Transitions')
@@ -49,15 +46,14 @@ test.describe('theme controls', () => {
     const bounds = await control.boundingBox()
     expect(bounds).not.toBeNull()
 
-    await page.selectOption('#themeSelect', 'blue')
+    await control.click()
     await page.waitForFunction(() => document.getAnimations().some(animation =>
       (animation.effect as KeyframeEffect | null)?.pseudoElement?.startsWith('::view-transition'),
     ))
     await page.mouse.click(bounds!.x + bounds!.width / 2, bounds!.y + bounds!.height / 2)
 
-    await expect(page.locator('html')).toHaveAttribute('data-theme', 'blue')
-    await expect(page.locator('html')).toHaveClass(/\bdark\b/)
-    await expect(control).toHaveAttribute('aria-pressed', 'true')
+    await expect(page.locator('html')).not.toHaveClass(/\bdark\b/)
+    await expect(control).toHaveAttribute('aria-pressed', 'false')
   })
 
   test('reducing motion ends an in-progress theme transition', async ({ page }) => {
@@ -98,9 +94,7 @@ test.describe('theme controls', () => {
     await expect(page.locator('#themeSwitch')).toHaveAttribute('aria-pressed', 'true')
     await expect(page.locator('#themeSwitch')).toHaveAccessibleName(uiText('theme.lightLabel'))
 
-    await page.selectOption('#themeSelect', 'green')
-    await expect(page.locator('html')).toHaveAttribute('data-theme', 'green')
-    await expect(page.locator('#themeSelect')).toHaveValue('green')
+    await expect(page.locator('html')).toHaveAttribute('data-theme', cv.basics.theme)
     await page.locator('#themeSwitch').click()
     await expect(page.locator('html')).not.toHaveClass(/\bdark\b/)
     await expect(page.locator('#themeSwitch')).toHaveAttribute('aria-pressed', 'false')

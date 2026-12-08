@@ -76,7 +76,7 @@ export function initSiteLoader(): Promise<void> {
     const minimum = Number(loader.dataset.loaderMinimum) || 0
     const maxWait = Number(loader.dataset.loaderMaxWait) || 6000
     root.dataset.loaderState = 'assembling'
-    for (const element of document.querySelectorAll<HTMLElement>('.topbar, #main, .rail, [data-blueprint-toggle]')) {
+    for (const element of document.querySelectorAll<HTMLElement>('.topbar, #main')) {
       if (!element.inert) {
         element.inert = true
         element.dataset.loaderInert = ''

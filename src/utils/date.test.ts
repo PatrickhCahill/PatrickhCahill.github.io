@@ -1,5 +1,30 @@
 import { describe, expect, it } from 'vitest'
-import { formatDateRange, formatPeriod, getYear } from './date'
+import { dateKey, formatDateRange, formatMonth, formatPeriod, getYear } from './date'
+
+describe('formatMonth', () => {
+  it('shows a year and a two-digit month, however the month was written', () => {
+    expect(formatMonth('2026-05-14')).toBe('2026.05')
+    expect(formatMonth('2026-3-14')).toBe('2026.03')
+    expect(formatMonth('2026-3')).toBe('2026.03')
+    expect(formatMonth('2026')).toBe('2026')
+  })
+})
+
+describe('dateKey', () => {
+  const byDate = (dates: string[]) => [...dates].sort((a, b) => dateKey(a).localeCompare(dateKey(b)))
+
+  it('orders single-digit months before double-digit ones', () => {
+    expect(byDate(['2024-10', '2024-3', '2023'])).toEqual(['2023', '2024-3', '2024-10'])
+  })
+
+  it('puts a bare year before the months of that year', () => {
+    expect(byDate(['2026-10', '2026', '2025-12'])).toEqual(['2025-12', '2026', '2026-10'])
+  })
+
+  it('pads days as well as months', () => {
+    expect(dateKey('2026-5-7')).toBe('2026-05-07')
+  })
+})
 
 describe('getYear', () => {
   it('extracts the year from a full date', () => {

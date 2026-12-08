@@ -53,7 +53,7 @@ jobs:
           - name: root
             base: /
           - name: subpath
-            base: /astro-constructivist/
+            base: /site-subpath/
     env:
       BASE_PATH: ${{ matrix.base }}
       SITE_URL: https://example.com

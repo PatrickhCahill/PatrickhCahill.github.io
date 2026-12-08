@@ -1,11 +1,12 @@
 ---
 import Icon from '@/components/ui/Icon.astro'
 import { cv } from '@/data/cv'
-import { allSections, sectionLinks, site, text } from '@/data/site'
+import { sectionLinks, site, text } from '@/data/site'
+import { profileHandle } from '@/utils/text'
 
 const { name, email, url, beian, profiles, location } = cv.basics
 const year = new Date().getFullYear()
-const locationText = [location?.address, location?.region].filter(Boolean).join(', ')
+const locationText = [location?.address, location?.city, location?.region].filter(Boolean).join(', ')
 ---
 <footer class="footer">
   <div class="shell">
@@ -26,21 +27,11 @@ const locationText = [location?.address, location?.region].filter(Boolean).join(
               <a href={profile.url} target="_blank" rel="noopener noreferrer">
                 <Icon name={profile.icon} width={13} height={13} aria-hidden="true" />
                 <span>{profile.network}</span>
-                <span class="footer__handle">@{profile.username}</span>
+                <span class="footer__handle">{profileHandle(profile.network, profile.username)}</span>
               </a>
             </li>
           ))}
         </ul>
-      </div>
-
-      <div class="footer__block">
-        <h2 class="meta">{text('footer.colophon')}</h2>
-        <p class="footer__muted">
-          {text('footer.type')}<br />
-          {text('footer.build')}<br />
-          {text('footer.grid')}
-        </p>
-        <p class="footer__muted footer__tagline">{text('site.tagline')}</p>
       </div>
 
       <div class="footer__block">
@@ -84,7 +75,6 @@ const locationText = [location?.address, location?.region].filter(Boolean).join(
         )}
       </div>
     </div>
-    {site.footer.showAttribution && <div class="footer__theme"><a href="https://github.com/MiraHikari/astro-constructivist" target="_blank" rel="noopener noreferrer">{text('site.themeCredit')} ↗</a><span>{text('site.attribution')}</span><a href={`#${allSections[0]?.id ?? 'main'}`}>{text('site.backToTop')} ↑</a></div>}
   </div>
 </footer>
 

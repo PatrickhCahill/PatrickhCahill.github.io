@@ -1,11 +1,10 @@
 import type { Page } from '@playwright/test'
 import { expect, test } from '@playwright/test'
-import { goToProject, goToSection, waitForScrollReady } from './scroll-helpers'
+import { firstProjectHasImage } from '../helpers/cv'
+import { goToProject, waitForScrollReady } from './scroll-helpers'
 
-async function assertLightbox(page: Page, group: 'projects' | 'gallery'): Promise<void> {
-  const trigger = page.locator(`#${group === 'projects'
-    ? 'project-1'
-    : 'gallery'} [data-lightbox="${group}"]`).first()
+async function assertLightbox(page: Page, group: 'projects'): Promise<void> {
+  const trigger = page.locator(`#project-1 [data-lightbox="${group}"]`).first()
   await expect(trigger).toBeVisible()
   const href = await trigger.getAttribute('href')
   expect(href, `The first [data-lightbox="${group}"] anchor needs an href`).toBeTruthy()
@@ -32,16 +31,10 @@ async function assertLightbox(page: Page, group: 'projects' | 'gallery'): Promis
 
 test.describe('image lightbox', () => {
   test('projects open the project image and close on Escape', async ({ page }) => {
+    test.skip(!firstProjectHasImage(), 'The showcase is off, or its first entry shows a figure instead of an image')
     await page.goto('./')
     await waitForScrollReady(page)
     await goToProject(page, 1)
     await assertLightbox(page, 'projects')
-  })
-
-  test('gallery opens the gallery image and closes on Escape', async ({ page }) => {
-    await page.goto('./')
-    await waitForScrollReady(page)
-    await goToSection(page, 'gallery')
-    await assertLightbox(page, 'gallery')
   })
 })

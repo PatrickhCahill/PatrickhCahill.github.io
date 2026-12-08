@@ -1,4 +1,4 @@
-# Configure Constructa
+# Configure the site
 
 For normal content, copy, SEO, navigation, palette, and supported presentation
 changes, edit **`cv.json` only**. No component edits are needed. Custom layouts
@@ -15,15 +15,17 @@ are not changing.
 | Group | What it controls |
 | --- | --- |
 | `site` | Deployment address, language, timezone, SEO, entrance loader, feature choices, and footer settings. |
-| `hero` | Opening name lines, role, description, location, call to action, metrics, typography, and globe. |
+| `hero` | Opening name lines, role, description, location, call to action, metrics, typography, and topic tags (`marquee`, used on the social card). |
 | `sections` | Chapter order, visibility, navigation inclusion, labels, headings, and tones. |
-| `ui` | Flat string overrides for interface and component copy. |
+| `ui` | Flat string overrides for interface and component copy. An empty string hides the statements, notes, footnote, contact headline lines and taglines it fills, rather than leaving a gap. |
 | `basics` | Profile, contact links, portrait, default palette, and biography. |
 | `work` | Experience records, dates, responsibilities, achievements, and tools. |
-| `projects` | Work titles, descriptions, images, highlights, live URLs, and source URLs. |
-| `education`, `certificates` | Education and certification records. |
-| `skills` | Names, categories, proficiency labels, and icons. |
-| `images` | Gallery introduction and images with alternative text and captions. |
+| `volunteer` | Service roles, such as organising a conference. They join `work` in Experience, which lists everything newest first. |
+| `projects` | Work titles, descriptions, images, highlights, a main link (a URL or a file such as a poster PDF), and source URLs. Set `figure` to show an interactive figure in place of the image: `"change"`, `"structure"` or `"interaction"`. Their numbers live in `src/data/figures/*.json`; run `pnpm figures` to recompute them after changing `src/utils/figures`. |
+| `publications`, `talks` | Papers, and talks or posters, for the publications section. A talk's `event` is optional; a poster can list `authors`, a `summary`, a `pdf` and a preview `image`. |
+| `education`, `certificates` | Education and certification records. An education entry can name its `thesis`, its `supervisors` (a list) and a `score`, shown as "Result". |
+| `skills` | Names, categories, keywords (shown under each skill), proficiency labels, and icons. |
+| `interests` | Hobbies at the end of About, each with an optional short line and link. Its heading is `ui["about.interests"]`. |
 | Other CV lists | Optional supporting records accepted by the schema. |
 
 ## Site address and SEO
@@ -124,12 +126,6 @@ behavior. Turning the effect off leaves an ordinary readable heading. Do not
 infer accessibility or performance from an effect being decorative: check your
 actual name, font combination, and target viewport.
 
-`hero.globe` exposes `enabled`, `autoRotate`, `speed`, `dotSize`, `latitude`,
-`longitude`, and `label`. Use these settings instead of changing the renderer.
-The globe is original code-native artwork; no React Bits component is bundled.
-Its label should describe your chosen location or concept without implying
-live tracking. Reduced-motion preferences take precedence over animation.
-
 Hero metrics are explicit content. They must be supported by your actual work;
 the theme does not verify or manufacture them.
 
@@ -139,7 +135,7 @@ the theme does not verify or manufacture them.
 navigation. Use these IDs:
 
 ```text
-top  about  experience  projects  education  skills  gallery  contact
+top  about  experience  projects  publications  education  skills  contact
 ```
 
 Each section accepts `id`, `label`, `title`, `kicker`, `tagline`, optional `meta`,
@@ -149,11 +145,11 @@ the example and change their settings as needed.
 
 ```json
 {
-  "id": "gallery",
-  "label": "Sketchbook",
-  "title": "Away from the screen",
-  "kicker": "Field notes",
-  "tagline": "Studies and observations",
+  "id": "skills",
+  "label": "Toolkit",
+  "title": "Toolkit",
+  "kicker": "Research areas and methods",
+  "tagline": "Methods",
   "enabled": true,
   "nav": false,
   "tone": "paper-2"
@@ -164,6 +160,81 @@ the example and change their settings as needed.
 navigation while keeping the chapter. Tone values are `paper`, `paper-2`,
 `ink`, and `accent`. Check links such as `hero.cta.href` when hiding a target
 section. Reordering data is not permission to duplicate section IDs.
+
+## Papers and talks
+
+The `publications` section lists `publications` and `talks`; it is off in the
+default section list, so add it to `sections` with `enabled: true`. Entries
+appear in the order written.
+
+```json
+{
+  "publications": [
+    {
+      "name": "Paper title",
+      "authors": ["A. Coauthor", "P. H. Cahill"],
+      "status": "preprint",
+      "publisher": "Journal or venue",
+      "releaseDate": "2026-03",
+      "url": "https://journal.example/paper",
+      "arxiv": "2603.01234",
+      "doi": "10.1000/xyz123",
+      "pdf": "/papers/paper.pdf",
+      "summary": "One sentence on the result."
+    }
+  ],
+  "talks": [
+    {
+      "title": "Talk title",
+      "event": "Workshop or seminar",
+      "date": "2026-05",
+      "location": "City or institution",
+      "type": "invited",
+      "url": "https://workshop.example",
+      "slides": "/talks/slides.pdf",
+      "video": "https://video.example/talk"
+    }
+  ]
+}
+```
+
+- `status` is one of `published`, `accepted`, `submitted`, `preprint` or
+  `in-preparation`; `type` is one of `invited`, `contributed`, `seminar`,
+  `poster` or `outreach`. Their labels are `ui` keys such as
+  `publications.status.preprint` and `publications.type.invited`.
+- `arxiv` is the bare identifier and `doi` the bare DOI; the links are built
+  for you. `pdf` and `slides` take an address or a file in `public/`.
+- In `authors`, the entry with your surname and first initial is set in bold.
+- The title links to `url`, or to the first of arXiv, DOI and PDF when `url`
+  is empty.
+
+## Maths
+
+Write LaTeX between dollar signs, as in a paper. KaTeX typesets it when the
+site is built, so no maths script runs in the browser.
+
+```json
+{
+  "name": "Random walks on $\\mathbb{Z}^d$ with $\\alpha$-stable jumps",
+  "summary": "Bounds for $S_n = \\sum_{t=1}^{n} f(X_t)$ when $p > 2$."
+}
+```
+
+- JSON needs every backslash doubled: write `\\alpha` in `cv.json` for
+  `\alpha`.
+- `$…$` is inline and `$$…$$` is displayed on its own line; `\\(…\\)` and
+  `\\[…\\]` work too. Write `\\$` for a literal dollar sign. A `$` followed
+  by a space, or a closing `$` followed by a digit, is left as text, so
+  "costs $5 or $10" needs no escaping.
+- Maths is typeset in titles and prose: research entries (title, description,
+  highlights), papers (title, summary), talk titles, the hero description,
+  the About summary, traits, records and interests, experience lines, and
+  education areas and courses. Labels, names, dates and links stay plain.
+- Where markup cannot go (the page description, screen-reader labels, image
+  captions, the poster), maths is spelled out in plain text: `$\\alpha$-stable`
+  reads "α-stable" and `$\\mathbb{Z}^d$` reads "ℤ^d".
+- `pnpm check-config` typesets every string, so a TeX error is reported with
+  its location (for example `publications.1.summary`) before the build starts.
 
 ## Entrance loader
 
@@ -177,7 +248,7 @@ These are partial settings to merge into the existing `cv.json`:
       "enabled": true,
       "minimumDuration": 1800,
       "maxWait": 6000,
-      "label": "Constructa",
+      "label": "Patrick H. Cahill",
       "colors": ["#f03a17", "#1d4ed8", "#d6e600", "#f2eadb", "#121110"]
     }
   }
@@ -203,8 +274,8 @@ can be changed through `ui` keys `loader.loading`, `loader.fonts`,
 `site.features` contains boolean switches for:
 
 ```text
-smoothScroll  scrollMotion  sectionTransitions  projectExhibition  cursor  blueprint
-commandPalette  posterStudio  print  themeSwitch  marquee
+smoothScroll  scrollMotion  projectExhibition  commandPalette  print  cvPdf
+themeSwitch
 ```
 
 Disable enhancements you do not need instead of deleting their code. Desktop
@@ -212,16 +283,15 @@ horizontal work also depends on viewport size and motion preferences; setting
 `projectExhibition: true` does not force it onto a phone or a reduced-motion
 visitor. Disabling `smoothScroll` keeps native page scrolling.
 
-`sectionTransitions` adds a short visual bridge before each chapter after the
-first. Disable it to keep only the sections. Its thought lines use `ui` keys
-`story.top`, `story.about`, `story.experience`, `story.projects`,
-`story.education`, `story.skills`, `story.gallery`, and `story.contact`.
-The destination and numbering follow the configured chapter order. Disabling
-`scrollMotion` keeps the bridges static while preserving their text.
+`cvPdf` adds "Download CV" links to `/cv.pdf`. The file is made from the print
+view by `pnpm run cv:pdf` after a build; the Pages workflow runs it on every
+deploy, and it also copies the PDF to `public/cv.pdf` (gitignored) for `pnpm dev`.
+
+The poster studio, design-inspection overlay, custom cursor, moving text strip,
+pixel globe, gallery and chapter transitions have been removed from this site's
+code, so they can no longer be switched on here.
 
 `site.footer.copyrightStart` sets the first year of the footer date range.
-`site.footer.showAttribution` controls the optional visible theme credit; it
-does not remove the license-notice obligations of distributed code.
 
 ## Interface copy and localization
 
@@ -241,9 +311,7 @@ IDs such as `red`, or icon names.
 }
 ```
 
-Keep interpolation tokens such as `{name}` intact. `hero.marquee` configures the
-opening moving text strip; disable it through `site.features.marquee` when it
-does not suit your content.
+Keep interpolation tokens such as `{name}` intact.
 
 To localize a site:
 
@@ -252,8 +320,8 @@ To localize a site:
 3. Translate the relevant values in `ui`, preserving any documented tokens.
 4. Recheck heading lengths, buttons, dates, image alternative text, and print.
 
-The English and Chinese README files document the theme; they do not themselves
-make a deployed portfolio multilingual or add language routes.
+Translating `cv.json` does not add language routes; the site is a single page in
+one language.
 
 ## Images
 
@@ -278,11 +346,13 @@ in `cv.json`, not as `public/images/project-cover.svg`.
 ```
 
 The theme resolves local paths against its base path for deployment. Do not
-hardcode `/astro-constructivist/` into every image field. An absolute HTTPS URL
+hardcode a base path such as `/my-site/` into every image field. A project's `url` can
+be a local file in the same way: a poster at `public/research/poster.pdf` is
+linked as `/research/poster.pdf`. An absolute HTTPS URL
 can point to an image you control; verify that the host permits loading and
 does not require a session or hotlink-referrer exception.
 
-Use meaningful gallery alternative text and captions. Project `image.dark` can
+Use meaningful alternative text and captions. Project `image.dark` can
 provide a separate dark-theme preview. `position: "container"` preserves a
 framed screenshot; `"background"` uses a cover-style treatment. The demo graphics
 are original SVG examples, not proof of real client work.

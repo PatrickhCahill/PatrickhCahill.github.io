@@ -104,6 +104,8 @@
   .skill__icon { display: flex; color: var(--accent-text); }
   .skill__name { font-family: var(--font-sans); font-size: clamp(1.3rem, 2.15vw, 2.1rem); font-weight: 500; line-height: 1.15; letter-spacing: -0.045em; text-transform: none; overflow-wrap: anywhere; }
   .skill:hover .skill__name { color: var(--accent-text); }
+  .skill__text { display: grid; gap: 0.3rem; min-width: 0; }
+  .skill__keywords { color: var(--fg-2); font-size: 0.72rem; letter-spacing: 0.01em; line-height: 1.4; text-transform: none; }
   .skill__level { max-width: 14ch; color: var(--fg-2); font-size: 0.56rem; letter-spacing: 0.07em; }
   .skill__notches { display: flex; align-items: center; gap: 3px; }
   .skill__notches i { width: 5px; height: 14px; border: 1px solid var(--fg-3); }

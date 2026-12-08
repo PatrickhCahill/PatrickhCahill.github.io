@@ -1,6 +1,14 @@
 import { expect, test } from '@playwright/test'
-import { cv } from '../helpers/cv'
-import { goToProject, goToSection, waitForScrollReady } from './scroll-helpers'
+import { cv, features, projectCount } from '../helpers/cv'
+import { goToProject, goToSection, SECTION_IDS, waitForScrollReady } from './scroll-helpers'
+
+/** A deep link far down the page: the third showcase case, or else the section before contact. */
+const deepLink = projectCount() >= 3
+  ? { hash: 'project-3', title: '#project-title-3' }
+  : {
+      hash: SECTION_IDS.at(-2)!,
+      title: `#${SECTION_IDS.at(-2)}-title`,
+    }
 
 test.describe('section-driven experience', () => {
   test('section progress follows actual document scrolling', async ({ page }) => {
@@ -21,6 +29,7 @@ test.describe('section-driven experience', () => {
 
   test('desktop exhibition advances horizontally without trapping the next section', async ({ page, isMobile }) => {
     test.skip(isMobile, 'Touch viewports use the stacked project document')
+    test.skip(!features.projectExhibition, 'The project exhibition is turned off in cv.json')
     await page.goto('./')
     await waitForScrollReady(page)
     await expect(page.locator('[data-project-exhibition]')).toHaveAttribute('data-project-scroll', 'true')
@@ -38,6 +47,7 @@ test.describe('section-driven experience', () => {
   })
 
   test('project deep links reveal the requested case on load and reload', async ({ page }) => {
+    test.skip(projectCount() < 3, 'The research showcase is turned off or has too few entries')
     await page.goto('./#project-3')
     await waitForScrollReady(page)
     await expect(page).toHaveURL(/#project-3$/)
@@ -60,12 +70,12 @@ test.describe('section-driven experience', () => {
       await route.continue()
     })
     try {
-      await page.goto('./#project-3', { waitUntil: 'domcontentloaded' })
+      await page.goto(`./#${deepLink.hash}`, { waitUntil: 'domcontentloaded' })
       if (cv.site.loader.enabled)
         await page.locator('[data-loader-skip]').click()
       await waitForScrollReady(page)
-      await expect(page).toHaveURL(/#project-3$/)
-      await expect(page.locator('#project-title-3')).toBeInViewport()
+      await expect(page).toHaveURL(new RegExp(`#${deepLink.hash}$`))
+      await expect(page.locator(deepLink.title)).toBeInViewport()
 
       await goToSection(page, 'contact')
       releaseFonts()
@@ -82,6 +92,7 @@ test.describe('section-driven experience', () => {
 
   test('keyboard focus brings the next horizontal case into view', async ({ page, isMobile }) => {
     test.skip(isMobile, 'The horizontal keyboard bridge is desktop-only')
+    test.skip(!features.projectExhibition, 'The project exhibition is turned off in cv.json')
     await page.goto('./')
     await waitForScrollReady(page)
     await goToProject(page, 1)
@@ -96,6 +107,7 @@ test.describe('section-driven experience', () => {
   })
 
   test('case files browse with arrow keys and return focus to the document', async ({ page }) => {
+    test.skip(projectCount() < 3, 'The research showcase is turned off or has too few entries')
     await page.goto('./')
     await waitForScrollReady(page)
     await goToProject(page, 2)
@@ -115,69 +127,5 @@ test.describe('section-driven experience', () => {
     await expect(dialog).toBeHidden()
     await expect(trigger).toBeFocused()
     await expect(page.locator('#main #project-2')).toHaveCount(1)
-  })
-
-  test('blueprint mode toggles with G and closes with Escape', async ({ page, isMobile }) => {
-    test.skip(isMobile, 'The spec overlay is desktop-only')
-    await page.goto('./')
-    await waitForScrollReady(page)
-
-    await page.keyboard.press('g')
-    await expect(page.locator('[data-blueprint-panel]')).toBeVisible()
-
-    await page.keyboard.press('Escape')
-    await expect(page.locator('html')).not.toHaveClass(/blueprint/)
-    await expect(page.locator('[data-blueprint-panel]')).toBeHidden()
-  })
-
-  test('poster studio opens, reprints, downloads SVG and restores focus', async ({ page }) => {
-    await page.goto('./')
-    await waitForScrollReady(page)
-    await goToSection(page, 'contact')
-
-    const trigger = page.locator('[data-poster-open]')
-    await trigger.click()
-    const dialog = page.locator('#posterStudio')
-    await expect(dialog).toBeVisible()
-    const poster = dialog.locator('[data-poster-canvas] svg')
-    await expect(poster).toBeVisible()
-    const before = await poster.innerHTML()
-
-    await dialog.locator('[data-poster-reprint]').click()
-    await expect.poll(async () => poster.innerHTML()).not.toBe(before)
-
-    const downloadPromise = page.waitForEvent('download')
-    await dialog.locator('[data-poster-svg]').click()
-    const download = await downloadPromise
-    expect(download.suggestedFilename()).toMatch(/\.svg$/)
-    expect(await download.failure()).toBeNull()
-
-    await dialog.locator('[data-poster-close]').click()
-    await expect(dialog).toBeHidden()
-    await expect(trigger).toBeFocused()
-  })
-
-  test('command search follows a case deep link instead of a scene', async ({ page }) => {
-    await page.goto('./')
-    await waitForScrollReady(page)
-
-    await page.keyboard.press('ControlOrMeta+k')
-    const dialog = page.locator('#indexDialog')
-    await expect(dialog).toBeVisible()
-    await expect(dialog.locator('[data-command-input]')).toBeFocused()
-    const project = cv.projects[0]!
-    await dialog.locator('[data-command-input]').fill(project.name)
-
-    await expect(dialog.locator('[data-command-results]')).toBeVisible()
-    const hit = dialog.locator('[data-command-item]:visible').first()
-    await expect(hit).toContainText(project.name)
-    const href = await hit.locator('a').getAttribute('href')
-    expect(href).toMatch(/^#project-\d+$/)
-    await page.keyboard.press('Enter')
-
-    await expect(dialog).toBeHidden()
-    await expect(page).toHaveURL(new RegExp(`${href}$`))
-    await expect(page.locator(`${href} [data-project-title]`)).toBeInViewport()
-    await expect(page.locator('html')).toHaveAttribute('data-active-section', 'projects')
   })
 })

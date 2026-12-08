@@ -1,51 +1,46 @@
 {
   "$schema": "./cv.schema.json",
   "site": {
-    "url": "https://mirahikari.github.io",
-    "base": "/astro-constructivist/",
+    "url": "https://patrickhcahill.github.io",
+    "base": "/",
     "lang": "en",
     "locale": "en_US",
     "timeZone": "Europe/London",
     "favicon": "/favicon.svg",
     "appleTouchIcon": "/apple-touch-icon.png",
     "seo": {
-      "title": "Constructa | A Constructivist Astro Portfolio Theme",
-      "description": "An expressive, agent-friendly Astro portfolio theme. Configure content, navigation, typography, motion, palettes and SEO in one cv.json. Explore the live demo.",
+      "title": "Patrick H. Cahill | Applied Mathematician · Dynamical Systems & Machine Learning",
+      "description": "I am an applied mathematician studying for a PhD in climate science, dynamical systems and machine learning",
       "keywords": [
-        "Astro theme",
-        "constructivist design",
-        "portfolio template",
-        "agent-friendly",
-        "single-file configuration",
-        "scroll-driven animation"
+        "applied mathematics",
+        "dynamical systems",
+        "machine learning",
+        "climate science",
+        "PhD",
+        "Imperial College London"
       ],
       "image": "/og.png",
-      "imageAlt": "Constructa: a bold constructivist Astro theme with interleaved typography and a pixel globe.",
+      "imageAlt": "Patrick H. Cahill, applied mathematician: name card with a portrait and a Smale horseshoe mark.",
       "twitterHandle": "",
       "noIndex": false
     },
     "features": {
-      "smoothScroll": true,
+      "smoothScroll": false,
       "scrollMotion": true,
-      "projectExhibition": true,
-      "cursor": true,
-      "blueprint": true,
+      "projectExhibition": false,
       "commandPalette": true,
-      "posterStudio": true,
       "print": true,
-      "themeSwitch": true,
-      "marquee": true,
-      "sectionTransitions": true
+      "cvPdf": true,
+      "themeSwitch": true
     },
     "footer": {
-      "copyrightStart": 2026,
-      "showAttribution": true
+      "copyrightStart": 2026
     },
     "loader": {
-      "enabled": true,
+      "enabled": false,
       "minimumDuration": 1800,
       "maxWait": 6000,
-      "label": "Constructa",
+      "label": "Patrick H. Cahill",
       "colors": [
         "#f03a17",
         "#1d4ed8",
@@ -56,165 +51,135 @@
     }
   },
   "basics": {
-    "name": "Alex Morgan",
-    "label": "Designer & Developer",
-    "image": "/demo/avatar.svg",
-    "email": "hello@example.com",
-    "url": "https://mirahikari.github.io/astro-constructivist/",
-    "summary": "An independent designer and developer exploring the space between clear systems and expressive interfaces. This fictional profile demonstrates the Constructa theme; every word, image, link and section is configurable in one JSON file.",
-    "theme": "red",
+    "name": "Patrick H. Cahill",
+    "label": "Applied mathematician · PhD student, Imperial College London",
+    "image": "/profile_picture.jpeg",
+    "email": "p.cahill25@imperial.ac.uk",
+    "url": "https://patrickhcahill.github.io/",
+    "summary": "I am an applied mathematician studying for a PhD in climate science, dynamical systems and machine learning. Climate is one of the most complex interacting systems that humanity studies. We also desperately need new tools to understand AI and machine learning tools. Using the powerful structures in machine learning to study how the climate changes requires greater insight into both. Structure, change and interaction. The mathematical language of dynamical systems is how I study that. It provides a unified framework to combine different fields of mathematics, find fresh approaches to known problems and reveal new questions worth asking.",
+    "theme": "orange",
     "location": {
-      "address": "London",
       "city": "London",
-      "countryCode": "GB",
       "region": "United Kingdom"
     },
     "profiles": [
       {
         "network": "GitHub",
         "icon": "mdi:github",
-        "username": "MiraHikari",
-        "url": "https://github.com/MiraHikari/astro-constructivist"
+        "username": "PatrickhCahill",
+        "url": "https://github.com/PatrickhCahill"
       },
       {
-        "network": "Astro",
-        "icon": "simple-icons:astro",
-        "username": "Astro",
-        "url": "https://astro.build"
+        "network": "ORCID",
+        "icon": "simple-icons:orcid",
+        "username": "0009-0002-6095-0473",
+        "url": "https://orcid.org/0009-0002-6095-0473"
       },
       {
-        "network": "Source",
-        "icon": "mdi:code-tags",
-        "username": "Constructa",
-        "url": "https://github.com/MiraHikari/astro-constructivist#readme"
+        "network": "Google Scholar",
+        "icon": "simple-icons:googlescholar",
+        "username": "7ok84DEAAAAJ",
+        "url": "https://scholar.google.com/citations?user=7ok84DEAAAAJ"
+      },
+      {
+        "network": "LinkedIn",
+        "icon": "simple-icons:linkedin",
+        "username": "patrick-honnery-cahill",
+        "url": "https://www.linkedin.com/in/patrick-honnery-cahill"
       }
     ],
     "about": {
       "personalInfo": [
         {
-          "label": "Focus",
-          "value": "Design & development"
+          "label": "Field",
+          "value": "Applied mathematics"
         },
         {
-          "label": "Location",
-          "value": "London, UK"
+          "label": "Position",
+          "value": "PhD student, Imperial College London"
         },
         {
-          "label": "Practice",
-          "value": "Independent"
+          "label": "Supervisors",
+          "value": "Martin Rasmussen and Kevin Webster"
         },
         {
-          "label": "Approach",
-          "value": "Clarity with character"
+          "label": "Group",
+          "value": "DynamIC, Department of Mathematics",
+          "url": "https://www.ma.imperial.ac.uk/~mrasmuss/DynamIC/index.php"
+        },
+        {
+          "label": "Doctoral training",
+          "value": "Mathematics for our Future Climate CDT",
+          "url": "https://mfccdt.ac.uk/"
+        },
+        {
+          "label": "Research",
+          "value": "Dynamical\u00a0systems · Machine\u00a0learning · Climate\u00a0science"
         }
       ],
       "traits": [
         {
-          "text": "Turn complex ideas into clear interfaces"
+          "text": "Problem-driven. Research is a way of solving real problems. It requires collaboration."
+        },
+
+        {
+          "text": "Mathematical beauty. Maths is more than equations. It is about sharing a language of human understanding."
         },
         {
-          "text": "Treat typography as part of the system"
+          "text": "Mathematical explanation. Sharing understanding for general and specialist backgrounds."
         },
         {
-          "text": "Prototype early and iterate thoughtfully"
-        },
-        {
-          "text": "Build for keyboard, touch and motion preferences"
+          "text": "Asking the right questions. Answering them with proof and numerical simulation."
         }
       ],
       "highlights": [
         {
-          "text": "Four fictional case studies to demonstrate the layout"
+          "text": "Published work in Physica A, Aperture Neuro, Network Neuroscience and Nature Communications"
         },
         {
-          "text": "One JSON file controls this entire portfolio"
-        },
-        {
-          "text": "Open-source theme, ready to make your own"
-        },
-        {
-          "text": "Original vector demo artwork included"
+          "text": "Years of work as a teaching assistant"
         }
       ],
       "quote": {
-        "text": "Make the useful beautiful, and the beautiful useful.",
-        "values": [
-          {
-            "label": "Observe"
-          },
-          {
-            "label": "Question"
-          },
-          {
-            "label": "Make"
-          },
-          {
-            "label": "Refine"
-          }
-        ]
+        "text": "Mathematics provides a human language of understanding.",
+        "values": []
       }
     }
   },
   "hero": {
     "nameLines": [
-      "Alex",
-      "Morgan"
+      "Patrick H.",
+      "Cahill"
     ],
-    "role": "Independent designer & developer",
-    "description": "Thoughtful interfaces. Useful systems. A little unexpected.",
-    "location": "London, United Kingdom",
-    "availability": "Available for select collaborations",
+    "role": "Applied mathematician · Dynamical systems, machine learning & climate",
+    "description": "I study whether machine-learning models can reproduce the long-term behaviour of chaotic systems like the climate.",
+    "location": "Imperial College London · London",
+    "availability": "PhD student at Imperial College London",
     "cta": {
-      "label": "Explore the work",
-      "href": "#projects"
+      "label": "Read the research",
+      "href": "#publications"
     },
-    "metrics": [
-      {
-        "value": "04",
-        "label": "Selected projects"
-      },
-      {
-        "value": "03",
-        "label": "Disciplines"
-      },
-      {
-        "value": "01",
-        "label": "Independent practice"
-      },
-      {
-        "value": "∞",
-        "label": "Ideas to explore"
-      }
-    ],
-    "note": "Design with intent. Build for people.",
-    "scrollLabel": "Scroll to unfold",
+    "metrics": [],
+    "note": "Understanding change",
+    "scrollLabel": "Scroll to read",
     "typography": {
-      "mixed": true,
+      "mixed": false,
       "shuffle": true,
       "seed": 2026
     },
-    "globe": {
-      "enabled": true,
-      "autoRotate": true,
-      "speed": 0.12,
-      "dotSize": 2.2,
-      "latitude": 51.5,
-      "longitude": -0.12,
-      "label": "Based in London. Building everywhere."
-    },
     "marquee": [
-      "Design & development",
-      "Open source",
-      "Thoughtful systems",
-      "Type & motion",
-      "Independent practice"
+      "Applied mathematics",
+      "Dynamical systems",
+      "Machine learning",
+      "Climate science",
+      "Chaotic dynamics"
     ]
   },
   "sections": [
     {
       "id": "top",
-      "label": "Portfolio",
-      "title": "Portfolio",
+      "label": "Home",
+      "title": "Home",
       "kicker": "",
       "tagline": "Introduction",
       "tone": "paper",
@@ -225,29 +190,39 @@
       "id": "about",
       "label": "About",
       "title": "About",
-      "kicker": "The person behind the work",
-      "tagline": "Manifesto",
+      "kicker": "Applied mathematics, dynamical systems and machine learning",
+      "tagline": "Profile",
       "tone": "paper",
-      "nav": true,
-      "enabled": true
-    },
-    {
-      "id": "experience",
-      "label": "Experience",
-      "title": "Experience",
-      "kicker": "Practice, in progress",
-      "tagline": "Service record",
-      "tone": "ink",
       "nav": true,
       "enabled": true
     },
     {
       "id": "projects",
-      "label": "Projects",
-      "title": "Selected work",
-      "kicker": "A selection of things made",
-      "tagline": "Case files",
+      "label": "Questions",
+      "title": "Questions",
+      "kicker": "The questions behind the research",
+      "tagline": "Interactive figures",
       "tone": "paper",
+      "nav": true,
+      "enabled": true
+    },
+    {
+      "id": "publications",
+      "label": "Research",
+      "title": "Research",
+      "kicker": "Papers, talks and posters",
+      "tagline": "Bibliography",
+      "enabled": true,
+      "nav": true,
+      "tone": "paper-2"
+    },
+    {
+      "id": "experience",
+      "label": "Experience",
+      "title": "Experience",
+      "kicker": "Research, teaching and service",
+      "tagline": "Positions",
+      "tone": "ink",
       "nav": true,
       "enabled": true
     },
@@ -255,29 +230,19 @@
       "id": "education",
       "label": "Education",
       "title": "Education",
-      "kicker": "Always a student",
-      "tagline": "Learning",
+      "kicker": "Applied mathematics and philosophy",
+      "tagline": "Degrees",
       "tone": "paper",
       "nav": false,
       "enabled": true
     },
     {
       "id": "skills",
-      "label": "Skills",
-      "title": "Working materials",
-      "kicker": "Tools for the work",
-      "tagline": "Materials",
+      "label": "Toolkit",
+      "title": "Toolkit",
+      "kicker": "Research areas and methods",
+      "tagline": "Methods",
       "tone": "ink",
-      "nav": false,
-      "enabled": true
-    },
-    {
-      "id": "gallery",
-      "label": "Gallery",
-      "title": "Field notes",
-      "kicker": "Looking outside the screen",
-      "tagline": "Contact sheet",
-      "tone": "paper",
       "nav": false,
       "enabled": true
     },
@@ -285,8 +250,8 @@
       "id": "contact",
       "label": "Contact",
       "title": "Contact",
-      "kicker": "Start a conversation",
-      "tagline": "Transmission",
+      "kicker": "Research, teaching or industry",
+      "tagline": "Get in touch",
       "tone": "accent",
       "nav": true,
       "enabled": true
@@ -294,537 +259,396 @@
   ],
   "work": [
     {
-      "name": "Independent Practice",
-      "position": "Designer & Developer",
-      "location": "London",
-      "location_type": "Remote",
-      "url": "https://example.com",
-      "startDate": "2023-01",
-      "summary": "Example role: bring visual identity, interaction and implementation together. Replace this entry with your own work history.",
-      "responsibilities": [
-        "Translate briefs into accessible design systems",
-        "Build and maintain fast static experiences",
-        "Document design decisions for future collaborators"
-      ],
-      "achievements": [
-        "A coherent handoff from exploration to production",
-        "Reduced visual complexity without losing character"
-      ],
-      "skills": {
-        "TypeScript": "simple-icons:typescript",
-        "Astro": "simple-icons:astro",
-        "CSS": "simple-icons:css",
-        "Figma": "simple-icons:figma"
-      }
+      "name": "Imperial College London",
+      "position": "Graduate Teaching Assistant",
+      "url": "https://www.imperial.ac.uk/",
+      "startDate": "2026-10",
+      "summary": "MATH50004 Multivariable Calculus and Differential Equations; MATH40001/40009 Introduction to University Mathematics; MATH50003/50012/50016 Linear Algebra 2 for JMC"
     },
     {
-      "name": "Form & Function Studio",
-      "position": "Creative Developer",
-      "location": "London",
-      "location_type": "Hybrid",
-      "startDate": "2021-06",
-      "endDate": "2022-12",
-      "summary": "Example role: prototype expressive digital experiences with a multidisciplinary team. This is fictional demo content, not a real employment claim.",
-      "responsibilities": [
-        "Prototype scroll-driven interactions",
-        "Connect reusable components to structured content"
-      ],
-      "achievements": [
-        "Delivered documented and reusable interface patterns"
-      ],
-      "skills": {
-        "JavaScript": "simple-icons:javascript",
-        "Vue": "simple-icons:vuedotjs",
-        "Git": "simple-icons:git"
-      }
+      "name": "University of Sydney",
+      "position": "Tutor",
+      "url": "https://www.sydney.edu.au/",
+      "startDate": "2024-03",
+      "endDate": "2025-06",
+      "summary": "MATH1061 Single-variable calculus and linear algebra"
+    },
+    {
+      "name": "University of Sydney",
+      "position": "Research Assistant",
+      "location": "Sydney, New South Wales, Australia",
+      "url": "https://www.sydney.edu.au/",
+      "startDate": "2025-01",
+      "endDate": "2025-06",
+      "summary": "Research assistant in the Health and Clinical Analytics team, applying Bayesian statistics and Bayesian networks to provide causal models of disease."
     }
   ],
-  "volunteer": [],
+  "volunteer": [
+    {
+      "organization": "Imperial's Junior Dynamics Seminar series",
+      "position": "Co-organiser",
+      "url": "https://www.imperial.ac.uk/events/214783/junior-dynamics-seminar-ross-ah-weng/",
+      "startDate": "2026",
+      "summary": "A PhD-student-led seminar series in dynamical systems theory."
+    },
+    {
+      "organization": "Research Students' Conference 2027",
+      "position": "Co-organiser",
+      "url": "https://rsc2027.co.uk",
+      "startDate": "2026",
+      "summary": "A PhD-student-led conference in statistics and probability."
+    }
+  ],
   "projects": [
     {
-      "name": "Forma Studio",
-      "description": "A fictional architecture journal exploring how space, type and structure can work together.",
-      "isActive": true,
+      "name": "Change",
+      "description": "When you make $\\epsilon$ smaller, the smooth system looks more and more random.",
       "highlights": [
-        "Editorial grids that adapt to every viewport",
-        "A restrained palette with architectural rhythm",
-        "Keyboard-friendly navigation throughout",
-        "Original vector mockup included with the theme"
+        "Does this homogenisation extend to long-run statistics?",
+        "Nothing in the top path is random. It is pushed around by the Lorenz system running $1/\\epsilon^2$ times faster, yet as $\\epsilon$ shrinks it becomes hard to tell apart from the Ornstein–Uhlenbeck path below it, which is driven by real noise.",
+        "This is one reason climate models can treat fast weather as random noise: when the fast part is chaotic, its effect on the slow part averages out into something that behaves like noise."
       ],
-      "url": "https://example.com",
-      "github": "https://github.com/MiraHikari/astro-constructivist",
-      "image": {
-        "url": "/demo/project-forma.svg",
-        "position": "container"
-      }
+      "url": "/research/imperial-keio-joint.pdf",
+      "figure": "change"
     },
     {
-      "name": "Common Ground",
-      "description": "A concept platform for people who make useful things together. Less interface, more intention.",
-      "isActive": true,
+      "name": "Structure",
+      "description": "Changing the Rayleigh number, $\\rho$, can cause very different structures to emerge.",
       "highlights": [
-        "A clear, flexible identity system",
-        "Human-readable content and open layouts",
-        "Progressive enhancement over client-side complexity"
+        "At small values of $\\rho$ the system collapses, but at large values, when $\\rho > 24$, the beautiful butterfly shape emerges.",
+        "We call this the transition to chaos.",
+        "Lorenz wrote these equations as a model of convection in a layer of fluid heated from below, and $\\rho$ measures how strongly it is heated. Below $\\rho = 1$ the fluid stays still. Above it, the fluid turns in steady rolls, until the rolls give way to chaos.",
+        "The Lyapunov exponent $\\lambda_1$ measures how fast two nearby starting points drift apart. When it is negative they come together. When it is positive, small errors grow exponentially, which limits how far ahead the system can be predicted."
       ],
-      "url": "https://example.com",
-      "github": "https://github.com/MiraHikari/astro-constructivist",
-      "image": {
-        "url": "/demo/project-common.svg",
-        "position": "container"
-      }
+      "figure": "structure"
     },
     {
-      "name": "Open Index",
-      "description": "An imagined research library. A place for references, connections and ideas worth keeping.",
-      "isActive": true,
+      "name": "Interaction",
+      "description": "Imagine voters and political parties interact with each other.",
       "highlights": [
-        "Structured information with room to breathe",
-        "Fast search and carefully considered hierarchy",
-        "A complete example case, not a claimed client project"
+        "Parties encourage consensus.",
+        "When the political temperature is low, clear two-party systems emerge. When it is hot, distributions become more uniform.",
+        "Each voter only listens to people whose opinions are already close to their own. With no noise, this alone splits a population into a few separate groups.",
+        "The noise $\\sigma$ stands in for the influences the model leaves out. As it grows, voters on their own spread out, while parties keep them together for longer."
       ],
-      "url": "https://example.com",
-      "github": "https://github.com/MiraHikari/astro-constructivist",
-      "image": {
-        "url": "/demo/project-index.svg",
-        "position": "container"
-      }
-    },
-    {
-      "name": "Fieldwork",
-      "description": "A self-initiated concept archive of color, shape and quiet observations.",
-      "isActive": false,
-      "highlights": [
-        "Art direction without decorative noise",
-        "Responsive image and type compositions",
-        "Original SVG artwork with no remote image dependency"
-      ],
-      "url": "https://example.com",
-      "image": {
-        "url": "/demo/project-fieldwork.svg",
-        "position": "container"
-      }
+      "url": "https://doi.org/10.1016/j.physa.2025.130490",
+      "figure": "interaction"
     }
   ],
   "education": [
     {
-      "institution": "Independent Learning",
-      "area": "Design systems & creative development",
-      "studyType": "Ongoing practice",
-      "startDate": "2023-01"
+      "institution": "Imperial College London",
+      "url": "https://www.imperial.ac.uk/",
+      "area": "Applied Mathematics",
+      "studyType": "PhD",
+      "startDate": "2025-10",
+      "supervisors": ["Martin Rasmussen", "Kevin Webster"]
     },
     {
-      "institution": "Example School of Design",
-      "area": "Communication & digital design",
-      "studyType": "Fictional demo qualification",
-      "startDate": "2018-09",
-      "endDate": "2021-06"
+      "institution": "University of Sydney",
+      "url": "https://www.sydney.edu.au/",
+      "area": "Applied Mathematics and Philosophy",
+      "studyType": "Bachelor of Science / Bachelor of Advanced Studies (Dalyell)",
+      "startDate": "2020-02",
+      "endDate": "2023-11",
+      "thesis": "Who's Going to Win? Modelling Elections with an Adapted Hegselmann-Krause Model and Data Assimilation",
+      "supervisors": ["Georg Gottwald"],
+      "score": "First Class Honours and the University Medal"
     }
   ],
-  "certificates": [
+  "certificates": [],
+  "awards": [
     {
-      "name": "Accessible Interface Design",
-      "date": "2025-06",
-      "issuer": "Example learning record"
+      "title": "Best MFC CDT PDE Poster",
+      "awarder": "MFC CDT",
+      "date": "2026"
+    },
+    {
+      "title": "University Medal",
+      "awarder": "University of Sydney",
+      "date": "2023"
+    },
+    {
+      "title": "K E Bullen Memorial Prize in Applied Mathematics",
+      "awarder": "University of Sydney",
+      "summary": "Prize for the best seminar presentation in Applied Mathematics",
+      "date": "2023"
+    },
+    {
+      "title": "Norbert Quirk Prize No IV Best Essay in a Mathematical Subject",
+      "awarder": "University of Sydney",
+      "summary": "Prize for best honours thesis in Applied Mathematics",
+      "date": "2023"
+    },
+    {
+      "title": "Rolf Adams Prize",
+      "awarder": "University of Sydney",
+      "summary": "Prize for proficiency in Applied Mathematics",
+      "date": "2023"
+    },
+    {
+      "title": "Denison Research Scholarship",
+      "awarder": "University of Sydney",
+      "date": "2022"
+    },
+    {
+      "title": "Dean's List of Excellence in Academic Performance",
+      "awarder": "University of Sydney",
+      "summary": "Awarded twice",
+      "date": "2022"
+    },
+    {
+      "title": "Physics Foundation Scholarship No I",
+      "awarder": "University of Sydney",
+      "date": "2021"
+    },
+    {
+      "title": "Physics Foundation Scholarship No II",
+      "awarder": "University of Sydney",
+      "date": "2021"
+    },
+    {
+      "title": "Science Alumni Entry Scholarship",
+      "awarder": "University of Sydney",
+      "date": "2020"
     }
   ],
-  "awards": [],
-  "publications": [],
+  "publications": [
+    {
+      "name": "Diagnostic challenges and Gram-negative pathogen dominance in early- and late-onset neonatal infection in Manila, Philippines",
+      "authors": [
+        "M. L. Harrison",
+        "M. E. Villanueva-Uy",
+        "E. Kasahara",
+        "J. J. Caparas",
+        "N. E. Duarte",
+        "A. Ozaygen",
+        "P. H. Cahill",
+        "J. Hopkins",
+        "T. Roberts",
+        "Y. Wu",
+        "T. Snelling",
+        "H. R. van Doorn",
+        "P. Turner",
+        "P. C. M. Williams"
+      ],
+      "status": "published",
+      "publisher": "Nature Communications 17, 7543",
+      "releaseDate": "2026-06",
+      "doi": "10.1038/s41467-026-74261-z"
+    },
+    {
+      "name": "Benchmarking overlapping community detection methods for applications in human connectomics",
+      "authors": [
+        "A. G. Bryant",
+        "A. Jha",
+        "S. Agarwal",
+        "P. H. Cahill",
+        "B. Lam",
+        "S. Oldham",
+        "A. Arnatkevičiūtė",
+        "A. Fornito",
+        "B. D. Fulcher"
+      ],
+      "status": "published",
+      "publisher": "Network Neuroscience 10(1), 25–61",
+      "releaseDate": "2026-01",
+      "doi": "10.1162/netn.a.39"
+    },
+    {
+      "name": "Canonical time-series features for characterizing biologically informative dynamical patterns in fMRI",
+      "authors": [
+        "I. Alam",
+        "B. Harris",
+        "P. H. Cahill",
+        "O. Cliff",
+        "M. Markicevic",
+        "V. Zerbi",
+        "B. D. Fulcher"
+      ],
+      "status": "published",
+      "publisher": "Aperture Neuro 5",
+      "releaseDate": "2025-07",
+      "doi": "10.52294/001c.140433"
+    },
+    {
+      "name": "A modified Hegselmann–Krause model for interacting voters and political parties",
+      "authors": [
+        "P. H. Cahill",
+        "G. A. Gottwald"
+      ],
+      "status": "published",
+      "publisher": "Physica A: Statistical Mechanics and its Applications 665, 130490",
+      "releaseDate": "2025-05",
+      "arxiv": "2410.13378",
+      "doi": "10.1016/j.physa.2025.130490"
+    }
+  ],
+  "talks": [
+    {
+      "title": "Is deterministic homogenisation uniform in time?",
+      "date": "2026-11",
+      "type": "poster",
+      "authors": [
+        "P. H. Cahill",
+        "M. Rasmussen",
+        "K. Webster"
+      ],
+      "summary": "Numerical evidence for uniform-in-time convergence of stationary measures with deterministic homogenisation.",
+      "pdf": "/research/imperial-keio-joint.pdf",
+      "image": "/research/homogenisation-poster.webp",
+      "event": "Keio-Imperial-Reading-Southampton joint workshop"
+    },
+    {
+      "title": "Is deterministic homogenisation uniform in time?",
+      "date": "2026-11",
+      "type": "poster",
+      "authors": [
+        "P. H. Cahill",
+        "M. Rasmussen",
+        "K. Webster"
+      ],
+      "summary": "Numerical evidence for uniform-in-time convergence of stationary measures with deterministic homogenisation.",
+      "pdf": "/research/imperial-keio-joint.pdf",
+      "image": "/research/homogenisation-poster.webp",
+      "event": "Imperial Mathematics Alumni Reception"
+    },
+    {
+      "title": "Neural ODEs are Lyapunov Spectrum Approximators",
+      "date": "2026",
+      "type": "poster",
+      "authors": [
+        "P. H. Cahill",
+        "K. Webster",
+        "M. Rasmussen"
+      ],
+      "summary": "People increasingly use neural ODEs to approximate dynamical systems. We know they can approximate trajectories well, but what about more subtle properties of those systems, like the invariant measures and the Lyapunov exponents?",
+      "pdf": "/research/Symposium_Poster.pdf",
+      "image": "/research/neural-ode-poster.webp",
+      "event": "Imperial Mathematics PhD Symposium"
+    },
+    {
+      "title": "Statistical Approximation of Dynamical Systems with Neural ODEs: AI can learn the weather, but can it learn the climate?",
+      "event": "British Early Career Mathematicians' Colloquium",
+      "date": "2026",
+      "type": "contributed"
+    },
+    {
+      "title": "Stochastic Thermal Rotating Shallow Water equations",
+      "date": "2026",
+      "type": "poster",
+      "authors": [
+        "P. H. Cahill",
+        "R. Kiritharan",
+        "D. Holm"
+      ],
+      "summary": "Towards solving a set of stochastic partial differential equations with computer simulations.",
+      "pdf": "/research/STRSW_Poster.pdf",
+      "image": "/research/stochastic-trsw-poster.webp",
+      "event": "MFC CDT 2026 PDEs"
+    },
+    {
+      "title": "Who's Going to Win? Modelling Elections with an Adapted Hegselmann-Krause Model and Data Assimilation",
+      "event": "University of Potsdam",
+      "date": "2024-12",
+      "location": "Germany",
+      "type": "seminar"
+    }
+  ],
   "skills": [
     {
-      "name": "HTML",
-      "icon": "simple-icons:html5",
-      "level": "Intermediate",
-      "category": "Frontend",
+      "name": "Dynamical systems",
+      "icon": "mdi:sine-wave",
+      "category": "Research areas",
       "keywords": [
-        "Web Development",
-        "Frontend"
+        "Chaos",
+        "Opinion dynamics"
       ]
     },
     {
-      "name": "CSS",
-      "icon": "ri:css3-fill",
-      "level": "Intermediate",
-      "category": "Frontend",
+      "name": "Machine learning",
+      "icon": "mdi:robot-outline",
+      "category": "Research areas",
       "keywords": [
-        "Web Development",
-        "Frontend",
-        "Responsive Design"
+        "Artificial intelligence",
+        "Model error"
       ]
     },
     {
-      "name": "JavaScript",
-      "icon": "simple-icons:javascript",
-      "level": "Expert",
-      "category": "Core",
+      "name": "Climate science",
+      "icon": "mdi:weather-partly-cloudy",
+      "category": "Research areas",
       "keywords": [
-        "Web Development",
-        "Frontend",
-        "Backend",
-        "Full-Stack"
+        "Climate models",
+        "Weather"
       ]
     },
     {
-      "name": "Tailwind",
-      "icon": "mdi:tailwind",
-      "level": "Intermediate",
-      "category": "Frontend",
+      "name": "Numerical methods",
+      "icon": "mdi:approximately-equal",
+      "category": "Methods",
       "keywords": [
-        "Web Development",
-        "Frontend",
-        "CSS Framework",
-        "Responsive Design"
+        "Statistical methods"
       ]
     },
     {
-      "name": "TypeScript",
-      "icon": "simple-icons:typescript",
-      "level": "Expert",
-      "category": "Core",
+      "name": "Neural network training",
+      "icon": "mdi:brain",
+      "category": "Methods",
       "keywords": [
-        "Web Development",
-        "Frontend",
-        "Backend",
-        "JavaScript Superset"
+        "PyTorch",
+        "JAX"
       ]
     },
     {
-      "name": "Node",
-      "icon": "ri:nodejs-line",
-      "level": "Intermediate",
-      "category": "Backend",
+      "name": "Programming",
+      "icon": "mdi:code-braces",
+      "category": "Languages",
       "keywords": [
-        "Web Development",
-        "Backend",
-        "JavaScript",
-        "Server"
+        "PyTorch",
+        "JAX",
+        "d3.js",
+        "Julia"
       ]
     },
     {
-      "name": "SQL",
-      "icon": "simple-icons:mysql",
-      "level": "Intermediate",
-      "category": "Backend",
+      "name": "Theory building",
+      "icon": "mdi:function-variant",
+      "category": "Methods",
       "keywords": [
-        "Database",
-        "SQL",
-        "Data Storage",
-        "Backend"
-      ]
-    },
-    {
-      "name": "MongoDB",
-      "icon": "simple-icons:mongodb",
-      "level": "Intermediate",
-      "category": "Backend",
-      "keywords": [
-        "Database",
-        "Files",
-        "Data Storage",
-        "Backend"
-      ]
-    },
-    {
-      "name": "Git",
-      "icon": "mdi:git",
-      "level": "Intermediate",
-      "category": "Tooling",
-      "keywords": [
-        "Version Control",
-        "Collaboration",
-        "Source Code"
-      ]
-    },
-    {
-      "name": "GitHub",
-      "icon": "mdi:github",
-      "level": "Expert",
-      "category": "Tooling",
-      "keywords": [
-        "Version Control",
-        "Collaboration",
-        "Source Code",
-        "Git"
-      ]
-    },
-    {
-      "name": "Next.js",
-      "icon": "ri:nextjs-line",
-      "level": "Intermediate",
-      "category": "Frontend",
-      "keywords": [
-        "Web Development",
-        "Frontend",
-        "React Framework",
-        "SSR",
-        "Static Generation"
-      ]
-    },
-    {
-      "name": "React",
-      "icon": "mdi:react",
-      "level": "Expert",
-      "category": "Frontend",
-      "keywords": [
-        "Web Development",
-        "Frontend",
-        "JavaScript Library",
-        "UI"
-      ]
-    },
-    {
-      "name": "Vue",
-      "icon": "mdi:vuejs",
-      "level": "Intermediate",
-      "category": "Frontend",
-      "keywords": [
-        "Web Development",
-        "Frontend",
-        "JavaScript Library",
-        "UI"
-      ]
-    },
-    {
-      "name": "Docker",
-      "icon": "mdi:docker",
-      "level": "Intermediate",
-      "category": "Tooling",
-      "keywords": [
-        "Virtual Environments",
-        "Backend"
-      ]
-    },
-    {
-      "name": "NestJS",
-      "icon": "simple-icons:nestjs",
-      "level": "Intermediate",
-      "category": "Backend",
-      "keywords": [
-        "Web Development",
-        "Backend",
-        "IOC"
-      ]
-    },
-    {
-      "name": "Vite",
-      "icon": "simple-icons:vite",
-      "level": "Intermediate",
-      "category": "Tooling",
-      "keywords": [
-        "Web Development",
-        "Frontend",
-        "Build Tool"
-      ]
-    },
-    {
-      "name": "WordPress",
-      "icon": "ri:wordpress-fill",
-      "level": "Intermediate",
-      "category": "Tooling",
-      "keywords": [
-        "PHP",
-        "Full-Stack",
-        "Frontend"
-      ]
-    },
-    {
-      "name": "Golang",
-      "icon": "simple-icons:go",
-      "level": "Beginner",
-      "category": "Core",
-      "keywords": [
-        "Backend",
-        "Cloud Services"
-      ]
-    },
-    {
-      "name": "Astro",
-      "icon": "simple-icons:astro",
-      "level": "Expert",
-      "category": "Frontend",
-      "keywords": [
-        "Web Development",
-        "Frontend",
-        "SSR",
-        "Static Generation",
-        "Multiple Themes"
-      ]
-    },
-    {
-      "name": "PHP",
-      "icon": "simple-icons:php",
-      "level": "Intermediate",
-      "category": "Core",
-      "keywords": [
-        "Web Development",
-        "Backend",
-        "Full-Stack"
-      ]
-    },
-    {
-      "name": "Nginx",
-      "icon": "simple-icons:nginx",
-      "level": "Intermediate",
-      "category": "Backend",
-      "keywords": [
-        "Web Development",
-        "Backend",
-        "Web Server"
-      ]
-    },
-    {
-      "name": "Tauri",
-      "icon": "simple-icons:tauri",
-      "level": "Intermediate",
-      "category": "Other",
-      "keywords": [
-        "Desktop Apps",
-        "Rust",
-        "WebView",
-        "Cross-Platform"
-      ]
-    },
-    {
-      "name": "Rust",
-      "icon": "simple-icons:rust",
-      "level": "Intermediate",
-      "category": "Core",
-      "keywords": [
-        "Desktop Apps",
-        "WebView",
-        "Systems Programming",
-        "High Performance"
-      ]
-    },
-    {
-      "name": "Socket.IO",
-      "icon": "simple-icons:socketdotio",
-      "level": "Beginner",
-      "category": "Backend",
-      "keywords": [
-        "Real-Time Communication",
-        "Websocket"
-      ]
-    },
-    {
-      "name": "Electron",
-      "icon": "simple-icons:electron",
-      "level": "Beginner",
-      "category": "Other",
-      "keywords": [
-        "Desktop Apps",
-        "WebView"
-      ]
-    },
-    {
-      "name": "Shell",
-      "icon": "simple-icons:shell",
-      "level": "Intermediate",
-      "category": "Tooling",
-      "keywords": [
-        "Scripting",
-        "Automation"
-      ]
-    },
-    {
-      "name": "Linux",
-      "icon": "simple-icons:linux",
-      "level": "Intermediate",
-      "category": "Tooling",
-      "keywords": [
-        "OS",
-        "Scripting",
-        "Automation"
-      ]
-    },
-    {
-      "name": "Vercel",
-      "icon": "simple-icons:vercel",
-      "level": "Intermediate",
-      "category": "Tooling",
-      "keywords": [
-        "Serverless",
-        "Static Site Hosting"
-      ]
-    },
-    {
-      "name": "Netlify",
-      "icon": "simple-icons:netlify",
-      "level": "Intermediate",
-      "category": "Tooling",
-      "keywords": [
-        "Serverless",
-        "Static Site Hosting"
-      ]
-    },
-    {
-      "name": "Tencent Cloud",
-      "icon": "mdi:cloud-outline",
-      "level": "Intermediate",
-      "category": "Tooling",
-      "keywords": [
-        "Cloud Services"
-      ]
-    },
-    {
-      "name": "Cloudflare Edge Functions",
-      "icon": "simple-icons:cloudflare",
-      "level": "Expert",
-      "category": "Tooling",
-      "keywords": [
-        "Serverless",
-        "Edge Computing"
+        "Proofs"
       ]
     }
   ],
-  "languages": [
-    {
-      "language": "English",
-      "fluency": "Native"
-    },
-    {
-      "language": "French",
-      "fluency": "Conversational"
-    }
-  ],
+  "languages": [],
   "interests": [
     {
-      "name": "Visual culture",
-      "keywords": [
-        "Typography",
-        "Architecture",
-        "Photography"
-      ]
+      "name": "Chess",
+      "summary": "Casual enjoyer of chess and inventor of the variant Chess Risk",
+      "url": "https://patrickhcahill.github.io/chessRisk/"
+    },
+    {
+      "name": "Cooking",
+      "summary": "Home-made hummus and flatbreads for dinner. Chocolate chip biscuits for dessert."
+    },
+    {
+      "name": "Cricket",
+      "summary": "Tragic"
+    },
+    {
+      "name": "Forecasting",
+      "summary": "Creating Bayesian forecasts of well-known events",
+      "url": "https://patrickhcahill.github.io/AmericanElectionForecast/"
+    },
+    {
+      "name": "Viola",
+      "summary": "My favourite piece",
+      "url": "https://open.spotify.com/album/5krBbnKsU3LrGgm2WzgzhF"
     }
   ],
   "references": [],
-  "images": {
-    "intro": "A fictional field notebook of color, geometry and form. Original vector compositions, included with the theme.",
-    "list": [
-      {
-        "image": "/demo/study-01.svg",
-        "alt": "Abstract vermilion circle above a dark horizon",
-        "desc": "Study 01 / Horizon"
-      },
-      {
-        "image": "/demo/study-02.svg",
-        "alt": "Overlapping architectural arches in cream and blue",
-        "desc": "Study 02 / Aperture"
-      },
-      {
-        "image": "/demo/study-03.svg",
-        "alt": "A typographic grid in warm gray and acid yellow",
-        "desc": "Study 03 / Rhythm"
-      },
-      {
-        "image": "/demo/study-04.svg",
-        "alt": "Geometric stair forms on terracotta paper",
-        "desc": "Study 04 / Ascent"
-      }
-    ]
-  },
   "ui": {
-    "site.tagline": "Considered type. Honest structure. Made for the web.",
+    "site.tagline": "",
     "site.skip": "Skip to content",
     "site.index": "Index",
     "site.openIndex": "Open the section index",
@@ -832,23 +656,12 @@
     "site.sectionIndex": "Section index",
     "site.backToTop": "Back to top",
     "site.profiles": "Profiles",
-    "site.themeCredit": "Built with Constructa",
-    "site.themeDescription": "A constructivist Astro theme. One file. Entirely yours.",
-    "site.print": "Print / PDF",
-    "site.attribution": "Constructa theme demo. Alex Morgan and the projects shown are fictional.",
+    "site.print": "Print CV",
     "footer.contact": "Contact",
     "footer.elsewhere": "Elsewhere",
-    "footer.colophon": "Colophon",
     "footer.index": "Index",
-    "footer.type": "Type: Anton, Space Grotesk, Instrument Serif, JetBrains Mono.",
-    "footer.build": "Build: Astro, GSAP, Lenis, TypeScript.",
-    "footer.grid": "Grid: twelve columns, considered type, one signal.",
-    "footer.rights": "Demo content for the Constructa theme",
+    "footer.rights": "All rights reserved.",
     "hero.reroll": "Remix the type",
-    "hero.pause": "Pause globe rotation",
-    "hero.play": "Resume globe rotation",
-    "hero.globe": "Pixel globe: a rotating view of the world",
-    "hero.globeHint": "Drag to rotate",
     "common.close": "Close",
     "common.current": "Current",
     "common.completed": "Completed",
@@ -856,7 +669,7 @@
     "common.now": "Now",
     "common.previous": "Previous",
     "common.next": "Next",
-    "common.source": "Source",
+    "common.source": "Code",
     "common.noPreview": "No preview",
     "common.highlights": "Highlights",
     "common.directLine": "Direct line",
@@ -867,16 +680,16 @@
     "common.email": "Email",
     "common.phone": "Phone",
     "common.website": "Website",
-    "common.live": "Live",
-    "common.archived": "Archived",
-    "common.archive": "Archive",
-    "common.case": "Case",
-    "common.caseFile": "Case file",
-    "common.visitProject": "Visit project",
+    "common.live": "In progress",
+    "common.archived": "Complete",
+    "common.archive": "Complete",
+    "common.case": "Question",
+    "common.caseFile": "Details",
+    "common.visitProject": "Read more",
     "common.openImage": "Open image",
     "common.imageLabel": "Open image: {name}",
-    "common.sourceLabel": "Source: {name}",
-    "common.caseLabel": "Open case file: {name}",
+    "common.sourceLabel": "Code: {name}",
+    "common.caseLabel": "Open details: {name}",
     "common.previewLabel": "{name} project preview",
     "common.viewImage": "view image",
     "common.select": "select",
@@ -884,45 +697,39 @@
     "common.exit": "exit",
     "common.toggle": "toggle",
     "common.unavailable": "n/a",
-    "cursor.view": "View",
-    "cursor.open": "Open",
-    "cursor.drag": "Drag",
-    "cursor.visit": "Visit",
-    "cursor.mail": "Mail",
-    "section.continue": "Continue the story",
+    "section.continue": "Continue reading",
     "about.facts": "Facts",
     "about.traits": "Traits",
-    "about.intro": "A mind in motion",
-    "about.manifestoFirst": "Curiosity in.",
-    "about.manifestoMiddle": "Useful things",
-    "about.manifestoLast": "out.",
-    "about.note": "A fictional profile. A fully working theme.",
-    "about.principle": "Operating principle",
+    "about.intro": "Research profile",
+    "about.manifestoFirst": "Change",
+    "about.manifestoMiddle": "Structure",
+    "about.manifestoLast": "Interaction",
+    "about.note": "",
+    "about.principle": "Guiding principle",
     "about.values": "Values",
-    "about.method": "Working method",
+    "about.method": "Way of working",
     "about.record": "Record",
-    "about.signals": "Selected signals",
+    "about.signals": "Highlights",
     "about.languages": "Languages",
-    "about.interests": "Interests",
+    "about.interests": "Outside research",
     "about.references": "References",
-    "about.publications": "Publications",
     "about.requestReference": "Request a reference",
     "experience.roles": "Roles",
-    "experience.intro": "From ideas to working systems",
-    "experience.statement": "Ship the whole system, not just the surface.",
+    "experience.intro": "Research, teaching and service",
+    "experience.statement": "",
     "experience.openRecord": "Open full record",
     "experience.closeRecord": "Close full record",
     "experience.responsibilities": "Responsibilities",
-    "experience.achievements": "Achievements",
-    "experience.stackLabel": "{name} tech stack",
+    "experience.achievements": "Outcomes",
+    "experience.stackLabel": "{name} tools",
     "education.schools": "Schools",
-    "education.score": "Score",
+    "education.score": "Result",
     "education.courses": "Courses",
     "education.certificates": "Certificates",
     "education.intro": "Formal record",
-    "education.statementFirst": "Learn deliberately.",
-    "education.statementLast": "Build continuously.",
-    "education.note": "A record of learning, not a finish line.",
+    "education.statementFirst": "",
+    "education.statementLast": "",
+    "education.note": "",
     "education.certification": "Certification",
     "education.certified": "Certified",
     "education.records": "Records",
@@ -930,26 +737,27 @@
     "education.issuer": "Issuer",
     "education.issued": "Issued",
     "education.verify": "Verify credential",
-    "education.asideTitle": "Plate note",
-    "education.aside": "Education supplies the frame; practice supplies the proof.",
-    "projects.cases": "Cases",
-    "projects.index": "Index of works",
-    "projects.select": "Select a case",
-    "projects.selected": "Selected work",
+    "education.asideTitle": "",
+    "education.aside": "",
+    "projects.intro": "Rich complex behaviour at a large scale requires an understanding of the small scale and techniques to combine them together. Whether this is in climate where small fast very chaotic systems drive slower bigger systems (that's the first example I give below) or how individual trajectories can do very different things but eventually give rise to connected statistics (that's the second example) or how simple rules for the interaction of agents can lead to emergent behaviour (the third example), there is a common language underpinning them.",
+    "projects.cases": "Questions",
+    "projects.index": "Index of questions",
+    "projects.select": "Select a question",
+    "projects.selected": "Selected questions",
     "projects.explore": "Scroll to explore",
-    "projects.navigation": "Choose a project",
-    "case.closeLabel": "Close case file",
+    "projects.navigation": "Choose a question",
+    "case.closeLabel": "Close details",
     "case.hint": "Esc to close · ← → to browse",
     "case.figure": "Fig.",
-    "case.previous": "Prev case",
-    "case.next": "Next case",
-    "case.previousLabel": "Previous case: {name}",
-    "case.nextLabel": "Next case: {name}",
+    "case.previous": "Prev question",
+    "case.next": "Next question",
+    "case.previousLabel": "Previous question: {name}",
+    "case.nextLabel": "Next question: {name}",
     "skills.skills": "Skills",
     "skills.groups": "Groups",
-    "skills.intro": "Working materials",
-    "skills.statement": "The stack is a set of tools, not a personality.",
-    "skills.note": "Levels describe working fluency. Filter the board to inspect a discipline.",
+    "skills.intro": "Toolkit",
+    "skills.statement": "What I can do",
+    "skills.note": "Filter the toolkit by area.",
     "skills.filterLabel": "Filter skills by category",
     "skills.all": "All",
     "skills.other": "Other",
@@ -962,156 +770,53 @@
     "skills.entries": "entries",
     "skills.categories": "categories",
     "skills.inventory": "Machine-readable inventory",
-    "skills.footnote": "The board is the raw material. The case files are the evidence.",
-    "gallery.frames": "Frames",
-    "gallery.empty": "No images in this collection.",
-    "gallery.intro": "Field notes",
-    "gallery.statementFirst": "Life,",
-    "gallery.statementLast": "not pixels.",
-    "gallery.viewLabel": "Gallery view",
-    "gallery.board": "Board",
-    "gallery.strip": "Strip",
-    "gallery.previous": "Previous images",
-    "gallery.next": "Next images",
-    "gallery.boardLabel": "Contact sheet board",
-    "gallery.boardFirst": "Outside",
-    "gallery.boardLast": "the grid.",
-    "gallery.boardHint": "Drag prints · Click to enlarge",
-    "gallery.reset": "Reset layout",
-    "gallery.stripLabel": "Contact sheet, scroll horizontally",
-    "gallery.enlarge": "Enlarge",
-    "gallery.stripHint": "Drag · Arrow keys · Click to enlarge",
-    "gallery.resetStatus": "Prints returned to their starting positions.",
-    "gallery.boardStatus": "Board view. Drag prints or use arrow keys to move a focused print.",
-    "gallery.stripStatus": "Strip view. Scroll horizontally to browse every image.",
-    "gallery.printLabel": "Move print {number}: {caption}",
-    "gallery.printMoved": "Print {number} moved.",
+    "skills.footnote": "",
     "contact.profiles": "Profiles",
     "contact.direct": "Direct",
     "contact.intro": "Good things start with a conversation",
-    "contact.statementFirst": "Let's make",
-    "contact.statementMiddle": "something",
-    "contact.statementLast": "matter.",
+    "contact.statementFirst": "Want to collaborate?",
+    "contact.statementMiddle": "Let's do it.",
+    "contact.statementLast": "",
     "contact.copyLabel": "Copy {email} to clipboard",
     "contact.copied": "Copied",
     "contact.selected": "Selected",
     "contact.copyManually": "Copy manually",
     "contact.copyFailed": "Copy failed",
-    "contact.note": "This is the Constructa theme demo. Replace this address and every line of copy in cv.json.",
+    "contact.note": "Open to research and industry",
     "contact.details": "Contact details",
-    "contact.seal": "Open to conversation",
     "contact.statusLabel": "Status",
-    "contact.status": "Open to collaboration",
-    "contact.statusNote": "A fictional designer profile showing what your portfolio can become.",
+    "contact.status": "Interested in research collaboration and in industry roles.",
+    "contact.statusNote": "Let's start a conversation",
     "contact.elsewhere": "Elsewhere / Profiles",
     "contact.channels": "channels",
-    "contact.end": "End of dossier",
-    "contact.poster": "Make your own poster",
+    "contact.end": "End of page",
     "index.closeLabel": "Close the section index",
-    "index.find": "Find",
-    "index.placeholder": "Search sections, cases, skills, links…",
-    "index.shortcutHint": "opens anywhere",
     "index.navigation": "Navigation",
     "index.title": "Index",
     "index.note": "One continuous document. Jump to a record or write directly.",
     "index.sectionsLabel": "All sections",
-    "index.sections": "Sections",
-    "index.cases": "Case files",
-    "index.skills": "Skills",
-    "index.links": "Links",
-    "index.skill": "Skill",
-    "index.empty": "No section, case, skill, or link matches that query.",
+    "index.cases": "Research",
     "index.elsewhere": "Elsewhere",
     "index.print": "Print room",
-    "index.compactPrint": "Compact CV",
-    "index.posterPrint": "Poster A4",
-    "index.colophon": "Colophon",
-    "index.noResults": "No results",
-    "index.result": "result",
-    "index.results": "results",
-    "print.issue": "Portfolio / Print edition",
-    "print.tagline": "Design with intent. Build for people.",
-    "print.colophon": "Set in Anton · Space Grotesk · JetBrains Mono",
-    "poster.eyebrow": "Studio / Print edition",
-    "poster.title": "Poster studio",
-    "poster.meta": "1200 × 1600 · Seeded geometry",
-    "poster.closeLabel": "Close the poster studio",
-    "poster.pending": "Composing poster…",
-    "poster.seedHint": "Reprint composes a new seed",
-    "poster.formatHint": "1200 × 1600 · SVG / PNG · Esc to close",
-    "poster.reprint": "Reprint",
-    "poster.downloadSvg": "Download SVG",
-    "poster.downloadPng": "Download PNG",
-    "poster.sheetTitle": "Constructivist dossier · 1200 × 1600",
-    "poster.print": "Print",
-    "poster.seed": "Seed",
-    "poster.portfolio": "Portfolio",
-    "poster.description": "Seeded poster in the current palette. {label}. {email}.",
-    "poster.edition": "Open edition",
-    "poster.alt": "{name} · constructivist poster, seed {seed}",
-    "poster.ready": "Poster ready. Reprint to compose another edition.",
-    "poster.reprinted": "Reprinted · seed {seed}",
-    "poster.pngPending": "Preparing PNG…",
-    "poster.pngReady": "PNG saved · seed {seed}",
-    "poster.pngFailed": "PNG export failed. Download the SVG instead.",
-    "poster.svgReady": "SVG saved · seed {seed}",
-    "poster.svgPending": "Preparing SVG…",
-    "poster.svgFailed": "SVG export failed. Try reprinting the poster.",
-    "poster.unavailable": "Poster generation is unavailable.",
+    "index.compactPrint": "Print CV",
+    "index.cvPdf": "Download CV",
     "lightbox.label": "Image archive viewer",
     "lightbox.archive": "Archive",
-    "lightbox.gallery": "Gallery",
     "lightbox.projects": "Projects",
     "lightbox.closeLabel": "Close image viewer",
     "lightbox.hint": "Esc to close · ← → to browse",
     "lightbox.previousLabel": "Previous image",
     "lightbox.nextLabel": "Next image",
     "lightbox.previous": "Prev",
-    "theme.paletteLabel": "Color palette",
     "theme.darkLabel": "Switch to dark mode",
     "theme.lightLabel": "Switch to light mode",
-    "theme.red": "Signal",
-    "theme.pink": "Rose",
-    "theme.orange": "Ember",
-    "theme.cyber": "Acid",
-    "theme.green": "Field",
-    "theme.blue": "Cobalt",
-    "blueprint.title": "Spec",
-    "blueprint.hint": "Design inspection. Press G to toggle.",
-    "blueprint.heading": "Design inspection",
-    "blueprint.closeLabel": "Exit design inspection",
-    "blueprint.viewport": "Viewport",
-    "blueprint.scroll": "Scroll",
-    "blueprint.section": "Section",
-    "blueprint.grid": "Grid",
-    "blueprint.palette": "Palette",
-    "blueprint.mode": "Mode",
-    "blueprint.type": "Type",
-    "blueprint.breakpoint": "Breakpoint",
-    "blueprint.shell": "Shell / 12 col",
-    "blueprint.light": "Light",
-    "blueprint.dark": "Dark",
-    "blueprint.small": "Small",
-    "blueprint.medium": "Medium",
-    "blueprint.large": "Large",
-    "blueprint.extraLarge": "Extra large",
-    "blueprint.breakpointWide": "80 rem + / wide",
-    "blueprint.breakpointDesktop": "64-80 rem / desktop",
-    "blueprint.breakpointTablet": "48-64 rem / tablet",
-    "blueprint.breakpointMobile": "< 48 rem / mobile",
-    "blueprint.offPage": "Off page",
-    "blueprint.gridReadout": "{columns} col / {gutter} px gutter",
     "loader.loading": "Assembling the page",
     "loader.fonts": "Setting the type",
     "loader.ready": "Composition ready",
     "loader.enter": "Enter site",
-    "story.top": "Everything starts with a point of view.",
-    "story.about": "A point of view becomes a way of working.",
-    "story.experience": "Ideas become practice.",
-    "story.projects": "Practice takes its final form.",
-    "story.education": "Every finished form starts another question.",
-    "story.skills": "The materials behind the work.",
-    "story.gallery": "A different way of looking.",
-    "story.contact": "A good conversation changes the shape of things."
+    "publications.talks": "Talks and posters",
+    "change.caption": "The slow variable follows $\\dot{x} = \\varepsilon^{-1} f_0(y) - x$, driven by Lorenz-63 sped up by $\\varepsilon^{-2}$, $\\dot{y} = \\varepsilon^{-2} g(y)$. As $\\varepsilon \\to 0$, $x$ tends to the Ornstein–Uhlenbeck process $\\mathrm{d}X = -X\\,\\mathrm{d}t + \\Sigma^{1/2}\\,\\mathrm{d}W$, with $\\Sigma_{11} = 0.150$ from the Green–Kubo formula. Each histogram pools three runs of 5,000 time units. The distance is $W_1$ between the long-run distribution of $x_1$ and the limit's Gaussian, in standard deviations; the noise floor is what sampling alone leaves for runs of the same length.",
+    "structure.caption": "Lorenz-63, $\\dot{x} = \\sigma(y - x)$, $\\dot{y} = x(\\rho - z) - y$, $\\dot{z} = xy - \\beta z$, with $\\sigma = 10$ and $\\beta = 8/3$ fixed. Every path starts from the same point and shows its first 12 time units. The histogram and $\\lambda_1$ come from 2,000 time units after a burn-in of 2,000, so the long chaotic transients below $\\rho \\approx 24$ have died out. $\\lambda_1$ is computed by Benettin's method.",
+    "interaction.caption": "The modified Hegselmann–Krause model in one dimension: 400 voters and two parties, with the parameters of Fig. 2 in Cahill and Gottwald (2025). Each voter's opinion is driven by noise $\\sigma\\,\\mathrm{d}W$. $Q$ is the share of voter pairs within the confidence radius $R_{vv} = 0.15$, averaged over the second half of each run and over three seeds."
   }
 }

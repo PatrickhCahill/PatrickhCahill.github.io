@@ -72,7 +72,10 @@ const meta = `${String(total).padStart(2, '0')} ${text('skills.skills')} · ${St
                 <span class="skill__icon" aria-hidden="true">
                   <Icon name={skill.icon} width={16} height={16} />
                 </span>
-                <span class="skill__name display">{skill.name}</span>
+                <span class="skill__text">
+                  <span class="skill__name display">{skill.name}</span>
+                  {skill.keywords && skill.keywords.length > 0 && <span class="skill__keywords mono">{skill.keywords.join(' · ')}</span>}
+                </span>
                 {skill.level && <span class="skill__level mono">{skill.level}</span>}
                 <span class="skill__notches" aria-hidden="true"><i></i><i></i><i></i></span>
               </li>
@@ -85,9 +88,7 @@ const meta = `${String(total).padStart(2, '0')} ${text('skills.skills')} · ${St
 
   <div class="skills__foot" data-scroll>
     <p class="mono">{text('skills.inventory')} · {String(total).padStart(2, '0')} {text('skills.entries')} · {String(groups.length).padStart(2, '0')} {text('skills.categories')}</p>
-    <p class="skills__foot-note">
-      {text('skills.footnote')}
-    </p>
+    {text('skills.footnote') && <p class="skills__foot-note">{text('skills.footnote')}</p>}
   </div>
 </Section>
 

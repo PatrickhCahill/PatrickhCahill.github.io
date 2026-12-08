@@ -1,0 +1,22 @@
+---
+import type { FigureId } from '@/data/schema'
+import ChangeFigure from './ChangeFigure.astro'
+import InteractionFigure from './InteractionFigure.astro'
+import StructureFigure from './StructureFigure.astro'
+
+interface Props {
+  id: FigureId
+  /** False for a still copy, such as the one in the details dialog. */
+  interactive?: boolean
+}
+
+const figures = {
+  change: ChangeFigure,
+  structure: StructureFigure,
+  interaction: InteractionFigure,
+} satisfies Record<FigureId, unknown>
+
+const { id, interactive = true } = Astro.props
+const Figure = figures[id]
+---
+<Figure interactive={interactive} />

@@ -1,10 +1,11 @@
 ---
 import Section from '@/components/Section.astro'
+import MathText from '@/components/ui/MathText.astro'
 import { cv } from '@/data/cv'
 import { text } from '@/data/site'
 
 const { about, summary } = cv.basics
-const personalInfo = about?.personalInfo ?? []
+const personalInfo = (about?.personalInfo ?? []).filter(item => item.value.trim())
 const traits = about?.traits ?? []
 const highlights = [
   ...(about?.highlights ?? []),
@@ -37,10 +38,8 @@ const meta = [
         <em>{text('about.manifestoMiddle').split(/\s+/).map(word => <><span data-ink-word>{word}</span>{' '}</>)}</em><br />
         {text('about.manifestoLast').split(/\s+/).map(word => <><span data-ink-word>{word}</span>{' '}</>)}
       </p>
-      {summary && <p class="about__summary">{summary}</p>}
-      <p class="about__note mono">
-        {text('about.note')}
-      </p>
+      {summary && <p class="about__summary"><MathText text={summary} /></p>}
+      {text('about.note') && <p class="about__note mono">{text('about.note')}</p>}
     </div>
 
     <dl class="about__facts">
@@ -51,7 +50,11 @@ const meta = [
               <span class="about__fact-index mono" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
               <span class="about__fact-label mono">{item.label}</span>
             </dt>
-            <dd class="about__fact-value display">{item.value}</dd>
+            <dd class="about__fact-value display">
+              {item.url
+                ? <a class="about__fact-link" href={item.url} target="_blank" rel="noopener noreferrer">{item.value}</a>
+                : item.value}
+            </dd>
           </div>
         ))
       }
@@ -90,7 +93,7 @@ const meta = [
           traits.map((trait, i) => (
             <li class:list={['about__trait', i % 2 === 1 && 'about__trait--offset']}>
               <span class="about__trait-index display" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-              <span class="about__trait-text">{trait.text}</span>
+              <span class="about__trait-text"><MathText text={trait.text} /></span>
             </li>
           ))
         }
@@ -107,7 +110,7 @@ const meta = [
           highlights.map((highlight, i) => (
             <li>
               <span class="about__record-index mono" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-              <span class="about__record-text">{highlight.text}</span>
+              <span class="about__record-text"><MathText text={highlight.text} /></span>
               <span class="about__record-arrow" aria-hidden="true">↗</span>
             </li>
           ))
@@ -117,50 +120,50 @@ const meta = [
   </div>
 
   <div class="about__appendix" data-scroll>
-    <div class="about__appendix-block">
-      <h3 class="meta">{text('about.languages')}</h3>
-      <ul class="about__compact-list">
-        {languages.map(language => (
-          <li>
-            <span class="display about__compact-name">{language.language}</span>
-            <span class="mono about__compact-meta">{language.fluency}</span>
-          </li>
-        ))}
-      </ul>
-    </div>
+    {languages.length > 0 && (
+      <div class="about__appendix-block">
+        <h3 class="meta">{text('about.languages')}</h3>
+        <ul class="about__compact-list">
+          {languages.map(language => (
+            <li>
+              <span class="display about__compact-name">{language.language}</span>
+              <span class="mono about__compact-meta">{language.fluency}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )}
 
-    <div class="about__appendix-block">
-      <h3 class="meta">{text('about.interests')}</h3>
-      <ul class="about__compact-list">
-        {interests.map(interest => (
-          <li>
-            <span class="display about__compact-name">{interest.name}</span>
-            <span class="mono about__compact-meta">{interest.keywords?.join(' / ')}</span>
-          </li>
-        ))}
-      </ul>
-    </div>
+    {interests.length > 0 && (
+      <div class="about__appendix-block">
+        <h3 class="meta">{text('about.interests')}</h3>
+        <ul class="about__compact-list">
+          {interests.map(interest => (
+            <li class="about__interest">
+              <span class="display about__compact-name"><MathText text={interest.name} /></span>
+              <span class="about__interest-detail">
+                {interest.url
+                  ? (
+                      <a class="about__interest-link" href={interest.url} target="_blank" rel="noopener noreferrer">
+                        <MathText text={interest.summary || new URL(interest.url).hostname} />
+                        <span class="about__interest-arrow" aria-hidden="true">↗</span>
+                      </a>
+                    )
+                  : interest.summary && <span><MathText text={interest.summary} /></span>}
+                {interest.keywords && interest.keywords.length > 0 && (
+                  <span class="mono about__compact-meta">{interest.keywords.join(' / ')}</span>
+                )}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )}
 
     {references.length > 0 && (
 <div class="about__appendix-block about__appendix-block--note">
       <h3 class="meta">{text('about.references')}</h3>
       {references.map(reference => <blockquote class="about__reference"><p>{reference.reference}</p><footer>{reference.name}</footer></blockquote>)}
-    </div>
-)}
-    {cv.publications.length > 0 && (
-<div class="about__appendix-block">
-      <h3 class="meta">{text('about.publications')}</h3>
-      <ul class="about__compact-list">
-        {cv.publications.map(publication => (
-<li>
-          {publication.url
-? <a class="link-line" href={publication.url} target="_blank" rel="noopener noreferrer">{publication.name}</a>
-: <span>{publication.name}</span>}
-          <span class="mono about__compact-meta">{[publication.publisher, publication.releaseDate].filter(Boolean).join(' / ')}</span>
-          {publication.summary && <p>{publication.summary}</p>}
-        </li>
-))}
-      </ul>
     </div>
 )}
   </div>

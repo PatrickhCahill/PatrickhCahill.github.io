@@ -56,9 +56,9 @@ const sectionIds = [
   'about',
   'experience',
   'projects',
+  'publications',
   'education',
   'skills',
-  'gallery',
   'contact',
 ] as const
 const toneSchema = z.enum(['paper', 'paper-2', 'ink', 'accent'])
@@ -105,6 +105,17 @@ const defaultSections = [
     tone: 'paper',
   },
   {
+    // Off by default: turn it on once cv.publications or cv.talks has entries.
+    id: 'publications',
+    label: 'Papers & talks',
+    title: 'Papers & talks',
+    kicker: 'Publications and presentations',
+    tagline: 'Bibliography',
+    enabled: false,
+    nav: false,
+    tone: 'paper',
+  },
+  {
     id: 'education',
     label: 'Education',
     title: 'Education',
@@ -123,16 +134,6 @@ const defaultSections = [
     enabled: true,
     nav: false,
     tone: 'ink',
-  },
-  {
-    id: 'gallery',
-    label: 'Gallery',
-    title: 'Field notes',
-    kicker: 'Looking outside the screen',
-    tagline: 'Contact sheet',
-    enabled: true,
-    nav: false,
-    tone: 'paper',
   },
   {
     id: 'contact',
@@ -156,7 +157,7 @@ export const sectionsSchema = z.array(z.object({
   enabled: z.boolean().default(true),
   nav: z.boolean().default(false),
   tone: toneSchema.default('paper'),
-}).strict()).min(1).max(8).refine(items => new Set(items.map(item => item.id)).size === items.length, 'Section IDs must be unique').refine(items => items.some(item => item.enabled), 'At least one section must be enabled').default([...defaultSections])
+}).strict()).min(1).max(9).refine(items => new Set(items.map(item => item.id)).size === items.length, 'Section IDs must be unique').refine(items => items.some(item => item.enabled), 'At least one section must be enabled').default([...defaultSections])
 
 export const siteSchema = z.object({
   url: httpUrlSchema.refine((value) => {
@@ -178,7 +179,7 @@ export const siteSchema = z.object({
     enabled: z.boolean().default(true),
     minimumDuration: z.number().int().min(0).max(3000).default(1800),
     maxWait: z.number().int().min(1000).max(10000).default(6000),
-    label: z.string().min(1).max(40).default('Constructa'),
+    label: z.string().min(1).max(40).default('Portfolio'),
     colors: z.array(z.string().regex(/^#(?:[\da-f]{3}|[\da-f]{6})$/i, 'Use a hexadecimal color')).min(3).max(6).default([
       '#f03a17',
       '#1d4ed8',
@@ -192,26 +193,21 @@ export const siteSchema = z.object({
     description: z.string().default(''),
     keywords: z.array(z.string()).default([]),
     image: assetSchema.default('/og.png'),
-    imageAlt: z.string().default('Constructa - a constructivist portfolio theme for Astro'),
+    imageAlt: z.string().default(''),
     twitterHandle: z.string().default(''),
     noIndex: z.boolean().default(false),
   }).strict().prefault({}),
   features: z.object({
     smoothScroll: z.boolean().default(true),
     scrollMotion: z.boolean().default(true),
-    sectionTransitions: z.boolean().default(true),
     projectExhibition: z.boolean().default(true),
-    cursor: z.boolean().default(true),
-    blueprint: z.boolean().default(true),
     commandPalette: z.boolean().default(true),
-    posterStudio: z.boolean().default(true),
     print: z.boolean().default(true),
+    cvPdf: z.boolean().default(false).describe('Link to /cv.pdf, generated from the print view by `pnpm run cv:pdf`.'),
     themeSwitch: z.boolean().default(true),
-    marquee: z.boolean().default(true),
   }).strict().prefault({}),
   footer: z.object({
     copyrightStart: z.number().int().min(1900).max(2200).default(2026),
-    showAttribution: z.boolean().default(true),
   }).strict().prefault({}),
 }).strict().prefault({})
 
@@ -236,14 +232,5 @@ export const heroSchema = z.object({
     shuffle: z.boolean().default(true),
     seed: z.number().int().default(2026),
   }).strict().prefault({}),
-  globe: z.object({
-    enabled: z.boolean().default(true),
-    autoRotate: z.boolean().default(true),
-    speed: z.number().min(0).max(2).default(0.12),
-    dotSize: z.number().min(1).max(8).default(2.2),
-    latitude: z.number().min(-90).max(90).default(51.5),
-    longitude: z.number().min(-180).max(180).default(-0.12),
-    label: z.string().default('Based here. Building everywhere.'),
-  }).strict().prefault({}),
-  marquee: z.array(z.string()).default([]),
+  marquee: z.array(z.string()).default([]).describe('Short topic tags. Used on the social card made by `pnpm run brand-assets`.'),
 }).strict().prefault({})

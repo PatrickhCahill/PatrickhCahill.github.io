@@ -1,11 +1,11 @@
-import type { ThemeName } from '@/constants'
-import { DARK_STORAGE_KEY, PALETTE_STORAGE_KEY, THEMES } from '@/constants'
+import { DARK_STORAGE_KEY } from '@/constants'
 // @env browser
 import { uiText } from './ui'
 
 const DARK_QUERY = '(prefers-color-scheme: dark)'
 const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)'
 let activeTransition: ViewTransition | undefined
+let activeReveal: Animation | undefined
 
 function readPreference(key: string): string | null {
   try {
@@ -25,17 +25,23 @@ function writePreference(key: string, value: string): void {
   }
 }
 
-function isThemeName(value: string | undefined): value is ThemeName {
-  return value !== undefined && (THEMES as readonly string[]).includes(value)
-}
-
 function prefersReducedMotion(): boolean {
   return window.matchMedia(REDUCED_MOTION_QUERY).matches
 }
 
+/**
+ * Ends any theme transition at once. Skipping the view transition removes its
+ * snapshots, but the reveal animated on them would keep running to its end.
+ */
+function endThemeTransition(): void {
+  activeTransition?.skipTransition()
+  activeReveal?.cancel()
+  activeReveal = undefined
+}
+
 function startThemeTransition(apply: () => void): ViewTransition {
   const root = document.documentElement
-  activeTransition?.skipTransition()
+  endThemeTransition()
   root.dataset.themeTransition = ''
   const transition = document.startViewTransition(apply)
   activeTransition = transition
@@ -66,7 +72,7 @@ function setDark(dark: boolean, animate: boolean, origin?: { x: number, y: numbe
   }
 
   if (!animate || !document.startViewTransition || prefersReducedMotion()) {
-    activeTransition?.skipTransition()
+    endThemeTransition()
     apply()
     return
   }
@@ -74,7 +80,9 @@ function setDark(dark: boolean, animate: boolean, origin?: { x: number, y: numbe
   const clipPath = revealClip(origin)
   const transition = startThemeTransition(apply)
   void transition.ready.then(() => {
-    root.animate(
+    if (activeTransition !== transition)
+      return
+    activeReveal = root.animate(
       {
         clipPath: dark
           ? [...clipPath].reverse()
@@ -93,44 +101,14 @@ function setDark(dark: boolean, animate: boolean, origin?: { x: number, y: numbe
   })
 }
 
-function setPalette(theme: ThemeName, animate: boolean, origin?: { x: number, y: number }): void {
-  const root = document.documentElement
-  const apply = () => {
-    root.dataset.theme = theme
-  }
-
-  if (!animate || !document.startViewTransition || prefersReducedMotion()) {
-    activeTransition?.skipTransition()
-    apply()
-    return
-  }
-
-  const clipPath = revealClip(origin)
-  const transition = startThemeTransition(apply)
-  void transition.ready.then(() => {
-    root.animate(
-      {
-        clipPath,
-      },
-      {
-        duration: 420,
-        easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
-        pseudoElement: '::view-transition-new(theme-page)',
-      },
-    )
-  }).catch(() => {
-    // A superseded transition still applies its palette without the animation.
-  })
-}
-
 /**
- * Single theme entry point: dark mode and palette are written to <html>,
- * sharing storage keys with the inline pre-paint script.
+ * Single theme entry point: dark mode is written to <html>, sharing its
+ * storage key with the inline pre-paint script. The palette is fixed by
+ * basics.theme and is not user-selectable.
  */
 export function initTheme(): void {
   const root = document.documentElement
   const toggle = document.getElementById('themeSwitch')
-  const select = document.getElementById('themeSelect') as HTMLSelectElement | null
   const storedMode = readPreference(DARK_STORAGE_KEY)
   let hasExplicitMode = storedMode === 'dark' || storedMode === 'light'
   let wasDark = false
@@ -141,10 +119,6 @@ export function initTheme(): void {
     toggle?.setAttribute('aria-label', dark
       ? uiText('theme.lightLabel')
       : uiText('theme.darkLabel'))
-
-    const palette = root.dataset.theme
-    if (select && isThemeName(palette))
-      select.value = palette
 
     const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')
     if (meta) {
@@ -158,7 +132,7 @@ export function initTheme(): void {
   const observer = new MutationObserver(syncChrome)
   observer.observe(root, {
     attributes: true,
-    attributeFilter: ['class', 'data-theme'],
+    attributeFilter: ['class'],
   })
 
   toggle?.addEventListener('click', (event) => {
@@ -168,14 +142,6 @@ export function initTheme(): void {
     setDark(dark, true, { x: event.clientX, y: event.clientY })
   })
 
-  select?.addEventListener('change', () => {
-    if (!isThemeName(select.value))
-      return
-    const rect = select.getBoundingClientRect()
-    writePreference(PALETTE_STORAGE_KEY, select.value)
-    setPalette(select.value, true, { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 })
-  })
-
   window.matchMedia(DARK_QUERY).addEventListener('change', (event) => {
     if (!hasExplicitMode)
       setDark(event.matches, false)
@@ -183,11 +149,11 @@ export function initTheme(): void {
 
   window.matchMedia(REDUCED_MOTION_QUERY).addEventListener('change', (event) => {
     if (event.matches)
-      activeTransition?.skipTransition()
+      endThemeTransition()
   })
 
   window.addEventListener('beforeprint', () => {
-    activeTransition?.skipTransition()
+    endThemeTransition()
     wasDark = root.classList.contains('dark')
     root.classList.remove('dark')
   })

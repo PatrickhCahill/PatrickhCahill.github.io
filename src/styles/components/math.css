@@ -1,0 +1,19 @@
+/*
+ * KaTeX output set inside the site's type. Unlayered, like katex.css, so these
+ * rules win over it; headings that are uppercase or tightly tracked must not
+ * change the maths.
+ */
+/* A formula stays on one line, so "ρ > 24" never splits after the ">". Long equations belong in $$…$$, which scrolls. */
+.katex {
+  font-size: 1.08em;
+  letter-spacing: normal;
+  text-transform: none;
+  text-indent: 0;
+  white-space: nowrap;
+}
+
+.katex-display {
+  margin: 0.9em 0;
+  padding-block: 0.15em;
+  overflow: auto hidden;
+}

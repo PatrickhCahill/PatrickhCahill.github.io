@@ -1,5 +1,15 @@
 @layer components {
 
+  .projects-intro {
+    max-width: 62ch;
+    margin: 0 0 3rem;
+    color: var(--fg-2);
+    font-family: var(--font-sans);
+    font-size: 1.05rem;
+    line-height: 1.65;
+    letter-spacing: -0.01em;
+  }
+
   .project-index {
     display: grid;
     grid-template-columns: minmax(9rem, 0.6fr) minmax(0, 2.4fr);
@@ -166,6 +176,24 @@
   .project__media-wrap {
     position: relative;
     min-width: 0;
+  }
+
+  /* Every second entry mirrors the first: text on the left, figure on the right. Only the columns swap, so narrow screens still stack figure first. */
+  @media (min-width: 64rem) {
+
+    .project--flip .project__spread {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr);
+    }
+
+    .project--flip .project__media-wrap {
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    .project--flip .project__body {
+      grid-column: 1;
+      grid-row: 1;
+    }
   }
 
   .project__media-shadow {

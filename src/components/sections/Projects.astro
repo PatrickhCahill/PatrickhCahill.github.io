@@ -3,15 +3,19 @@ import ProjectCase from '@/components/ProjectCase.astro'
 import ProjectCard from '@/components/projects/ProjectCard.astro'
 import Section from '@/components/Section.astro'
 import Arrow from '@/components/ui/Arrow.astro'
+import MathText from '@/components/ui/MathText.astro'
 import { cv } from '@/data/cv'
 import { text } from '@/data/site'
+import { plainMath } from '@/utils/math'
 
 const projects = cv.projects
 const liveCount = projects.filter(project => project.isActive !== false).length
 const meta = `${String(projects.length).padStart(2, '0')} ${text('projects.cases')} · ${String(liveCount).padStart(2, '0')} ${text('common.live')}`
 ---
 <Section id="projects" meta={meta} className="projects-section">
-  <div class="project-index" data-scroll>
+  {text('projects.intro') && <p class="projects-intro" data-scroll><MathText text={text('projects.intro')} /></p>}
+  {projects.length > 1 && (
+<div class="project-index" data-scroll>
     <div class="project-index__head">
       <span class="kicker">{text('projects.index')}</span>
       <span class="mono">{text('projects.select')} ↓</span>
@@ -22,7 +26,7 @@ const meta = `${String(projects.length).padStart(2, '0')} ${text('projects.cases
           <li>
             <a href={`#project-${index + 1}`}>
               <span class="project-index__num mono" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-              <span class="project-index__name">{project.name}</span>
+              <span class="project-index__name"><MathText text={project.name} /></span>
               <span class:list={['project-index__status mono', project.isActive === false && 'is-archived']}>
                 {project.isActive === false
 ? text('common.archive')
@@ -34,6 +38,7 @@ const meta = `${String(projects.length).padStart(2, '0')} ${text('projects.cases
       }
     </ol>
   </div>
+)}
 
   <div class="project-exhibition" data-project-exhibition>
     <div class="project-exhibition__pin" data-project-pin>
@@ -49,9 +54,9 @@ const meta = `${String(projects.length).padStart(2, '0')} ${text('projects.cases
       </div>
       <nav class="project-exhibition__navigation" aria-label={text('projects.navigation')} style={`grid-template-columns: repeat(${Math.max(1, projects.length)}, minmax(0, 1fr))`}>
         {projects.map((project, index) => (
-          <a href={`#project-${index + 1}`} data-project-step aria-label={`${String(index + 1).padStart(2, '0')} ${project.name}`}>
+          <a href={`#project-${index + 1}`} data-project-step aria-label={`${String(index + 1).padStart(2, '0')} ${plainMath(project.name)}`}>
             <span class="project-exhibition__step-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}{' '}</span>
-            <span>{project.name}</span>
+            <span><MathText text={project.name} /></span>
             <Arrow size={14} />
           </a>
         ))}

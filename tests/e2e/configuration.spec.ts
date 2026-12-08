@@ -51,6 +51,28 @@ test.describe('single-file configuration', () => {
       expect(copy[key], key).toBe(value)
   })
 
+  test('interests list each name, its summary and its link', async ({ page }) => {
+    test.skip(cv.interests.length === 0, 'No interests are configured')
+    await page.goto('./')
+    await waitForScrollReady(page)
+    const items = page.locator('#about .about__interest')
+    await expect(items).toHaveCount(cv.interests.length)
+    for (const [i, interest] of cv.interests.entries()) {
+      const item = items.nth(i)
+      await expect(item.locator('.about__compact-name')).toHaveText(interest.name)
+      if (interest.summary)
+        await expect(item).toContainText(interest.summary)
+      const link = item.locator('a')
+      if (interest.url) {
+        await expect(link).toHaveAttribute('href', interest.url)
+        await expect(link).toHaveAttribute('target', '_blank')
+      }
+      else {
+        await expect(link).toHaveCount(0)
+      }
+    }
+  })
+
   test('local images and metadata assets remain under the deployed base', async ({ page, baseURL, request }) => {
     const failures: string[] = []
     page.on('response', (response) => {

@@ -73,9 +73,7 @@
 
   .stage,
   .topbar,
-  .rail,
   .index-dialog,
-  .cursor,
   .lightbox,
   .no-print,
   .print-hide,
@@ -87,7 +85,6 @@
   .project__footer,
   .skills__controls,
   .skills__legend,
-  #gallery,
   #contact,
   .footer {
     display: none !important;
@@ -246,7 +243,6 @@
     height: 22mm;
   }
 
-  .marquee,
   .footer__watermark {
     display: none !important;
   }
