@@ -29,3 +29,4 @@ dependencies, fonts and icon sets keep their own licences
 
 The written content, figures, posters and photographs are my own and are not
 covered by the MIT licence.
+
